@@ -121,7 +121,7 @@
 - [UVa 12297 - Super Poker](https://onlinejudge.org/external/122/12297.pdf) [✓](../../practice/algebra/uva_12297.cpp "Accepted solution")
 - [UVa 13284 - Macarons](https://onlinejudge.org/external/132/13284.pdf) [✓](../../practice/algebra/uva_13284.cpp "Accepted solution")
 - [UVa 13298 - A Fibonacci Family Formula](https://onlinejudge.org/external/132/13298.pdf) [✓](../../practice/algebra/uva_13298.cpp "Accepted solution")
-- [yukicoder 1500 - Super Knight](https://yukicoder.me/problems/no/1500)
+- [yukicoder 1500 - Super Knight](https://yukicoder.me/problems/no/1500) [✓](../../practice/algebra/yukicoder_1500.cpp "Accepted solution")
 - [yukicoder 1516](https://yukicoder.me/problems/no/1516)
 
 #### [Min-Plus Convolution](min_plus_convolution.cpp)
