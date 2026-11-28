@@ -34,7 +34,7 @@
 - [UVa 13260 - Alice's Travels II](https://onlinejudge.org/external/132/13260.pdf) [✓](../../practice/trees/uva_13260.cpp "Accepted solution")
 - [yukicoder 1038 - TreeAddQuery](https://yukicoder.me/problems/no/1038) [✓](../../practice/trees/yukicoder_1038.cpp "Accepted solution")
 - [yukicoder 1796](https://yukicoder.me/problems/no/1796)
-- [yukicoder 2892 - Lime and Karin](https://yukicoder.me/problems/no/2892)
+- [yukicoder 2892 - Lime and Karin](https://yukicoder.me/problems/no/2892) [✓](../../practice/trees/yukicoder_2892.cpp "Accepted solution")
 
 #### [DSU on Tree](dsu_on_tree.cpp)
 
