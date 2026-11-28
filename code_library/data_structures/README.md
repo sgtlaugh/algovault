@@ -473,7 +473,7 @@
 - [yukicoder 255](https://yukicoder.me/problems/no/255) [✓](../../practice/data_structures/yukicoder_255.cpp "Accepted solution")
 - [yukicoder 426](https://yukicoder.me/problems/no/426) [✓](../../practice/data_structures/yukicoder_426.cpp "Accepted solution")
 - [yukicoder 749](https://yukicoder.me/problems/no/749) [✓](../../practice/data_structures/yukicoder_749.cpp "Accepted solution")
-- [yukicoder 1234](https://yukicoder.me/problems/no/1234)
+- [yukicoder 1234](https://yukicoder.me/problems/no/1234) [✓](../../practice/data_structures/yukicoder_1234.cpp "Accepted solution")
 - [ZOJ 3899 - State Reversing](https://zoj.pintia.cn/problem-sets/91827364500/problems/91827370003) [✓](../../practice/data_structures/zoj_3899_segment_tree.cpp "Accepted solution")
 
 #### [Segment Tree 2D](segment_tree_2D.cpp)
