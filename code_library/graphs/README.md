@@ -391,7 +391,7 @@
 - [UVa 10888 - Warehouse](https://onlinejudge.org/external/108/10888.pdf) [✓](../../practice/graphs/uva_10888.cpp "Accepted solution")
 - [UVa 12637 - 30 Minutes or Less](https://onlinejudge.org/external/126/12637.pdf) [✓](../../practice/graphs/uva_12637.cpp "Accepted solution")
 - [UVa 12891 - Risk of Trading](https://onlinejudge.org/external/128/12891.pdf) [✓](../../practice/graphs/uva_12891.cpp "Accepted solution")
-- [yukicoder 2573 - moving up](https://yukicoder.me/problems/no/2573)
+- [yukicoder 2573 - moving up](https://yukicoder.me/problems/no/2573) [✓](../../practice/graphs/yukicoder_2573.cpp "Accepted solution")
 
 #### [Johnson's Algorithm](johnsons_algorithm.cpp)
 
