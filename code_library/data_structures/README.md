@@ -472,7 +472,7 @@
 - [UVa 12532 - Interval Product](https://onlinejudge.org/external/125/12532.pdf) [✓](../../practice/data_structures/uva_12532.cpp "Accepted solution")
 - [yukicoder 255](https://yukicoder.me/problems/no/255) [✓](../../practice/data_structures/yukicoder_255.cpp "Accepted solution")
 - [yukicoder 426](https://yukicoder.me/problems/no/426) [✓](../../practice/data_structures/yukicoder_426.cpp "Accepted solution")
-- [yukicoder 749](https://yukicoder.me/problems/no/749)
+- [yukicoder 749](https://yukicoder.me/problems/no/749) [✓](../../practice/data_structures/yukicoder_749.cpp "Accepted solution")
 - [yukicoder 1234](https://yukicoder.me/problems/no/1234)
 - [ZOJ 3899 - State Reversing](https://zoj.pintia.cn/problem-sets/91827364500/problems/91827370003) [✓](../../practice/data_structures/zoj_3899_segment_tree.cpp "Accepted solution")
 
