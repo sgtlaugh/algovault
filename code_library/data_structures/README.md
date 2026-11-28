@@ -107,7 +107,7 @@
 
 #### [Disjoint Set Union, Potential](potential_dsu.cpp)
 
-- [AOJ DSL_1_B - Weighted Union Find Trees](https://onlinejudge.u-aizu.ac.jp/problems/DSL_1_B)
+- [AOJ DSL_1_B - Weighted Union Find Trees](https://onlinejudge.u-aizu.ac.jp/problems/DSL_1_B) [✓](../../practice/data_structures/aoj_dsl_1_b.cpp "Accepted solution")
 - [Codeforces Gym 100570D - TROY Query](https://codeforces.com/gym/100570/problem/D) [✓](../../practice/data_structures/codeforces_gym_100570d.cpp "Accepted solution")
 - [SPOJ CHAIN - Strange Food Chain](https://www.spoj.com/problems/CHAIN/) [✓](../../practice/data_structures/spoj_chain.cpp "Accepted solution")
 - [Timus 1003 - Parity](https://acm.timus.ru/problem.aspx?num=1003) [✓](../../practice/data_structures/timus_1003.cpp "Accepted solution")
