@@ -88,7 +88,7 @@
 
 #### [Lowest Common Ancestor](lca.cpp)
 
-- [AOJ 2677 - Breadth-First Search by Foxpower](https://onlinejudge.u-aizu.ac.jp/problems/2677)
+- [AOJ 2677 - Breadth-First Search by Foxpower](https://onlinejudge.u-aizu.ac.jp/problems/2677) [✓](../../practice/trees/aoj_2677.cpp "Accepted solution")
 - [CodeChef LGSEG - Longest Good Segment](https://www.codechef.com/problems/LGSEG) [✓](../../practice/trees/codechef_lgseg.cpp "Accepted solution")
 - [CodeChef PSHTTR - Pishty and tree](https://www.codechef.com/problems/PSHTTR) [✓](../../practice/trees/codechef_pshttr.cpp "Accepted solution")
 - [CodeChef TALCA - Lowest Common Ancestor](https://www.codechef.com/problems/TALCA) [✓](../../practice/trees/codechef_talca.cpp "Accepted solution")
