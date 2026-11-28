@@ -535,7 +535,7 @@
 - [yukicoder 1324 - Approximate the Matrix](https://yukicoder.me/problems/no/1324) [✓](../../practice/graphs/yukicoder_1324.cpp "Accepted solution")
 - [yukicoder 1341](https://yukicoder.me/problems/no/1341) [✓](../../practice/graphs/yukicoder_1341.cpp "Accepted solution")
 - [yukicoder 1678 - Coin Trade (Multiple)](https://yukicoder.me/problems/no/1678) [✓](../../practice/graphs/yukicoder_1678.cpp "Accepted solution")
-- [yukicoder 2604 - Initial Motion](https://yukicoder.me/problems/no/2604)
+- [yukicoder 2604 - Initial Motion](https://yukicoder.me/problems/no/2604) [✓](../../practice/graphs/yukicoder_2604.cpp "Accepted solution")
 
 #### [Min Cost Max Flow, SPFA](mcmf_spfa.cpp)
 
