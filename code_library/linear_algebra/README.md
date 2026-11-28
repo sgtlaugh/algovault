@@ -70,7 +70,7 @@
 - [UVa 1560 - Extended Lights Out](https://onlinejudge.org/external/15/1560.pdf) [✓](../../practice/linear_algebra/uva_1560.cpp "Accepted solution")
 - [UVa 11542 - Square](https://onlinejudge.org/external/115/11542.pdf) [✓](../../practice/linear_algebra/uva_11542.cpp "Accepted solution")
 - [yukicoder 1421](https://yukicoder.me/problems/no/1421) [✓](../../practice/linear_algebra/yukicoder_1421.cpp "Accepted solution")
-- [yukicoder 3229 - Liar Game Comibination](https://yukicoder.me/problems/no/3229)
+- [yukicoder 3229 - Liar Game Comibination](https://yukicoder.me/problems/no/3229) [✓](../../practice/linear_algebra/yukicoder_3229.cpp "Accepted solution")
 
 #### [Gauss-Jordan, Prime Modulus](gauss_prime_mod.cpp)
 
