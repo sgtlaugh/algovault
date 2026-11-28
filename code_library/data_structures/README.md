@@ -216,7 +216,7 @@
 
 #### [Fenwick Tree 2D](fenwick_tree_2D.cpp)
 
-- [AOJ 2842 - Taiyaki-Master and Eater](https://onlinejudge.u-aizu.ac.jp/problems/2842)
+- [AOJ 2842 - Taiyaki-Master and Eater](https://onlinejudge.u-aizu.ac.jp/problems/2842) [✓](../../practice/data_structures/aoj_2842.cpp "Accepted solution")
 - [Codeforces 707E - Garlands](https://codeforces.com/problemset/problem/707/E) [✓](../../practice/data_structures/codeforces_707e.cpp "Accepted solution")
 - [Codeforces 869E - The Untended Antiquity](https://codeforces.com/problemset/problem/869/E) [✓](../../practice/data_structures/codeforces_869e.cpp "Accepted solution")
 - [CSES 1739 - Forest Queries II](https://cses.fi/problemset/task/1739) [✓](../../practice/data_structures/cses_1739.cpp "Accepted solution")
