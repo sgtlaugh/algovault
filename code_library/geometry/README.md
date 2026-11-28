@@ -14,7 +14,7 @@
 #### [Circle Geometry](circle.cpp)
 
 - [CodeChef ANDOOR - A New Door](https://www.codechef.com/problems/ANDOOR) [✓](../../practice/geometry/codechef_andoor.cpp "Accepted solution")
-- [Codeforces 119E - Alternative Reality](https://codeforces.com/problemset/problem/119/E)
+- [Codeforces 119E - Alternative Reality](https://codeforces.com/problemset/problem/119/E) [✓](../../practice/geometry/codeforces_119e.cpp "Accepted solution")
 - [Codeforces 681E - Runaway to a Shadow](https://codeforces.com/problemset/problem/681/E) [✓](../../practice/geometry/codeforces_681e.cpp "Accepted solution")
 - [Codeforces 933C - A Colourful Prospect](https://codeforces.com/problemset/problem/933/C) [✓](../../practice/geometry/codeforces_933c.cpp "Accepted solution")
 - [Codeforces Gym 100199F - Get Out!](https://codeforces.com/gym/100199/problem/F) [✓](../../practice/geometry/codeforces_gym_100199f.cpp "Accepted solution")
