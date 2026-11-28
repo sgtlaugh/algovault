@@ -146,7 +146,7 @@
 
 - [AtCoder ABC351 G - Hash on Tree](https://atcoder.jp/contests/abc351/tasks/abc351_g) [✓](../../practice/trees/atcoder_abc351_g.cpp "Accepted solution")
 - [AtCoder ABC460 G - Vertex Flip Query](https://atcoder.jp/contests/abc460/tasks/abc460_g) [✓](../../practice/trees/atcoder_abc460_g.cpp "Accepted solution")
-- [Codeforces 1942H - Farmer John's Favorite Intern](https://codeforces.com/problemset/problem/1942/H)
+- [Codeforces 1942H - Farmer John's Favorite Intern](https://codeforces.com/problemset/problem/1942/H) [✓](../../practice/trees/codeforces_1942h.cpp "Accepted solution")
 
 #### [Tree Isomorphism](tree_isomorphism.cpp)
 
