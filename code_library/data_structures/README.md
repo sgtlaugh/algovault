@@ -391,7 +391,7 @@
 
 #### [Persistent Segment Tree](persistent_segment_tree.cpp)
 
-- [AtCoder PAKENCAMP-2022-DAY1 J - An Unusual King in Paken Kingdom](https://atcoder.jp/contests/pakencamp-2022-day1/tasks/pakencamp_2022_day1_j)
+- [AtCoder PAKENCAMP-2022-DAY1 J - An Unusual King in Paken Kingdom](https://atcoder.jp/contests/pakencamp-2022-day1/tasks/pakencamp_2022_day1_j) [✓](../../practice/data_structures/atcoder_pakencamp_2022_day1_j.cpp "Accepted solution")
 - [AtCoder UTPC2011 L](https://atcoder.jp/contests/utpc2011/tasks/utpc2011_12)
 - [CodeChef QUERY - Observing the Tree](https://www.codechef.com/problems/QUERY)
 - [Codeforces 786C - Till I Collapse](https://codeforces.com/problemset/problem/786/C) [✓](../../practice/data_structures/codeforces_786c.cpp "Accepted solution")
