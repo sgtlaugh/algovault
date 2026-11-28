@@ -251,7 +251,7 @@
 - [Codeforces 915E - Physical Education Lessons](https://codeforces.com/problemset/problem/915/E) [✓](../../practice/data_structures/codeforces_915e.cpp "Accepted solution")
 - [Codeforces 1638E - Colorful Operations](https://codeforces.com/problemset/problem/1638/E) [✓](../../practice/data_structures/codeforces_1638e.cpp "Accepted solution")
 - [UVa 10587 - Mayor's posters](https://onlinejudge.org/external/105/10587.pdf) [✓](../../practice/data_structures/uva_10587.cpp "Accepted solution")
-- [yukicoder 2292 - Interval Union Find](https://yukicoder.me/problems/no/2292)
+- [yukicoder 2292 - Interval Union Find](https://yukicoder.me/problems/no/2292) [✓](../../practice/data_structures/yukicoder_2292.cpp "Accepted solution")
 
 #### [Leftist Heap, Persistent](leftist_heap.cpp)
 
