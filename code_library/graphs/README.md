@@ -342,7 +342,7 @@
 
 #### [Hopcroft-Karp](hopcroft_karp.cpp)
 
-- [AOJ 1566 - Movie](https://onlinejudge.u-aizu.ac.jp/problems/1566)
+- [AOJ 1566 - Movie](https://onlinejudge.u-aizu.ac.jp/problems/1566) [✓](../../practice/graphs/aoj_1566.cpp "Accepted solution")
 - [Codeforces Gym 100741C - Reordering Ones](https://codeforces.com/gym/100741/problem/C) [✓](../../practice/graphs/codeforces_gym_100741c.cpp "Accepted solution")
 - [CSES 1709 - Coin Grid](https://cses.fi/problemset/task/1709) [✓](../../practice/graphs/cses_1709.cpp "Accepted solution")
 - [Kattis borders - Borders](https://open.kattis.com/problems/borders) [✓](../../practice/graphs/kattis_borders.cpp "Accepted solution")
