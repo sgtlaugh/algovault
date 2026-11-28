@@ -259,7 +259,7 @@
 
 - [AOJ GRL_4_A - Cycle Detection for a Directed Graph](https://onlinejudge.u-aizu.ac.jp/problems/GRL_4_A) [✓](../../practice/graphs/aoj_grl_4_a.cpp "Accepted solution")
 - [Codeforces 915D - Almost Acyclic Graph](https://codeforces.com/problemset/problem/915/D) [✓](../../practice/graphs/codeforces_915d.cpp "Accepted solution")
-- [CSES 1669 - Round Trip](https://cses.fi/problemset/task/1669)
+- [CSES 1669 - Round Trip](https://cses.fi/problemset/task/1669) [✓](../../practice/graphs/cses_1669.cpp "Accepted solution")
 - [CSES 1678 - Round Trip II](https://cses.fi/problemset/task/1678)
 - [UVa 1572 - Self-Assembly](https://onlinejudge.org/external/15/1572.pdf) [✓](../../practice/graphs/uva_1572.cpp "Accepted solution")
 
