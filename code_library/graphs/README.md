@@ -532,7 +532,7 @@
 - [UVa 12821 - Double Shortest Paths](https://onlinejudge.org/external/128/12821.pdf) [✓](../../practice/graphs/uva_12821.cpp "Accepted solution")
 - [yukicoder 1288 - yuki collection](https://yukicoder.me/problems/no/1288) [✓](../../practice/graphs/yukicoder_1288.cpp "Accepted solution")
 - [yukicoder 1301 - Strange Graph Shortest Path](https://yukicoder.me/problems/no/1301) [✓](../../practice/graphs/yukicoder_1301.cpp "Accepted solution")
-- [yukicoder 1324 - Approximate the Matrix](https://yukicoder.me/problems/no/1324)
+- [yukicoder 1324 - Approximate the Matrix](https://yukicoder.me/problems/no/1324) [✓](../../practice/graphs/yukicoder_1324.cpp "Accepted solution")
 - [yukicoder 1341](https://yukicoder.me/problems/no/1341)
 - [yukicoder 1678 - Coin Trade (Multiple)](https://yukicoder.me/problems/no/1678)
 - [yukicoder 2604 - Initial Motion](https://yukicoder.me/problems/no/2604)
