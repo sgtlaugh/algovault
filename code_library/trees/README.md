@@ -140,7 +140,7 @@
 - [yukicoder 1295](https://yukicoder.me/problems/no/1295) [✓](../../practice/trees/yukicoder_1295.cpp "Accepted solution")
 - [yukicoder 1718 - Random Squirrel](https://yukicoder.me/problems/no/1718) [✓](../../practice/trees/yukicoder_1718.cpp "Accepted solution")
 - [yukicoder 1976 - Cut then Connect](https://yukicoder.me/problems/no/1976) [✓](../../practice/trees/yukicoder_1976.cpp "Accepted solution")
-- [yukicoder 2360 - Path to Integer](https://yukicoder.me/problems/no/2360)
+- [yukicoder 2360 - Path to Integer](https://yukicoder.me/problems/no/2360) [✓](../../practice/trees/yukicoder_2360.cpp "Accepted solution")
 
 #### [Static Top Tree](static_top_tree.cpp)
 
