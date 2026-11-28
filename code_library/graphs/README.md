@@ -240,7 +240,7 @@
 
 #### [Edge Coloring](edge_coloring.cpp)
 
-- [Codeforces 212A - Privatization](https://codeforces.com/problemset/problem/212/A)
+- [Codeforces 212A - Privatization](https://codeforces.com/problemset/problem/212/A) [✓](../../practice/graphs/codeforces_212a.cpp "Accepted solution")
 - [UVa 10615 - Rooks](https://onlinejudge.org/external/106/10615.pdf) [✓](../../practice/graphs/uva_10615.cpp "Accepted solution")
 
 #### [Euler Path](euler_path.cpp)
