@@ -122,7 +122,7 @@
 - [UVa 13284 - Macarons](https://onlinejudge.org/external/132/13284.pdf) [✓](../../practice/linear_algebra/uva_13284.cpp "Accepted solution")
 - [yukicoder 1340](https://yukicoder.me/problems/no/1340) [✓](../../practice/linear_algebra/yukicoder_1340.cpp "Accepted solution")
 - [yukicoder 1750](https://yukicoder.me/problems/no/1750) [✓](../../practice/linear_algebra/yukicoder_1750.cpp "Accepted solution")
-- [yukicoder 1810 - RGB Biscuits](https://yukicoder.me/problems/no/1810)
+- [yukicoder 1810 - RGB Biscuits](https://yukicoder.me/problems/no/1810) [✓](../../practice/linear_algebra/yukicoder_1810.cpp "Accepted solution")
 
 #### [Matrix Permanent](permanent.cpp)
 
