@@ -661,7 +661,7 @@
 #### [Reachability](reachability.cpp)
 
 - [Codeforces 641F - Little Artem and 2-SAT](https://codeforces.com/problemset/problem/641/F) [✓](../../practice/graphs/codeforces_641f.cpp "Accepted solution")
-- [CSES 2138 - Reachable Nodes](https://cses.fi/problemset/task/2138)
+- [CSES 2138 - Reachable Nodes](https://cses.fi/problemset/task/2138) [✓](../../practice/graphs/cses_2138.cpp "Accepted solution")
 - [UVa 334 - Identifying Concurrent Events](https://onlinejudge.org/external/3/334.pdf) [✓](../../practice/graphs/uva_334.cpp "Accepted solution")
 - [UVa 925 - No more prerequisites, please!](https://onlinejudge.org/external/9/925.pdf) [✓](../../practice/graphs/uva_925.cpp "Accepted solution")
 
