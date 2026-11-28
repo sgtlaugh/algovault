@@ -40,7 +40,7 @@
 - [POJ 1180 - Batch Scheduling](http://poj.org/problem?id=1180) [✓](../../practice/data_structures/poj_1180_convex_hull_trick.cpp "Accepted solution")
 - [SPOJ ACQUIRE - Land Acquisition](https://www.spoj.com/problems/ACQUIRE/) [✓](../../practice/data_structures/spoj_acquire_convex_hull_trick.cpp "Accepted solution")
 - [SPOJ APIO10A - Commando](https://www.spoj.com/problems/APIO10A/) [✓](../../practice/data_structures/spoj_apio10a.cpp "Accepted solution")
-- [yukicoder 1297](https://yukicoder.me/problems/no/1297)
+- [yukicoder 1297](https://yukicoder.me/problems/no/1297) [✓](../../practice/data_structures/yukicoder_1297.cpp "Accepted solution")
 - [yukicoder 2012 - Largest Triangle](https://yukicoder.me/problems/no/2012)
 
 #### [Coordinate Compression](coordinate_compression.cpp)
