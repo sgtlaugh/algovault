@@ -497,7 +497,7 @@
 - [UVa 13000 - VIP Treatment](https://onlinejudge.org/external/130/13000.pdf) [✓](../../practice/graphs/uva_13000.cpp "Accepted solution")
 - [UVa 13020 - Landscaping](https://onlinejudge.org/external/130/13020.pdf) [✓](../../practice/graphs/uva_13020.cpp "Accepted solution")
 - [yukicoder 177](https://yukicoder.me/problems/no/177)
-- [yukicoder 1541](https://yukicoder.me/problems/no/1541)
+- [yukicoder 1541](https://yukicoder.me/problems/no/1541) [✓](../../practice/graphs/yukicoder_1541.cpp "Accepted solution")
 - [yukicoder 2320 - Game World for PvP](https://yukicoder.me/problems/no/2320)
 
 #### [Maximum Flow, HLPP](hlpp.cpp)
