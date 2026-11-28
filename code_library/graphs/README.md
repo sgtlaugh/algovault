@@ -308,7 +308,7 @@
 - [UVa 13211 - Geonosis](https://onlinejudge.org/external/132/13211.pdf) [✓](../../practice/graphs/uva_13211.cpp "Accepted solution")
 - [UVa 13249 - A Contest to Meet](https://onlinejudge.org/external/132/13249.pdf) [✓](../../practice/graphs/uva_13249.cpp "Accepted solution")
 - [yukicoder 17](https://yukicoder.me/problems/no/17)
-- [yukicoder 1344 - Typical Shortest Path Sum](https://yukicoder.me/problems/no/1344)
+- [yukicoder 1344 - Typical Shortest Path Sum](https://yukicoder.me/problems/no/1344) [✓](../../practice/graphs/yukicoder_1344.cpp "Accepted solution")
 
 #### [Functional Graph](functional_graph.cpp)
 
