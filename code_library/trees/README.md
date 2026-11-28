@@ -138,7 +138,7 @@
 - [USACO 814 - Directory Traversal](https://usaco.org/index.php?page=viewproblem2&cpid=814) [✓](../../practice/trees/usaco_814.cpp "Accepted solution")
 - [UVa 12223 - Moving to Nuremberg](https://onlinejudge.org/external/122/12223.pdf) [✓](../../practice/trees/uva_12223.cpp "Accepted solution")
 - [yukicoder 1295](https://yukicoder.me/problems/no/1295) [✓](../../practice/trees/yukicoder_1295.cpp "Accepted solution")
-- [yukicoder 1718 - Random Squirrel](https://yukicoder.me/problems/no/1718)
+- [yukicoder 1718 - Random Squirrel](https://yukicoder.me/problems/no/1718) [✓](../../practice/trees/yukicoder_1718.cpp "Accepted solution")
 - [yukicoder 1976 - Cut then Connect](https://yukicoder.me/problems/no/1976)
 - [yukicoder 2360 - Path to Integer](https://yukicoder.me/problems/no/2360)
 
