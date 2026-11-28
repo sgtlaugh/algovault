@@ -124,7 +124,7 @@
 - [yukicoder 1201](https://yukicoder.me/problems/no/1201) [✓](../../practice/number_theory/yukicoder_1201.cpp "Accepted solution")
 - [yukicoder 2066 - Simple Math !](https://yukicoder.me/problems/no/2066) [✓](../../practice/number_theory/yukicoder_2066.cpp "Accepted solution")
 - [yukicoder 2259 - Gas Station](https://yukicoder.me/problems/no/2259)
-- [yukicoder 2280 - FizzBuzz Difference](https://yukicoder.me/problems/no/2280)
+- [yukicoder 2280 - FizzBuzz Difference](https://yukicoder.me/problems/no/2280) [✓](../../practice/number_theory/yukicoder_2280.cpp "Accepted solution")
 
 #### [Integer Root](integer_root.cpp)
 
