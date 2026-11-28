@@ -73,7 +73,7 @@
 - [UVa 13101 - Tobby on Tree](https://onlinejudge.org/external/131/13101.pdf) [✓](../../practice/trees/uva_13101.cpp "Accepted solution")
 - [UVa 13139 - Lucas Numbers](https://onlinejudge.org/external/131/13139.pdf) [✓](../../practice/trees/uva_13139.cpp "Accepted solution")
 - [UVa 13229 - Alice's Travels](https://onlinejudge.org/external/132/13229.pdf) [✓](../../practice/trees/uva_13229.cpp "Accepted solution")
-- [yukicoder 235](https://yukicoder.me/problems/no/235)
+- [yukicoder 235](https://yukicoder.me/problems/no/235) [✓](../../practice/trees/yukicoder_235.cpp "Accepted solution")
 - [yukicoder 1197](https://yukicoder.me/problems/no/1197)
 
 #### [Leaf Peeling](leaf_peeling.cpp)
