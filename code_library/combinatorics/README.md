@@ -21,7 +21,6 @@
 #### [Bernoulli Numbers](bernoulli_numbers.cpp)
 
 - [UVa 766 - Sum of powers](https://onlinejudge.org/external/7/766.pdf) [✓](../../practice/combinatorics/uva_766.cpp "Accepted solution")
-- [yukicoder 1357 - Nada junior high school entrance examination 3rd day](https://yukicoder.me/problems/no/1357)
 
 #### [Binomial Coefficients](binomial_coefficients.cpp)
 
