@@ -177,7 +177,7 @@
 - [CSES 1654 - SOS Bit Problem](https://cses.fi/problemset/task/1654) [✓](../../practice/algebra/cses_1654.cpp "Accepted solution")
 - [oj.uz JOI18_snake_escaping - Snake Escaping](https://oj.uz/problem/view/JOI18_snake_escaping) [✓](../../practice/algebra/oj_uz_joi18_snake_escaping.cpp "Accepted solution")
 - [USACO 1309 - Problem Setting](https://usaco.org/index.php?page=viewproblem2&cpid=1309) [✓](../../practice/algebra/usaco_1309.cpp "Accepted solution")
-- [yukicoder 2507 - Yet Another Subgraph Counting](https://yukicoder.me/problems/no/2507)
+- [yukicoder 2507 - Yet Another Subgraph Counting](https://yukicoder.me/problems/no/2507) [✓](../../practice/algebra/yukicoder_2507.cpp "Accepted solution")
 
 #### [Walsh-Hadamard Transform](walsh_hadamard.cpp)
 
