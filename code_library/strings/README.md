@@ -196,7 +196,7 @@
 - [UVa 12833 - Daily Potato](https://onlinejudge.org/external/128/12833.pdf) [✓](../../practice/strings/uva_12833_palindromic_tree.cpp "Accepted solution")
 - [yukicoder 263 - Common Palindromes Extra](https://yukicoder.me/problems/no/263) [✓](../../practice/strings/yukicoder_263.cpp "Accepted solution")
 - [yukicoder 465 - PPPPPPPPPPPPPPPPAPPPPPPPP](https://yukicoder.me/problems/no/465) [✓](../../practice/strings/yukicoder_465.cpp "Accepted solution")
-- [yukicoder 2606 - Mirror Relay](https://yukicoder.me/problems/no/2606)
+- [yukicoder 2606 - Mirror Relay](https://yukicoder.me/problems/no/2606) [✓](../../practice/strings/yukicoder_2606.cpp "Accepted solution")
 
 #### [Subsequence Automaton](subsequence_automaton.cpp)
 
