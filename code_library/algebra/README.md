@@ -166,7 +166,7 @@
 
 #### [Subset Convolution and SOS DP](subset_convolution.cpp)
 
-- [AtCoder ABC213 G - Connectivity 2](https://atcoder.jp/contests/abc213/tasks/abc213_g)
+- [AtCoder ABC213 G - Connectivity 2](https://atcoder.jp/contests/abc213/tasks/abc213_g) [✓](../../practice/algebra/atcoder_abc213_g.cpp "Accepted solution")
 - [AtCoder ABC253 Ex - We Love Forest](https://atcoder.jp/contests/abc253/tasks/abc253_h)
 - [AtCoder ARC105 F - Lights Out on Connected Graph](https://atcoder.jp/contests/arc105/tasks/arc105_f)
 - [Codeforces 165E - Compatible Numbers](https://codeforces.com/problemset/problem/165/E) [✓](../../practice/algebra/codeforces_165e.cpp "Accepted solution")
