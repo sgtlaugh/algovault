@@ -83,4 +83,4 @@
 - [UVa 10385 - Duathlon](https://onlinejudge.org/external/103/10385.pdf) [✓](../../practice/numerical/uva_10385.cpp "Accepted solution")
 - [UVa 12197 - Trick or Treat](https://onlinejudge.org/external/121/12197.pdf) [✓](../../practice/numerical/uva_12197.cpp "Accepted solution")
 - [UVa 13010 - Galactic taxes](https://onlinejudge.org/external/130/13010.pdf) [✓](../../practice/numerical/uva_13010.cpp "Accepted solution")
-- [yukicoder 2276 - I Want AC](https://yukicoder.me/problems/no/2276)
+- [yukicoder 2276 - I Want AC](https://yukicoder.me/problems/no/2276) [✓](../../practice/numerical/yukicoder_2276.cpp "Accepted solution")
