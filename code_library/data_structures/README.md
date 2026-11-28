@@ -371,7 +371,7 @@
 
 #### [Ordered Set](ordered_set.cpp)
 
-- [AOJ 0343 - Programming Contest II](https://onlinejudge.u-aizu.ac.jp/problems/0343)
+- [AOJ 0343 - Programming Contest II](https://onlinejudge.u-aizu.ac.jp/problems/0343) [✓](../../practice/data_structures/aoj_0343.cpp "Accepted solution")
 - [CSES 1076 - Sliding Window Median](https://cses.fi/problemset/task/1076) [✓](../../practice/data_structures/cses_1076.cpp "Accepted solution")
 - [CSES 1749 - List Removals](https://cses.fi/problemset/task/1749) [✓](../../practice/data_structures/cses_1749.cpp "Accepted solution")
 - [CSES 2163 - Josephus Problem II](https://cses.fi/problemset/task/2163) [✓](../../practice/data_structures/cses_2163.cpp "Accepted solution")
