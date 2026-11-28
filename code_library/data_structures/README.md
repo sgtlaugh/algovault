@@ -367,7 +367,7 @@
 - [UVa 12674 - Go up the ultras](https://onlinejudge.org/external/126/12674.pdf) [✓](../../practice/data_structures/uva_12674.cpp "Accepted solution")
 - [UVa 13137 - Progressions](https://onlinejudge.org/external/131/13137.pdf) [✓](../../practice/data_structures/uva_13137.cpp "Accepted solution")
 - [UVa 13283 - Table](https://onlinejudge.org/external/132/13283.pdf) [✓](../../practice/data_structures/uva_13283.cpp "Accepted solution")
-- [yukicoder 2574 - Defect-free Rectangles](https://yukicoder.me/problems/no/2574)
+- [yukicoder 2574 - Defect-free Rectangles](https://yukicoder.me/problems/no/2574) [✓](../../practice/data_structures/yukicoder_2574.cpp "Accepted solution")
 
 #### [Ordered Set](ordered_set.cpp)
 
