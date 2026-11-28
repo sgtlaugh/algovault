@@ -33,7 +33,7 @@
 - [UVa 12161 - Ironman Race in Treeland](https://onlinejudge.org/external/121/12161.pdf) [✓](../../practice/trees/uva_12161.cpp "Accepted solution")
 - [UVa 13260 - Alice's Travels II](https://onlinejudge.org/external/132/13260.pdf) [✓](../../practice/trees/uva_13260.cpp "Accepted solution")
 - [yukicoder 1038 - TreeAddQuery](https://yukicoder.me/problems/no/1038) [✓](../../practice/trees/yukicoder_1038.cpp "Accepted solution")
-- [yukicoder 1796](https://yukicoder.me/problems/no/1796)
+- [yukicoder 1796](https://yukicoder.me/problems/no/1796) [✓](../../practice/trees/yukicoder_1796.cpp "Accepted solution")
 - [yukicoder 2892 - Lime and Karin](https://yukicoder.me/problems/no/2892) [✓](../../practice/trees/yukicoder_2892.cpp "Accepted solution")
 
 #### [DSU on Tree](dsu_on_tree.cpp)
