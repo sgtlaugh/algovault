@@ -103,7 +103,7 @@
 - [Codeforces 484E - Sign on Fence](https://codeforces.com/problemset/problem/484/E) [✓](../../practice/misc/codeforces_484e.cpp "Accepted solution")
 - [CSES 2101 - New Roads Queries](https://cses.fi/problemset/task/2101) [✓](../../practice/misc/cses_2101.cpp "Accepted solution")
 - [SPOJ METEORS - Meteors](https://www.spoj.com/problems/METEORS/) [✓](../../practice/misc/spoj_meteors.cpp "Accepted solution")
-- [yukicoder 3314 - Library Rearrangement](https://yukicoder.me/problems/no/3314)
+- [yukicoder 3314 - Library Rearrangement](https://yukicoder.me/problems/no/3314) [✓](../../practice/misc/yukicoder_3314.cpp "Accepted solution")
 
 #### [Radix Sort](radix_sort.cpp)
 
