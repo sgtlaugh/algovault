@@ -127,7 +127,7 @@
 
 - [CodeChef GERALD07 - Chef and Graph Queries](https://www.codechef.com/problems/GERALD07) [✓](../../practice/data_structures/codechef_gerald07_rollback_dsu.cpp "Accepted solution")
 - [Codeforces 1140F - Extending Set of Points](https://codeforces.com/problemset/problem/1140/F) [✓](../../practice/data_structures/codeforces_1140f.cpp "Accepted solution")
-- [Codeforces 1386C - Joker](https://codeforces.com/problemset/problem/1386/C)
+- [Codeforces 1386C - Joker](https://codeforces.com/problemset/problem/1386/C) [✓](../../practice/data_structures/codeforces_1386c.cpp "Accepted solution")
 
 #### [Disjoint Sparse Table](disjoint_sparse_table.cpp)
 
