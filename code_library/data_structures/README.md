@@ -470,7 +470,7 @@
 - [UVa 12477 - Good Measures of Dispersion](https://onlinejudge.org/external/124/12477.pdf) [✓](../../practice/data_structures/uva_12477.cpp "Accepted solution")
 - [UVa 12501 - Bulky process of bulk reduction](https://onlinejudge.org/external/125/12501.pdf) [✓](../../practice/data_structures/uva_12501.cpp "Accepted solution")
 - [UVa 12532 - Interval Product](https://onlinejudge.org/external/125/12532.pdf) [✓](../../practice/data_structures/uva_12532.cpp "Accepted solution")
-- [yukicoder 255](https://yukicoder.me/problems/no/255)
+- [yukicoder 255](https://yukicoder.me/problems/no/255) [✓](../../practice/data_structures/yukicoder_255.cpp "Accepted solution")
 - [yukicoder 426](https://yukicoder.me/problems/no/426)
 - [yukicoder 749](https://yukicoder.me/problems/no/749)
 - [yukicoder 1234](https://yukicoder.me/problems/no/1234)
