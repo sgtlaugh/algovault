@@ -54,7 +54,7 @@
 #### [Concave 1D1D DP](concave_1d1d_dp.cpp)
 
 - [LibreOJ 10188](https://loj.ac/p/10188) [✓](../../practice/dp/libreoj_10188.cpp "Accepted solution")
-- [Luogu P1912](https://www.luogu.com.cn/problem/P1912)
+- [Luogu P1912](https://www.luogu.com.cn/problem/P1912) [✓](../../practice/dp/luogu_p1912.cpp "Accepted solution")
 - [yukicoder 705](https://yukicoder.me/problems/no/705) [✓](../../practice/dp/yukicoder_705.cpp "Accepted solution")
 
 #### [Divide and Conquer DP](divide_conquer_dp.cpp)
