@@ -151,7 +151,7 @@
 #### [Meet in the Middle](meet_in_the_middle.cpp)
 
 - [AtCoder ABC184 F - Programming Contest](https://atcoder.jp/contests/abc184/tasks/abc184_f) [✓](../../practice/dp/atcoder_abc184_f.cpp "Accepted solution")
-- [CSES 1628 - Meet in the Middle](https://cses.fi/problemset/task/1628)
+- [CSES 1628 - Meet in the Middle](https://cses.fi/problemset/task/1628) [✓](../../practice/dp/cses_1628.cpp "Accepted solution")
 - [SPOJ SUBSUMS - Subset Sums](https://www.spoj.com/problems/SUBSUMS/)
 - [UVa 12911 - Subset sum](https://onlinejudge.org/external/129/12911.pdf) [✓](../../practice/dp/uva_12911.cpp "Accepted solution")
 
