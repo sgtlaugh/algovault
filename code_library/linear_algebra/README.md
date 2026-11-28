@@ -121,7 +121,7 @@
 - [UVa 13136 - Recurrences](https://onlinejudge.org/external/131/13136.pdf) [✓](../../practice/linear_algebra/uva_13136.cpp "Accepted solution")
 - [UVa 13284 - Macarons](https://onlinejudge.org/external/132/13284.pdf) [✓](../../practice/linear_algebra/uva_13284.cpp "Accepted solution")
 - [yukicoder 1340](https://yukicoder.me/problems/no/1340) [✓](../../practice/linear_algebra/yukicoder_1340.cpp "Accepted solution")
-- [yukicoder 1750](https://yukicoder.me/problems/no/1750)
+- [yukicoder 1750](https://yukicoder.me/problems/no/1750) [✓](../../practice/linear_algebra/yukicoder_1750.cpp "Accepted solution")
 - [yukicoder 1810 - RGB Biscuits](https://yukicoder.me/problems/no/1810)
 
 #### [Matrix Permanent](permanent.cpp)
