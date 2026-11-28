@@ -325,7 +325,7 @@
 
 #### [Mo's Algorithm On Tree Paths](tree_path_mo.cpp)
 
-- [Codeforces 852I - Dating](https://codeforces.com/problemset/problem/852/I)
+- [Codeforces 852I - Dating](https://codeforces.com/problemset/problem/852/I) [✓](../../practice/data_structures/codeforces_852i.cpp "Accepted solution")
 - [Codeforces Gym 100962F - Frank Sinatra](https://codeforces.com/gym/100962/problem/F) [✓](../../practice/data_structures/codeforces_gym_100962f.cpp "Accepted solution")
 - [Codeforces Gym 101161E - ACM Tax](https://codeforces.com/gym/101161/problem/E) [✓](../../practice/data_structures/codeforces_gym_101161e_tree_path_mo.cpp "Accepted solution")
 - [SPOJ COT2 - Count on a tree II](https://www.spoj.com/problems/COT2/) [✓](../../practice/data_structures/spoj_cot2.cpp "Accepted solution")
