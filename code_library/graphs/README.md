@@ -530,7 +530,7 @@
 - [UVa 12623 - Choosing Presents](https://onlinejudge.org/external/126/12623.pdf) [✓](../../practice/graphs/uva_12623.cpp "Accepted solution")
 - [UVa 12774 - Game of Throne Season 2](https://onlinejudge.org/external/127/12774.pdf) [✓](../../practice/graphs/uva_12774.cpp "Accepted solution")
 - [UVa 12821 - Double Shortest Paths](https://onlinejudge.org/external/128/12821.pdf) [✓](../../practice/graphs/uva_12821.cpp "Accepted solution")
-- [yukicoder 1288 - yuki collection](https://yukicoder.me/problems/no/1288)
+- [yukicoder 1288 - yuki collection](https://yukicoder.me/problems/no/1288) [✓](../../practice/graphs/yukicoder_1288.cpp "Accepted solution")
 - [yukicoder 1301 - Strange Graph Shortest Path](https://yukicoder.me/problems/no/1301)
 - [yukicoder 1324 - Approximate the Matrix](https://yukicoder.me/problems/no/1324)
 - [yukicoder 1341](https://yukicoder.me/problems/no/1341)
