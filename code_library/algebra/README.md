@@ -135,7 +135,7 @@
 - [Codeforces Gym 100524D - Dichromatic Trees](https://codeforces.com/gym/100524/problem/D) [✓](../../practice/algebra/codeforces_gym_100524d_ntt.cpp "Accepted solution")
 - [UVa 1733 - Design New Capital](https://onlinejudge.org/external/17/1733.pdf) [✓](../../practice/algebra/uva_1733_ntt.cpp "Accepted solution")
 - [UVa 11640 - Mayor Election](https://onlinejudge.org/external/116/11640.pdf) [✓](../../practice/algebra/uva_11640_ntt.cpp "Accepted solution")
-- [yukicoder 1857 - Gacha Addiction](https://yukicoder.me/problems/no/1857)
+- [yukicoder 1857 - Gacha Addiction](https://yukicoder.me/problems/no/1857) [✓](../../practice/algebra/yukicoder_1857.cpp "Accepted solution")
 
 #### [Online Convolution](online_convolution.cpp)
 
