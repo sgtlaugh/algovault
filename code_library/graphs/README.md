@@ -313,7 +313,7 @@
 #### [Functional Graph](functional_graph.cpp)
 
 - [AtCoder ABC357 E - Reachability in Functional Graph](https://atcoder.jp/contests/abc357/tasks/abc357_e) [✓](../../practice/graphs/atcoder_abc357_e.cpp "Accepted solution")
-- [CSES 1160 - Planets Queries II](https://cses.fi/problemset/task/1160)
+- [CSES 1160 - Planets Queries II](https://cses.fi/problemset/task/1160) [✓](../../practice/graphs/cses_1160.cpp "Accepted solution")
 - [CSES 1750 - Planets Queries I](https://cses.fi/problemset/task/1750)
 - [UVa 11634 - Generate random numbers](https://onlinejudge.org/external/116/11634.pdf) [✓](../../practice/graphs/uva_11634.cpp "Accepted solution")
 - [UVa 12442 - Forwarding Emails](https://onlinejudge.org/external/124/12442.pdf) [✓](../../practice/graphs/uva_12442.cpp "Accepted solution")
