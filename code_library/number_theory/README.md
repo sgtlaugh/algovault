@@ -27,7 +27,7 @@
 - [SPOJ PIBO2 - Fibonacci vs Polynomial (HARD)](https://www.spoj.com/problems/PIBO2/) [✓](../../practice/number_theory/spoj_pibo2.cpp "Accepted solution")
 - [UVa 1426 - Discrete Square Roots](https://onlinejudge.org/external/14/1426.pdf) [✓](../../practice/number_theory/uva_1426.cpp "Accepted solution")
 - [UVa 11754 - Code Feat](https://onlinejudge.org/external/117/11754.pdf) [✓](../../practice/number_theory/uva_11754.cpp "Accepted solution")
-- [yukicoder 187](https://yukicoder.me/problems/no/187)
+- [yukicoder 187](https://yukicoder.me/problems/no/187) [✓](../../practice/number_theory/yukicoder_187.cpp "Accepted solution")
 - [yukicoder 2119](https://yukicoder.me/problems/no/2119)
 
 #### [Continued Fractions](continued_fractions.cpp)
