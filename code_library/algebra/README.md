@@ -194,4 +194,4 @@
 - [SPOJ VECTAR1 - Matrices with XOR property](https://www.spoj.com/problems/VECTAR1/) [✓](../../practice/algebra/spoj_vectar1.cpp "Accepted solution")
 - [UVa 13277 - XOR Path](https://onlinejudge.org/external/132/13277.pdf) [✓](../../practice/algebra/uva_13277.cpp "Accepted solution")
 - [yukicoder 1142](https://yukicoder.me/problems/no/1142) [✓](../../practice/algebra/yukicoder_1142.cpp "Accepted solution")
-- [yukicoder 1753 - Don't cheat.](https://yukicoder.me/problems/no/1753)
+- [yukicoder 1753 - Don't cheat.](https://yukicoder.me/problems/no/1753) [✓](../../practice/algebra/yukicoder_1753.cpp "Accepted solution")
