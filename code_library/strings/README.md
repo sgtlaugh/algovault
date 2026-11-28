@@ -286,7 +286,7 @@
 #### [Wildcard Matching](wildcard_matching.cpp)
 
 - [Codeforces 754E - Dasha and cyclic table](https://codeforces.com/problemset/problem/754/E) [✓](../../practice/strings/codeforces_754e_wildcard_matching.cpp "Accepted solution")
-- [yukicoder 2231 - Surprising Flash!](https://yukicoder.me/problems/no/2231)
+- [yukicoder 2231 - Surprising Flash!](https://yukicoder.me/problems/no/2231) [✓](../../practice/strings/yukicoder_2231.cpp "Accepted solution")
 
 #### [Z Algorithm](z_algorithm.cpp)
 
