@@ -40,7 +40,7 @@
 - [SPOJ ADACOINS - Ada and Coins](https://www.spoj.com/problems/ADACOINS/) [✓](../../practice/dp/spoj_adacoins.cpp "Accepted solution")
 - [SPOJ FCANDY - Candy (Again)](https://www.spoj.com/problems/FCANDY/) [✓](../../practice/dp/spoj_fcandy.cpp "Accepted solution")
 - [UVa 711 - Dividing up](https://onlinejudge.org/external/7/711.pdf) [✓](../../practice/dp/uva_711.cpp "Accepted solution")
-- [yukicoder 4](https://yukicoder.me/problems/no/4)
+- [yukicoder 4](https://yukicoder.me/problems/no/4) [✓](../../practice/dp/yukicoder_4.cpp "Accepted solution")
 
 #### [CKY](cky.cpp)
 
