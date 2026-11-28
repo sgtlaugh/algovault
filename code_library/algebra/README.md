@@ -193,5 +193,5 @@
 - [HDU 5909 - Tree Cutting](https://acm.hdu.edu.cn/showproblem.php?pid=5909) [✓](../../practice/algebra/hdu_5909.cpp "Accepted solution")
 - [SPOJ VECTAR1 - Matrices with XOR property](https://www.spoj.com/problems/VECTAR1/) [✓](../../practice/algebra/spoj_vectar1.cpp "Accepted solution")
 - [UVa 13277 - XOR Path](https://onlinejudge.org/external/132/13277.pdf) [✓](../../practice/algebra/uva_13277.cpp "Accepted solution")
-- [yukicoder 1142](https://yukicoder.me/problems/no/1142)
+- [yukicoder 1142](https://yukicoder.me/problems/no/1142) [✓](../../practice/algebra/yukicoder_1142.cpp "Accepted solution")
 - [yukicoder 1753 - Don't cheat.](https://yukicoder.me/problems/no/1753)
