@@ -113,7 +113,7 @@
 
 #### [Permutation Cycles](permutation_cycles.cpp)
 
-- [AtCoder JAG2013SUMMER-WARMINGUP H - Shuffling Machine](https://atcoder.jp/contests/jag2013summer-warmingup/tasks/icpc2013summer_warmingUp_h)
+- [AtCoder JAG2013SUMMER-WARMINGUP H - Shuffling Machine](https://atcoder.jp/contests/jag2013summer-warmingup/tasks/icpc2013summer_warmingUp_h) [✓](../../practice/combinatorics/atcoder_jag2013summer_warmingup_h.cpp "Accepted solution")
 - [CodeChef RIFFLES - Chef and Riffles](https://www.codechef.com/problems/RIFFLES) [✓](../../practice/combinatorics/codechef_riffles.cpp "Accepted solution")
 - [Codeforces 755F - PolandBall and Gifts](https://codeforces.com/problemset/problem/755/F) [✓](../../practice/combinatorics/codeforces_755f.cpp "Accepted solution")
 - [CSES 1698 - Swap Round Sorting](https://cses.fi/problemset/task/1698) [✓](../../practice/combinatorics/cses_1698.cpp "Accepted solution")
