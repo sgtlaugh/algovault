@@ -116,7 +116,7 @@
 - [UVa 11870 - Antonyms](https://onlinejudge.org/external/118/11870.pdf) [✓](../../practice/data_structures/uva_11870.cpp "Accepted solution")
 - [UVa 12232 - Exclusive-OR](https://onlinejudge.org/external/122/12232.pdf) [✓](../../practice/data_structures/uva_12232.cpp "Accepted solution")
 - [UVa 12360 - Elecrical Pollution](https://onlinejudge.org/external/123/12360.pdf) [✓](../../practice/data_structures/uva_12360.cpp "Accepted solution")
-- [yukicoder 2294 - Union Path Query (Easy)](https://yukicoder.me/problems/no/2294)
+- [yukicoder 2294 - Union Path Query (Easy)](https://yukicoder.me/problems/no/2294) [✓](../../practice/data_structures/yukicoder_2294.cpp "Accepted solution")
 
 #### [Disjoint Set Union, Range Parallel](range_parallel_dsu.cpp)
 
