@@ -533,7 +533,7 @@
 - [yukicoder 1288 - yuki collection](https://yukicoder.me/problems/no/1288) [✓](../../practice/graphs/yukicoder_1288.cpp "Accepted solution")
 - [yukicoder 1301 - Strange Graph Shortest Path](https://yukicoder.me/problems/no/1301) [✓](../../practice/graphs/yukicoder_1301.cpp "Accepted solution")
 - [yukicoder 1324 - Approximate the Matrix](https://yukicoder.me/problems/no/1324) [✓](../../practice/graphs/yukicoder_1324.cpp "Accepted solution")
-- [yukicoder 1341](https://yukicoder.me/problems/no/1341)
+- [yukicoder 1341](https://yukicoder.me/problems/no/1341) [✓](../../practice/graphs/yukicoder_1341.cpp "Accepted solution")
 - [yukicoder 1678 - Coin Trade (Multiple)](https://yukicoder.me/problems/no/1678)
 - [yukicoder 2604 - Initial Motion](https://yukicoder.me/problems/no/2604)
 
