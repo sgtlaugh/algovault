@@ -212,7 +212,7 @@
 - [UVa 13009 - Fence the vegetables fail](https://onlinejudge.org/external/130/13009.pdf) [✓](../../practice/data_structures/uva_13009.cpp "Accepted solution")
 - [UVa 13138 - Kites](https://onlinejudge.org/external/131/13138.pdf) [✓](../../practice/data_structures/uva_13138.cpp "Accepted solution")
 - [UVa 13212 - How many inversions?](https://onlinejudge.org/external/132/13212.pdf) [✓](../../practice/data_structures/uva_13212.cpp "Accepted solution")
-- [yukicoder 694 - square1001 and Permutation 3](https://yukicoder.me/problems/no/694)
+- [yukicoder 694 - square1001 and Permutation 3](https://yukicoder.me/problems/no/694) [✓](../../practice/data_structures/yukicoder_694.cpp "Accepted solution")
 
 #### [Fenwick Tree 2D](fenwick_tree_2D.cpp)
 
