@@ -74,7 +74,7 @@
 - [UVa 13139 - Lucas Numbers](https://onlinejudge.org/external/131/13139.pdf) [✓](../../practice/trees/uva_13139.cpp "Accepted solution")
 - [UVa 13229 - Alice's Travels](https://onlinejudge.org/external/132/13229.pdf) [✓](../../practice/trees/uva_13229.cpp "Accepted solution")
 - [yukicoder 235](https://yukicoder.me/problems/no/235) [✓](../../practice/trees/yukicoder_235.cpp "Accepted solution")
-- [yukicoder 1197](https://yukicoder.me/problems/no/1197)
+- [yukicoder 1197](https://yukicoder.me/problems/no/1197) [✓](../../practice/trees/yukicoder_1197.cpp "Accepted solution")
 
 #### [Leaf Peeling](leaf_peeling.cpp)
 
