@@ -321,7 +321,7 @@
 - [SPOJ KDOMINO - K-dominant array](https://www.spoj.com/problems/KDOMINO/) [✓](../../practice/data_structures/spoj_kdomino.cpp "Accepted solution")
 - [SPOJ ZQUERY - Zero Query](https://www.spoj.com/problems/ZQUERY/) [✓](../../practice/data_structures/spoj_zquery.cpp "Accepted solution")
 - [UVa 11898 - Killer Problem](https://onlinejudge.org/external/118/11898.pdf) [✓](../../practice/data_structures/uva_11898.cpp "Accepted solution")
-- [yukicoder 1270 - Range Arrange Query](https://yukicoder.me/problems/no/1270)
+- [yukicoder 1270 - Range Arrange Query](https://yukicoder.me/problems/no/1270) [✓](../../practice/data_structures/yukicoder_1270.cpp "Accepted solution")
 
 #### [Mo's Algorithm On Tree Paths](tree_path_mo.cpp)
 
