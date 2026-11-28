@@ -24,7 +24,7 @@
 - [AtCoder JOISC2019 A](https://atcoder.jp/contests/joisc2019/tasks/joisc2019_a) [✓](../../practice/data_structures/atcoder_joisc2019_a.cpp "Accepted solution")
 - [Codeforces 848C - Goodbye Souvenir](https://codeforces.com/problemset/problem/848/C) [✓](../../practice/data_structures/codeforces_848c.cpp "Accepted solution")
 - [LibreOJ 112](https://loj.ac/p/112) [✓](../../practice/data_structures/libreoj_112.cpp "Accepted solution")
-- [LibreOJ 3146](https://loj.ac/p/3146)
+- [LibreOJ 3146](https://loj.ac/p/3146) [✓](../../practice/data_structures/libreoj_3146.cpp "Accepted solution")
 
 #### [Convex Hull Trick](convex_hull_trick.cpp)
 
