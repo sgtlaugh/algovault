@@ -393,7 +393,7 @@
 
 - [AtCoder PAKENCAMP-2022-DAY1 J - An Unusual King in Paken Kingdom](https://atcoder.jp/contests/pakencamp-2022-day1/tasks/pakencamp_2022_day1_j) [✓](../../practice/data_structures/atcoder_pakencamp_2022_day1_j.cpp "Accepted solution")
 - [AtCoder UTPC2011 L](https://atcoder.jp/contests/utpc2011/tasks/utpc2011_12) [✓](../../practice/data_structures/atcoder_utpc2011_l.cpp "Accepted solution")
-- [CodeChef QUERY - Observing the Tree](https://www.codechef.com/problems/QUERY)
+- [CodeChef QUERY - Observing the Tree](https://www.codechef.com/problems/QUERY) [✓](../../practice/data_structures/codechef_query.cpp "Accepted solution")
 - [Codeforces 786C - Till I Collapse](https://codeforces.com/problemset/problem/786/C) [✓](../../practice/data_structures/codeforces_786c.cpp "Accepted solution")
 - [Codeforces 840D - Destiny](https://codeforces.com/problemset/problem/840/D) [✓](../../practice/data_structures/codeforces_840d.cpp "Accepted solution")
 - [Codeforces Gym 101161E - ACM Tax](https://codeforces.com/gym/101161/problem/E) [✓](../../practice/data_structures/codeforces_gym_101161e.cpp "Accepted solution")
