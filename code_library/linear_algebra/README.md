@@ -23,7 +23,7 @@
 - [SPOJ KPMAZE - Maze](https://www.spoj.com/problems/KPMAZE/) [✓](../../practice/linear_algebra/spoj_kpmaze.cpp "Accepted solution")
 - [UVa 10808 - Rational Resistors](https://onlinejudge.org/external/108/10808.pdf) [✓](../../practice/linear_algebra/uva_10808.cpp "Accepted solution")
 - [UVa 12570 - Qualle? Quale?](https://onlinejudge.org/external/125/12570.pdf) [✓](../../practice/linear_algebra/uva_12570.cpp "Accepted solution")
-- [yukicoder 1303 - Inconvenient Kingdom](https://yukicoder.me/problems/no/1303)
+- [yukicoder 1303 - Inconvenient Kingdom](https://yukicoder.me/problems/no/1303) [✓](../../practice/linear_algebra/yukicoder_1303.cpp "Accepted solution")
 
 #### [Freivalds' Algorithm](freivalds_algorithm.cpp)
 
