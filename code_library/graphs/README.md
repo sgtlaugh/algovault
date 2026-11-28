@@ -257,7 +257,7 @@
 
 #### [Find Cycle](find_cycle.cpp)
 
-- [AOJ GRL_4_A - Cycle Detection for a Directed Graph](https://onlinejudge.u-aizu.ac.jp/problems/GRL_4_A)
+- [AOJ GRL_4_A - Cycle Detection for a Directed Graph](https://onlinejudge.u-aizu.ac.jp/problems/GRL_4_A) [✓](../../practice/graphs/aoj_grl_4_a.cpp "Accepted solution")
 - [Codeforces 915D - Almost Acyclic Graph](https://codeforces.com/problemset/problem/915/D)
 - [CSES 1669 - Round Trip](https://cses.fi/problemset/task/1669)
 - [CSES 1678 - Round Trip II](https://cses.fi/problemset/task/1678)
