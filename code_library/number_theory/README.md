@@ -121,7 +121,7 @@
 - [POJ 3530 - A Modular Arithmetic Challenge](http://poj.org/problem?id=3530) [✓](../../practice/number_theory/poj_3530.cpp "Accepted solution")
 - [UVa 12341 - Next to Never](https://onlinejudge.org/external/123/12341.pdf) [✓](../../practice/number_theory/uva_12341.cpp "Accepted solution")
 - [UVa 13041 - Fraction and Sequence](https://onlinejudge.org/external/130/13041.pdf) [✓](../../practice/number_theory/uva_13041.cpp "Accepted solution")
-- [yukicoder 1201](https://yukicoder.me/problems/no/1201)
+- [yukicoder 1201](https://yukicoder.me/problems/no/1201) [✓](../../practice/number_theory/yukicoder_1201.cpp "Accepted solution")
 - [yukicoder 2066 - Simple Math !](https://yukicoder.me/problems/no/2066)
 - [yukicoder 2259 - Gas Station](https://yukicoder.me/problems/no/2259)
 - [yukicoder 2280 - FizzBuzz Difference](https://yukicoder.me/problems/no/2280)
