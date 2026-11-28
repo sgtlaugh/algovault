@@ -137,7 +137,7 @@
 - [UVa 12002 - Happy Birthday](https://onlinejudge.org/external/120/12002.pdf) [✓](../../practice/dp/uva_12002.cpp "Accepted solution")
 - [UVa 12747 - Back to Edit Distance](https://onlinejudge.org/external/127/12747.pdf) [✓](../../practice/dp/uva_12747.cpp "Accepted solution")
 - [yukicoder 992](https://yukicoder.me/problems/no/992) [✓](../../practice/dp/yukicoder_992.cpp "Accepted solution")
-- [yukicoder 2230 - Good Omen of White Lotus](https://yukicoder.me/problems/no/2230)
+- [yukicoder 2230 - Good Omen of White Lotus](https://yukicoder.me/problems/no/2230) [✓](../../practice/dp/yukicoder_2230.cpp "Accepted solution")
 
 #### [Longest Increasing Subsequence, Range Queries](range_lis.cpp)
 
