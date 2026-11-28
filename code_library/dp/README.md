@@ -115,7 +115,7 @@
 
 #### [Longest Increasing Subsequence](lis.cpp)
 
-- [AOJ DPL_1_D - Longest Increasing Subsequence](https://onlinejudge.u-aizu.ac.jp/problems/DPL_1_D)
+- [AOJ DPL_1_D - Longest Increasing Subsequence](https://onlinejudge.u-aizu.ac.jp/problems/DPL_1_D) [✓](../../practice/dp/aoj_dpl_1_d.cpp "Accepted solution")
 - [Codeforces 76F - Tourist](https://codeforces.com/problemset/problem/76/F) [✓](../../practice/dp/codeforces_76f.cpp "Accepted solution")
 - [Codeforces acmsguru 521 - "North-East"](https://codeforces.com/problemsets/acmsguru/problem/99999/521) [✓](../../practice/dp/codeforces_acmsguru_521.cpp "Accepted solution")
 - [Codeforces Gym 102951C - LCS on Permutations](https://codeforces.com/gym/102951/problem/C) [✓](../../practice/dp/codeforces_gym_102951c_lis.cpp "Accepted solution")
