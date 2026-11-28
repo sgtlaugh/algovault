@@ -141,7 +141,7 @@
 
 #### [Longest Increasing Subsequence, Range Queries](range_lis.cpp)
 
-- [LibreOJ 184](https://loj.ac/p/184)
+- [LibreOJ 184](https://loj.ac/p/184) [✓](../../practice/dp/libreoj_184.cpp "Accepted solution")
 - [Luogu P2075](https://www.luogu.com.cn/problem/P2075) [✓](../../practice/dp/luogu_p2075.cpp "Accepted solution")
 
 #### [Maximum Square](maximum_square.cpp)
