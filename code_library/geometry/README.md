@@ -32,7 +32,6 @@
 - [UVa 12237 - Jiajia's Robot](https://onlinejudge.org/external/122/12237.pdf) [✓](../../practice/geometry/uva_12237.cpp "Accepted solution")
 - [UVa 12302 - Nine-Point Circle](https://onlinejudge.org/external/123/12302.pdf) [✓](../../practice/geometry/uva_12302.cpp "Accepted solution")
 - [UVa 12304 - 2D Geometry 110 in 1!](https://onlinejudge.org/external/123/12304.pdf) [✓](../../practice/geometry/uva_12304.cpp "Accepted solution")
-- [yukicoder 2602 - Real Collider](https://yukicoder.me/problems/no/2602)
 
 #### [Closest Pair of Points](closest_pair.cpp)
 

@@ -85,7 +85,6 @@
 - [UVa 12775 - Gift Dilemma](https://onlinejudge.org/external/127/12775.pdf) [✓](../../practice/number_theory/uva_12775.cpp "Accepted solution")
 - [UVa 13250 - Balance Game](https://onlinejudge.org/external/132/13250.pdf) [✓](../../practice/number_theory/uva_13250.cpp "Accepted solution")
 - [UVa 13253 - Rational Coins](https://onlinejudge.org/external/132/13253.pdf) [✓](../../practice/number_theory/uva_13253.cpp "Accepted solution")
-- [yukicoder 1936 - Rational Approximation](https://yukicoder.me/problems/no/1936)
 
 #### [Fast Fibonacci](fast_fibonacci.cpp)
 
@@ -123,7 +122,6 @@
 - [UVa 13041 - Fraction and Sequence](https://onlinejudge.org/external/130/13041.pdf) [✓](../../practice/number_theory/uva_13041.cpp "Accepted solution")
 - [yukicoder 1201](https://yukicoder.me/problems/no/1201) [✓](../../practice/number_theory/yukicoder_1201.cpp "Accepted solution")
 - [yukicoder 2066 - Simple Math !](https://yukicoder.me/problems/no/2066) [✓](../../practice/number_theory/yukicoder_2066.cpp "Accepted solution")
-- [yukicoder 2259 - Gas Station](https://yukicoder.me/problems/no/2259)
 - [yukicoder 2280 - FizzBuzz Difference](https://yukicoder.me/problems/no/2280) [✓](../../practice/number_theory/yukicoder_2280.cpp "Accepted solution")
 
 #### [Integer Root](integer_root.cpp)

@@ -153,7 +153,6 @@
 - [HDU 5322 - Hope](https://acm.hdu.edu.cn/showproblem.php?pid=5322) [✓](../../practice/algebra/hdu_5322_polynomial.cpp "Accepted solution")
 - [HDU 5552 - Bus Routes](https://acm.hdu.edu.cn/showproblem.php?pid=5552) [✓](../../practice/algebra/hdu_5552.cpp "Accepted solution")
 - [UVa 12185 - Wizards](https://onlinejudge.org/external/121/12185.pdf) [✓](../../practice/algebra/uva_12185.cpp "Accepted solution")
-- [yukicoder 1080 - Strange Squared Score Sum](https://yukicoder.me/problems/no/1080)
 - [yukicoder 1145 - Sums of Powers](https://yukicoder.me/problems/no/1145) [✓](../../practice/algebra/yukicoder_1145.cpp "Accepted solution")
 - [yukicoder 1357 - Nada junior high school entrance examination 3rd day](https://yukicoder.me/problems/no/1357) [✓](../../practice/algebra/yukicoder_1357.cpp "Accepted solution")
 - [ZOJ 3874 - Permutation Graph](https://zoj.pintia.cn/problem-sets/91827364500/problems/91827369978) [✓](../../practice/algebra/zoj_3874.cpp "Accepted solution")
@@ -162,7 +161,6 @@
 
 - [Codeforces 1096G - Lucky Tickets](https://codeforces.com/problemset/problem/1096/G) [✓](../../practice/algebra/codeforces_1096g.cpp "Accepted solution")
 - [CSES 1633 - Dice Combinations](https://cses.fi/problemset/task/1633) [✓](../../practice/algebra/cses_1633.cpp "Accepted solution")
-- [CSES 1635 - Coin Combinations I](https://cses.fi/problemset/task/1635)
 - [UVa 674 - Coin Change](https://onlinejudge.org/external/6/674.pdf) [✓](../../practice/algebra/uva_674.cpp "Accepted solution")
 
 #### [Subset Convolution and SOS DP](subset_convolution.cpp)
