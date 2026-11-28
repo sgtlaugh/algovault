@@ -546,7 +546,7 @@
 
 #### [Treap](treap.cpp)
 
-- [AOJ 1508 - RMQ](https://onlinejudge.u-aizu.ac.jp/problems/1508)
+- [AOJ 1508 - RMQ](https://onlinejudge.u-aizu.ac.jp/problems/1508) [✓](../../practice/data_structures/aoj_1508.cpp "Accepted solution")
 - [CodeChef CARDSHUF - Card Shuffle](https://www.codechef.com/problems/CARDSHUF) [✓](../../practice/data_structures/codechef_cardshuf.cpp "Accepted solution")
 - [CodeChef PALINDR - Lucy and Palindromes](https://www.codechef.com/problems/PALINDR) [✓](../../practice/data_structures/codechef_palindr.cpp "Accepted solution")
 - [CodeChef PRESTIGE - The Prestige](https://www.codechef.com/problems/PRESTIGE) [✓](../../practice/data_structures/codechef_prestige.cpp "Accepted solution")
