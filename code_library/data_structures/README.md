@@ -103,7 +103,7 @@
 #### [Disjoint Set Union, Partially Persistent](partially_persistent_dsu.cpp)
 
 - [AtCoder AGC002 D - Stamp Rally](https://atcoder.jp/contests/agc002/tasks/agc002_d) [✓](../../practice/data_structures/atcoder_agc002_d.cpp "Accepted solution")
-- [yukicoder 2295 - Union Path Query (Medium)](https://yukicoder.me/problems/no/2295)
+- [yukicoder 2295 - Union Path Query (Medium)](https://yukicoder.me/problems/no/2295) [✓](../../practice/data_structures/yukicoder_2295.cpp "Accepted solution")
 
 #### [Disjoint Set Union, Potential](potential_dsu.cpp)
 
