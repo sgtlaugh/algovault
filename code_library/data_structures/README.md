@@ -622,4 +622,4 @@
 
 - [Codeforces 1654F - Minimal String Xoration](https://codeforces.com/problemset/problem/1654/F) [✓](../../practice/data_structures/codeforces_1654f.cpp "Accepted solution")
 - [Codeforces 1716E - Swap and Maximum Block](https://codeforces.com/problemset/problem/1716/E) [✓](../../practice/data_structures/codeforces_1716e.cpp "Accepted solution")
-- [yukicoder 1891 - Static Xor Range Composite Query](https://yukicoder.me/problems/no/1891)
+- [yukicoder 1891 - Static Xor Range Composite Query](https://yukicoder.me/problems/no/1891) [✓](../../practice/data_structures/yukicoder_1891.cpp "Accepted solution")
