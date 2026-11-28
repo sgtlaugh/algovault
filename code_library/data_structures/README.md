@@ -334,7 +334,7 @@
 
 - [CodeChef GERALD07 - Chef and Graph Queries](https://www.codechef.com/problems/GERALD07) [✓](../../practice/data_structures/codechef_gerald07_mo_with_rollback.cpp "Accepted solution")
 - [CodeChef QCHEF - Chef and Problems](https://www.codechef.com/problems/QCHEF) [✓](../../practice/data_structures/codechef_qchef.cpp "Accepted solution")
-- [Codeforces 620F - Xors on Segments](https://codeforces.com/problemset/problem/620/F)
+- [Codeforces 620F - Xors on Segments](https://codeforces.com/problemset/problem/620/F) [✓](../../practice/data_structures/codeforces_620f.cpp "Accepted solution")
 
 #### [Mo's Algorithm With Updates](mo_with_updates.cpp)
 
