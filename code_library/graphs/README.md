@@ -377,7 +377,7 @@
 - [UVa 13005 - Blood groups](https://onlinejudge.org/external/130/13005.pdf) [✓](../../practice/graphs/uva_13005.cpp "Accepted solution")
 - [UVa 13100 - Painting the Wall](https://onlinejudge.org/external/131/13100.pdf) [✓](../../practice/graphs/uva_13100.cpp "Accepted solution")
 - [yukicoder 421](https://yukicoder.me/problems/no/421)
-- [yukicoder 1479 - Matrix Eraser](https://yukicoder.me/problems/no/1479)
+- [yukicoder 1479 - Matrix Eraser](https://yukicoder.me/problems/no/1479) [✓](../../practice/graphs/yukicoder_1479.cpp "Accepted solution")
 - [yukicoder 1744 - Selfish Spies 1 (à la Princess' Perfectionism)](https://yukicoder.me/problems/no/1744)
 
 #### [Hungarian Algorithm](hungarian_algorithm.cpp)
