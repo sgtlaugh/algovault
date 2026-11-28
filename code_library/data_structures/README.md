@@ -302,7 +302,7 @@
 - [UVa 1480 - Jewel](https://onlinejudge.org/external/14/1480.pdf) [✓](../../practice/data_structures/uva_1480_merge_sort_tree.cpp "Accepted solution")
 - [UVa 13164 - Performance Review](https://onlinejudge.org/external/131/13164.pdf) [✓](../../practice/data_structures/uva_13164.cpp "Accepted solution")
 - [yukicoder 919 - You Are A Project Manager](https://yukicoder.me/problems/no/919)
-- [yukicoder 1332 - Range Nearest Query](https://yukicoder.me/problems/no/1332)
+- [yukicoder 1332 - Range Nearest Query](https://yukicoder.me/problems/no/1332) [✓](../../practice/data_structures/yukicoder_1332.cpp "Accepted solution")
 
 #### [Mo's Algorithm](mo.cpp)
 
