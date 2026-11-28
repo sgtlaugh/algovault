@@ -301,4 +301,4 @@
 - [Eolymp 1309 - Blocks of string](https://www.eolymp.com/en/problems/1309) [✓](../../practice/strings/eolymp_1309.cpp "Accepted solution")
 - [UVa 11475 - Extend to Palindrome](https://onlinejudge.org/external/114/11475.pdf) [✓](../../practice/strings/uva_11475_z_algorithm.cpp "Accepted solution")
 - [UVa 13258 - Romeo and Juliet Secrets](https://onlinejudge.org/external/132/13258.pdf) [✓](../../practice/strings/uva_13258.cpp "Accepted solution")
-- [yukicoder 1848 - Long Prefixes](https://yukicoder.me/problems/no/1848)
+- [yukicoder 1848 - Long Prefixes](https://yukicoder.me/problems/no/1848) [✓](../../practice/strings/yukicoder_1848.cpp "Accepted solution")
