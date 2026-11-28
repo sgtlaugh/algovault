@@ -33,7 +33,7 @@
 - [UVa 10232 - Bit-wise Sequence](https://onlinejudge.org/external/102/10232.pdf) [✓](../../practice/combinatorics/uva_10232.cpp "Accepted solution")
 - [UVa 11481 - Arrange the Numbers](https://onlinejudge.org/external/114/11481.pdf) [✓](../../practice/combinatorics/uva_11481.cpp "Accepted solution")
 - [UVa 13201 - Sparse Domino Tiling](https://onlinejudge.org/external/132/13201.pdf) [✓](../../practice/combinatorics/uva_13201.cpp "Accepted solution")
-- [yukicoder 2120](https://yukicoder.me/problems/no/2120)
+- [yukicoder 2120](https://yukicoder.me/problems/no/2120) [✓](../../practice/combinatorics/yukicoder_2120.cpp "Accepted solution")
 
 #### [Combinatorics](combinatorics.cpp)
 
