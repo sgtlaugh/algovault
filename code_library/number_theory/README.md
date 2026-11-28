@@ -212,7 +212,7 @@
 #### [Modular Square Root](modular_sqrt.cpp)
 
 - [Luogu P5491](https://www.luogu.com.cn/problem/P5491) [✓](../../practice/number_theory/luogu_p5491.cpp "Accepted solution")
-- [Timus 1132 - Square Root](https://acm.timus.ru/problem.aspx?num=1132)
+- [Timus 1132 - Square Root](https://acm.timus.ru/problem.aspx?num=1132) [✓](../../practice/number_theory/timus_1132.cpp "Accepted solution")
 - [UVa 10831 - Gerg's Cake](https://onlinejudge.org/external/108/10831.pdf) [✓](../../practice/number_theory/uva_10831.cpp "Accepted solution")
 
 #### [Pell Equation](pell_equation.cpp)
