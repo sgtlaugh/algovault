@@ -190,5 +190,5 @@
 - [SPOJ XMAX - XOR Maximization](https://www.spoj.com/problems/XMAX/) [✓](../../practice/linear_algebra/spoj_xmax.cpp "Accepted solution")
 - [UVa 12961 - Lottery](https://onlinejudge.org/external/129/12961.pdf) [✓](../../practice/linear_algebra/uva_12961.cpp "Accepted solution")
 - [UVa 12985 - Ba Gua Zhen](https://onlinejudge.org/external/129/12985.pdf) [✓](../../practice/linear_algebra/uva_12985.cpp "Accepted solution")
-- [yukicoder 184](https://yukicoder.me/problems/no/184)
+- [yukicoder 184](https://yukicoder.me/problems/no/184) [✓](../../practice/linear_algebra/yukicoder_184.cpp "Accepted solution")
 - [yukicoder 1167 - Graduation Trip](https://yukicoder.me/problems/no/1167)
