@@ -175,7 +175,7 @@
 - [UVa 11443 - Tree in a Grid](https://onlinejudge.org/external/114/11443.pdf) [✓](../../practice/dp/uva_11443.cpp "Accepted solution")
 - [UVa 13299 - Tron Garbage Collector](https://onlinejudge.org/external/132/13299.pdf) [✓](../../practice/dp/uva_13299.cpp "Accepted solution")
 - [yukicoder 541](https://yukicoder.me/problems/no/541) [✓](../../practice/dp/yukicoder_541.cpp "Accepted solution")
-- [yukicoder 578](https://yukicoder.me/problems/no/578)
+- [yukicoder 578](https://yukicoder.me/problems/no/578) [✓](../../practice/dp/yukicoder_578.cpp "Accepted solution")
 
 #### [Slope Trick](slope_trick.cpp)
 
