@@ -48,7 +48,7 @@
 - [UVa 602 - What Day Is It?](https://onlinejudge.org/external/6/602.pdf) [✓](../../practice/misc/uva_602.cpp "Accepted solution")
 - [UVa 893 - Y3K Problem](https://onlinejudge.org/external/8/893.pdf) [✓](../../practice/misc/uva_893.cpp "Accepted solution")
 - [UVa 12148 - Electricity](https://onlinejudge.org/external/121/12148.pdf) [✓](../../practice/misc/uva_12148.cpp "Accepted solution")
-- [yukicoder 2109 - Special Week](https://yukicoder.me/problems/no/2109)
+- [yukicoder 2109 - Special Week](https://yukicoder.me/problems/no/2109) [✓](../../practice/misc/yukicoder_2109.cpp "Accepted solution")
 
 #### [Expression Parser](expression_parser.cpp)
 
