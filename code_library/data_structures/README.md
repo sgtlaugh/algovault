@@ -402,7 +402,7 @@
 - [SPOJ GOT - Gao on a tree](https://www.spoj.com/problems/GOT/) [✓](../../practice/data_structures/spoj_got.cpp "Accepted solution")
 - [SPOJ MKTHNUM - K-th Number](https://www.spoj.com/problems/MKTHNUM/) [✓](../../practice/data_structures/spoj_mkthnum_persistent_segment_tree.cpp "Accepted solution")
 - [SPOJ PSEGTREE - Make Versions in Segment Tree](https://www.spoj.com/problems/PSEGTREE/) [✓](../../practice/data_structures/spoj_psegtree.cpp "Accepted solution")
-- [SPOJ TTM - To the moon](https://www.spoj.com/problems/TTM/)
+- [SPOJ TTM - To the moon](https://www.spoj.com/problems/TTM/) [✓](../../practice/data_structures/spoj_ttm.cpp "Accepted solution")
 
 #### [Rope](rope.cpp)
 
