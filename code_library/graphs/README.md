@@ -118,7 +118,7 @@
 - [UVa 12587 - Reduce the Maintenance Cost](https://onlinejudge.org/external/125/12587.pdf) [✓](../../practice/graphs/uva_12587.cpp "Accepted solution")
 - [UVa 12783 - Weak Links](https://onlinejudge.org/external/127/12783.pdf) [✓](../../practice/graphs/uva_12783.cpp "Accepted solution")
 - [UVa 13110 - Funny day in Playland](https://onlinejudge.org/external/131/13110.pdf) [✓](../../practice/graphs/uva_13110.cpp "Accepted solution")
-- [yukicoder 529](https://yukicoder.me/problems/no/529)
+- [yukicoder 529](https://yukicoder.me/problems/no/529) [✓](../../practice/graphs/yukicoder_529.cpp "Accepted solution")
 - [yukicoder 1983](https://yukicoder.me/problems/no/1983) [✓](../../practice/graphs/yukicoder_1983.cpp "Accepted solution")
 
 #### [Cactus Graph](cactus.cpp)
