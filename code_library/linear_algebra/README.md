@@ -69,7 +69,7 @@
 - [Timus 1042 - Central Heating](https://acm.timus.ru/problem.aspx?num=1042) [✓](../../practice/linear_algebra/timus_1042.cpp "Accepted solution")
 - [UVa 1560 - Extended Lights Out](https://onlinejudge.org/external/15/1560.pdf) [✓](../../practice/linear_algebra/uva_1560.cpp "Accepted solution")
 - [UVa 11542 - Square](https://onlinejudge.org/external/115/11542.pdf) [✓](../../practice/linear_algebra/uva_11542.cpp "Accepted solution")
-- [yukicoder 1421](https://yukicoder.me/problems/no/1421)
+- [yukicoder 1421](https://yukicoder.me/problems/no/1421) [✓](../../practice/linear_algebra/yukicoder_1421.cpp "Accepted solution")
 - [yukicoder 3229 - Liar Game Comibination](https://yukicoder.me/problems/no/3229)
 
 #### [Gauss-Jordan, Prime Modulus](gauss_prime_mod.cpp)
