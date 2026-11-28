@@ -185,7 +185,7 @@
 - [oj.uz APIO16_fireworks - Fireworks](https://oj.uz/problem/view/APIO16_fireworks) [✓](../../practice/dp/oj_uz_apio16_fireworks.cpp "Accepted solution")
 - [oj.uz LMIO19_bulves - Potatoes and fertilizers](https://oj.uz/problem/view/LMIO19_bulves) [✓](../../practice/dp/oj_uz_lmio19_bulves.cpp "Accepted solution")
 - [USACO 650 - Landscaping](https://usaco.org/index.php?page=viewproblem2&cpid=650) [✓](../../practice/dp/usaco_650.cpp "Accepted solution")
-- [yukicoder 1077](https://yukicoder.me/problems/no/1077)
+- [yukicoder 1077](https://yukicoder.me/problems/no/1077) [✓](../../practice/dp/yukicoder_1077.cpp "Accepted solution")
 
 #### [Tree Knapsack](tree_knapsack.cpp)
 
