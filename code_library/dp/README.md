@@ -162,6 +162,7 @@
 - [Codeforces Gym 102586B - Evacuation](https://codeforces.com/gym/102586/problem/B) [✓](../../practice/dp/codeforces_gym_102586b.cpp "Accepted solution")
 - [Codeforces Gym 102920L - Two Buildings](https://codeforces.com/gym/102920/problem/L) [✓](../../practice/dp/codeforces_gym_102920l.cpp "Accepted solution")
 - [Kattis money - Money for Nothing](https://open.kattis.com/problems/money) [✓](../../practice/dp/kattis_money_monotone_minima.cpp "Accepted solution")
+- [oj.uz IOI14_holiday - Holiday](https://oj.uz/problem/view/IOI14_holiday) [✓](../../practice/dp/oj_uz_ioi14_holiday.cpp "Accepted solution")
 
 #### [Plug DP](plug_dp.cpp)
 
