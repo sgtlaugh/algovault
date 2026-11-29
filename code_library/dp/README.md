@@ -158,7 +158,7 @@
 #### [Monotone Minima and SMAWK](monotone_minima.cpp)
 
 - [AtCoder COLOPL2018-FINAL-OPEN C](https://atcoder.jp/contests/colopl2018-final-open/tasks/colopl2018_final_c) [✓](../../practice/dp/atcoder_colopl2018_final_open_c.cpp "Accepted solution")
-- [Codeforces 1423M - Milutin's Plums](https://codeforces.com/problemset/problem/1423/M)
+- [Codeforces 1423M - Milutin's Plums](https://codeforces.com/problemset/problem/1423/M) [✓](../../practice/dp/codeforces_1423m.cpp "Accepted solution")
 - [Codeforces Gym 102586B - Evacuation](https://codeforces.com/gym/102586/problem/B) [✓](../../practice/dp/codeforces_gym_102586b.cpp "Accepted solution")
 - [Codeforces Gym 102920L - Two Buildings](https://codeforces.com/gym/102920/problem/L) [✓](../../practice/dp/codeforces_gym_102920l.cpp "Accepted solution")
 - [Kattis money - Money for Nothing](https://open.kattis.com/problems/money) [✓](../../practice/dp/kattis_money_monotone_minima.cpp "Accepted solution")
