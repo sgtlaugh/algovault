@@ -158,6 +158,7 @@
 #### [Monotone Minima and SMAWK](monotone_minima.cpp)
 
 - [AOJ 2603 - TiMe Table](https://onlinejudge.u-aizu.ac.jp/problems/2603) [✓](../../practice/dp/aoj_2603.cpp "Accepted solution")
+- [AtCoder ABC355 G - Baseball](https://atcoder.jp/contests/abc355/tasks/abc355_g) [✓](../../practice/dp/atcoder_abc355_g.cpp "Accepted solution")
 - [AtCoder COLOPL2018-FINAL-OPEN C](https://atcoder.jp/contests/colopl2018-final-open/tasks/colopl2018_final_c) [✓](../../practice/dp/atcoder_colopl2018_final_open_c.cpp "Accepted solution")
 - [Codeforces 1423M - Milutin's Plums](https://codeforces.com/problemset/problem/1423/M) [✓](../../practice/dp/codeforces_1423m.cpp "Accepted solution")
 - [Codeforces Gym 102586B - Evacuation](https://codeforces.com/gym/102586/problem/B) [✓](../../practice/dp/codeforces_gym_102586b.cpp "Accepted solution")
