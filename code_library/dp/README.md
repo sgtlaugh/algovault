@@ -164,6 +164,7 @@
 - [Kattis money - Money for Nothing](https://open.kattis.com/problems/money) [✓](../../practice/dp/kattis_money_monotone_minima.cpp "Accepted solution")
 - [oj.uz IOI14_holiday - Holiday](https://oj.uz/problem/view/IOI14_holiday) [✓](../../practice/dp/oj_uz_ioi14_holiday.cpp "Accepted solution")
 - [yukicoder 705](https://yukicoder.me/problems/no/705) [✓](../../practice/dp/yukicoder_705_monotone_minima.cpp "Accepted solution")
+- [yukicoder 913](https://yukicoder.me/problems/no/913) [✓](../../practice/dp/yukicoder_913.cpp "Accepted solution")
 
 #### [Plug DP](plug_dp.cpp)
 
