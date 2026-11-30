@@ -17,10 +17,11 @@
  *   - Both hold for Monge f: f(i, j) + f(i2, k) <= f(i, k) + f(i2, j) for all i < i2 and j < k
  *   - Monge examples: g(b[j] - a[i]) for convex g and sorted a, b, plus terms in only i or only j, and sums
  *   - f may return any type with < and copy, and is called only with 0 <= i < n and 0 <= j < m
- *   - smawk calls f 4 to 5.5 (n + m) times, monotone_minima about (n + m) log2 n times
+ *   - smawk calls f 1 to 5.5 (n + m) times, monotone_minima about n + m log2 n times
  *   - Monge f with many ties: f returning {f(i, j), -j} about halves smawk's calls, res is then the rightmost minimum
- *   - O(1) f at -O2: monotone_minima 1.3x faster at n = m = 10^6, smawk 1.3x faster at n = 10^3, m = 10^6
- *   - f costing a sqrt and a log: smawk 1.2x faster at n = m = 10^6 and 1.9x at n = 10^3, m = 10^6
+ *   - O(1) f at -O2, n = m = 10^6: monotone_minima 1.3-1.4x faster on (a - b)^2, smawk 1.2x faster on 7 |a - b| + c + d
+ *   - O(1) f at -O2, n = 10^3, m = 10^6: smawk 2.1-2.9x faster on (a - b)^2, 1.07x slower on 7 |a - b| + c + d
+ *   - f costing a log and two sqrt: smawk 1.3x faster at n = m = 10^6 and 2.3x at n = 10^3, m = 10^6
  *
 ***/
 
