@@ -504,8 +504,10 @@ int main(){
     }
     tree.build();
 
-    PathFold path_min(tree, [](long long a, long long b){ return min(a, b); });
-    PathFold path_max(tree, [](long long a, long long b){ return max(a, b); });
+    auto lo = [](long long a, long long b){ return min(a, b); };
+    auto hi = [](long long a, long long b){ return max(a, b); };
+    PathFold<decltype(lo)> path_min(tree, lo);
+    PathFold<decltype(hi)> path_max(tree, hi);
     read(q);
     while (q--){
         read(u, v);

@@ -518,11 +518,11 @@ const long long first[] = {1, 4, 16, 56};
 long long solve(int n){
     if (n < 4) return first[n];
 
-    Matrix M(4, 4, MOD);
+    Matrix<> M(4, 4, MOD);
     M[0][0] = 4, M[0][2] = -8, M[0][3] = -4;
     for (int i = 1; i < 4; i++) M[i][i - 1] = 1;
 
-    Matrix P = M.pow(n - 3);
+    Matrix<> P = M.pow(n - 3);
     long long res = 0;
     for (int j = 0; j < 4; j++) res = (res + P[0][j] * first[3 - j]) % MOD;
     return res;

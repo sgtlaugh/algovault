@@ -44,9 +44,9 @@ long long mod_inverse(long long a, long long m){
     a %= m;
     if (a < 0) a += m;
 
-    auto [g, x, y] = extended_gcd(a, m);
-    if (g != 1) return -1;
-    return x < 0 ? x + m : x;
+    array<long long, 3> gxy = extended_gcd(a, m);
+    if (gxy[0] != 1) return -1;
+    return gxy[1] < 0 ? gxy[1] + m : gxy[1];
 }
 /// END COPY extended_gcd
 
@@ -61,7 +61,7 @@ long long CRT(const vector<long long>& rems, const vector<long long>& mods){
 
     for (size_t i = 0; i < mods.size(); i++){
         long long r = non_negative_mod(rems[i], mods[i]);
-        long long g = gcd(lcm, mods[i]), step = mods[i] / g;
+        long long g = __gcd(lcm, mods[i]), step = mods[i] / g;
         if ((r - res) % g) return -1;
         assert((__int128)lcm * step <= LLONG_MAX);
 

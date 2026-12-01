@@ -58,9 +58,9 @@ struct DancingLinks{
         return limit ? algorithm_x(0, limit) : 0;
     }
 
-    optional<vector<int>> exact_cover(){
-        if (!algorithm_x(0, 1)) return nullopt;
-        return vector<int>(selected_rows.begin(), selected_rows.begin() + cover_size);
+    pair<bool, vector<int>> exact_cover(){
+        if (!algorithm_x(0, 1)) return {false, {}};
+        return {true, vector<int>(selected_rows.begin(), selected_rows.begin() + cover_size)};
     }
 
     /// Counts covers up to limit >= 1, the last one found stays in selected_rows[0, cover_size)
@@ -125,47 +125,6 @@ namespace sudoku{
     void decode(int n, int v, int& a, int& b, int& c){
         c = v % n, v /= n;
         b = v % n, a = (v / n) % n;
-    }
-
-    /***
-     * Returns the solved grid, nullopt if the puzzle is unsolvable; the puzzle itself is not changed
-     * Zeros are blanks, the grid must be n x n with n a perfect square
-     *
-     * The exact cover search is exponential in the worst case
-     * 9 x 9 grids, well constrained 16 x 16 grids and even empty 49 x 49 grids solve fast,
-     * but sparse 16 x 16 grids (around 75% blank) can take over a minute
-     *
-    ***/
-    optional<vector<vector<int>>> solution(const vector<vector<int>>& grid){
-        int i, j, k, n = grid.size(), m = sqrt(n + 0.5);
-
-        assert(m * m == n);
-        for (i = 0; i < n; i++) assert((int)grid[i].size() == n);
-
-        int nrows = 0;
-        for (auto& r : grid) for (int x : r) nrows += x ? 1 : n;
-
-        DancingLinks dlx(4 * n * n, 4 * nrows);  /// n * n columns each for cells, rows, columns and boxes
-        for (i = 0; i < n; i++){
-            for (j = 0; j < n; j++){
-                for (k = 0; k < n; k++){
-                    if (grid[i][j] == 0 || grid[i][j] == (k + 1)){
-                        dlx.add_row(encode(n, i, j, k), {encode(n, 0, i, j), encode(n, 1, i, k), encode(n, 2, j, k), encode(n, 3, (i / m) * m + j / m, k)});
-                    }
-                }
-            }
-        }
-
-        auto res = dlx.exact_cover();
-        if (!res) return nullopt;
-
-        vector<vector<int>> solved = grid;
-        for (int v : *res){
-            decode(n, v, i, j, k);
-            solved[i][j] = k + 1;
-        }
-
-        return solved;
     }
 }
 
@@ -534,7 +493,7 @@ int main(){
         if (res != 1) continue;
 
         auto cover = dlx.exact_cover();
-        for (int v : *cover){
+        for (int v : cover.second){
             sudoku::decode(9, v, i, j, k);
             grid[i][j] = k + 1;
         }

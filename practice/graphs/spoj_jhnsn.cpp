@@ -39,19 +39,19 @@ struct Johnson{
 
     bool solve(){
         dist.clear();
-        optional<vector<long long>> h = potentials();
-        if (!h) return false;
+        pair<bool, vector<long long>> h = potentials();
+        if (!h.first) return false;
 
         vector<vector<pair<int, long long>>> adj(n);
-        for (auto [u, v, w] : edges) adj[u].push_back({v, w + (*h)[u] - (*h)[v]});
+        for (auto [u, v, w] : edges) adj[u].push_back({v, w + h.second[u] - h.second[v]});
 
         dist.assign(n, vector<long long>(n, INF));
-        for (int s = 0; s < n; s++) dijkstra(s, adj, *h);
+        for (int s = 0; s < n; s++) dijkstra(s, adj, h.second);
         return true;
     }
 
     /// Bellman-Ford from a virtual source that reaches every vertex with weight 0
-    optional<vector<long long>> potentials() const{
+    pair<bool, vector<long long>> potentials() const{
         vector<long long> h(n, 0);
 
         for (int round = 0; round < n; round++){
@@ -60,14 +60,14 @@ struct Johnson{
                 if (h[u] + w < h[v]){
                     h[v] = h[u] + w, changed = true;
                     /// No simple path goes this low, so it is a negative cycle: stopping keeps h from overflowing
-                    if (h[v] < -INF) return nullopt;
+                    if (h[v] < -INF) return {false, {}};
                 }
             }
             if (!changed) break;
-            if (round == n - 1) return nullopt;  /// a change in pass n means a negative cycle
+            if (round == n - 1) return {false, {}};  /// a change in pass n means a negative cycle
         }
 
-        return h;
+        return {true, h};
     }
 
     void dijkstra(int s, const vector<vector<pair<int, long long>>>& adj, const vector<long long>& h){
@@ -89,6 +89,8 @@ struct Johnson{
         }
     }
 };
+
+constexpr long long Johnson::INF;
 
 /***
  *
@@ -452,7 +454,7 @@ int main(){
         snprintf(buf, sizeof(buf), "graph %d yes\n", tc);
         write(string(buf));
 
-        vector<long long> h = *g.potentials();
+        vector<long long> h = g.potentials().second;
         h.push_back(0);
         write(h, "");
 

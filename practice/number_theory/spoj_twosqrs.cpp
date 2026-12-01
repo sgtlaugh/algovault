@@ -208,14 +208,14 @@ struct PollardRho{
                         y = next(y, c);
                         q = mont.mul(q, dist(x, y));
                     }
-                    g = gcd(q, (unsigned long long)n);  /// binary GCD in libstdc++: factorize 12-18% faster than __gcd
+                    g = __gcd(q, (unsigned long long)n);
                 }
             }
 
             if (g == (unsigned long long)n){  /// the batch overshot to a multiple of n, replay it one step at a time
                 do{
                     ys = next(ys, c);
-                    g = gcd(dist(x, ys), (unsigned long long)n);
+                    g = __gcd(dist(x, ys), (unsigned long long)n);
                 } while (g == 1);
             }
 

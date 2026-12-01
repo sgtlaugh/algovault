@@ -181,11 +181,11 @@ long long b[12], c[12];
 long long solve(){
     if (n <= k) return b[n] % MOD;
 
-    Matrix M(k, k, MOD);
+    Matrix<> M(k, k, MOD);
     for (int j = 0; j < k; j++) M[0][j] = c[j + 1];
     for (int i = 1; i < k; i++) M[i][i - 1] = 1;
 
-    Matrix P = M.pow(n - k);
+    Matrix<> P = M.pow(n - k);
     long long res = 0;
     for (int j = 0; j < k; j++) res = (res + P[0][j] * (b[k - j] % MOD)) % MOD;
     return res;
