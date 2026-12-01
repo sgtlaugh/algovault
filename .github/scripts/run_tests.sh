@@ -312,21 +312,22 @@ check_practice_toc(){  # each practice README's table of contents matches its se
     while IFS= read -r line; do failures+=("$line (practice toc)"); done <<< "$stale"
 }
 
-check_old_judges(){  # POJ, UVa and HDU judge C++11, so their solutions must build as C++11; linking at -O0 catches static constexpr members that lack a definition
+check_old_judges(){  # POJ, UVa and HDU judge C++11 and SPOJ C++14, so each solution must build as its judge's standard; linking at -O0 catches static constexpr members that lack a definition
     local files bad=()
-    files="$(git ls-files -co --exclude-standard 'practice/*/poj_*.cpp' 'practice/*/uva_*.cpp' 'practice/*/hdu_*.cpp')"
+    files="$(git ls-files -co --exclude-standard 'practice/*/poj_*.cpp' 'practice/*/uva_*.cpp' 'practice/*/hdu_*.cpp' 'practice/*/spoj_*.cpp')"
     # A full check takes minutes, so pushes check only the solutions they touch
     if [[ -n "${CHANGED_SINCE:-}" ]] && git cat-file -e "${CHANGED_SINCE}^{commit}" 2> /dev/null; then
         files="$(grep -xFf <(changed_files) <<< "$files")"
     fi
     mapfile -t bad < <(grep . <<< "$files" | xargs -r -P "$JOBS" -I{} \
-        sh -c '"$0" -std=c++11 -Werror=c++14-extensions -Werror=c++17-extensions -O0 "$1" -o /dev/null 2>/dev/null || echo "$1"' "$CXX" {})
+        sh -c 'case "${1##*/}" in spoj_*) std="-std=c++14";; *) std="-std=c++11 -Werror=c++14-extensions -Werror=c++17-extensions";; esac
+            "$0" $std -O0 "$1" -o /dev/null 2>/dev/null || echo "$1"' "$CXX" {})
 
-    echo "old judges: ${#bad[@]} of $(grep -c . <<< "$files") POJ, UVa or HDU solutions do not build as C++11"
+    echo "old judges: ${#bad[@]} of $(grep -c . <<< "$files") POJ, UVa, HDU or SPOJ solutions do not build as C++11, or C++14 for SPOJ"
     [[ ${#bad[@]} -eq 0 ]] && return
     printf '  bad: %s\n' "${bad[@]}"
     failed=$((failed + ${#bad[@]}))
-    failures+=("${bad[@]/%/ (not C++11)}")
+    failures+=("${bad[@]/%/ (not C++11, or C++14 for SPOJ)}")
 }
 
 check_cpp20(){  # every practice solution copies fast_io.cpp, and Codeforces' 64-bit compilers judge strict C++20

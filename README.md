@@ -16,7 +16,7 @@
 - **Hard to misuse:** asserts instead of silent wrong answers
 - **Practiced:** 2,000+ solved problems linked to their templates
 
-C++17 for GCC, with C++11 versions for UVa, POJ and HDU and a few Python 3 files that mostly run on PyPy.
+C++17 for GCC, with C++11 versions for UVa, POJ and HDU, C++14 versions for SPOJ and a few Python 3 files that mostly run on PyPy.
 
 ## How To Use
 

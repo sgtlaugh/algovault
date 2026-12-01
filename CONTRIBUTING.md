@@ -126,6 +126,7 @@ Each template's section in `code_library/<topic>/README.md` lists problems it so
 - **Template copy:** taken from `code_library/`, never from another practice file
 - **Fast I/O:** every solution added since 2026-10-27 copies `fast_io.cpp` last, unless the judge's source limit leaves no room for it
 - **POJ, UVa and HDU:** these judges compile C++11, and so does CI; change the template copy only where C++11 needs it, as `/verdict` lists
+- **SPOJ:** compiles at most C++14, and so does CI; change the template copy only where C++14 needs it, the same way
 
 **Judge credentials**
 
@@ -306,7 +307,7 @@ Both `run_tests.sh` modes build with `-std=c++17 -Wall -Wextra -Werror` under Ad
 
 - **Tests:** a failing test, a compiler warning (also at `-O2` on pushes), a library file without a stress test, a `fast_io.cpp` that does not build as C++20
 - **Index:** a library file missing from the index, an entry out of order, a description over 50 characters, a ✓ that disagrees with `judge_tests/`
-- **Practice:** a ✓ that disagrees with `practice/`, copies of a problem that differ in title or URL, entries out of order, a stale table of contents, a POJ, UVa or HDU solution that does not build as C++11
+- **Practice:** a ✓ that disagrees with `practice/`, copies of a problem that differ in title or URL, entries out of order, a stale table of contents, a POJ, UVa or HDU solution that does not build as C++11, a SPOJ one that does not build as C++14
 - **Headers:** no complexity, a `*` in an `O(...)` product, a line over 120 characters
 - **Code:** a copied region that drifted, a field or type after a method, API calls out of header order, two `///` lines in a row, a whitespace or style error
 

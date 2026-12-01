@@ -1,7 +1,7 @@
 #!/bin/bash
 # check_solution.sh [--size-limit <bytes>] <solution> <template> [<template> ...]
 # Checks a practice solution before it is submitted: the template copies come first and unchanged (POJ, UVa and HDU may adapt
-# them for C++11), fast_io.cpp is copied last, the code after them has no comments, no stdio or iostream and no warnings,
+# them for C++11, SPOJ for C++14), fast_io.cpp is copied last, the code after them has no comments, no stdio or iostream and no warnings,
 # and the file builds for its judge
 # --size-limit: the judge's source limit; fast_io may then be left out, with scanf and printf, only when its copy cannot fit
 set -uo pipefail
@@ -18,13 +18,14 @@ for template in "$@"; do
     prefix+="${part%x}"
 done
 copy_lines=$(printf '%s' "$prefix" | grep -c '')
-old_judge=0
-[[ "$(basename "$solution")" =~ ^(poj|uva|hdu)_ ]] && old_judge=1
+old_judge=0 std=c++17
+[[ "$(basename "$solution")" =~ ^(poj|uva|hdu)_ ]] && old_judge=1 std=c++11
+[[ "$(basename "$solution")" =~ ^spoj_ ]] && old_judge=1 std=c++14
 
 if ! cmp -s <(head -n "$copy_lines" "$solution") <(printf '%s' "$prefix"); then
     changed=$(diff <(printf '%s' "$prefix") <(head -n "$copy_lines" "$solution") | grep -c '^[<>]')
     if [[ $old_judge -eq 1 ]]; then
-        echo "note: template copy differs in $changed lines, allowed only for C++11"
+        echo "note: template copy differs in $changed lines, allowed only where ${std^^} needs it"
     else
         echo "FAIL: template copy differs from code_library in $changed lines"
         bad=1
@@ -117,9 +118,12 @@ warnings=$("$cxx" -std=c++17 -Wall -Wextra -fsyntax-only "$solution" 2>&1 | grep
     awk -F: -v n="$copy_lines" '$2 > n')
 [[ -n "$warnings" ]] && { echo "FAIL: warnings after the template copy:"; echo "$warnings"; bad=1; }
 
-if [[ $old_judge -eq 1 ]]; then
+if [[ $std == c++11 ]]; then
     # GCC 5 in C++11 mode on the judge; -O0 linking catches static constexpr members used without a definition
     flags=(-std=c++11 -Werror=c++14-extensions -Werror=c++17-extensions -O0)
+elif [[ $std == c++14 ]]; then
+    # SPOJ's GCC only warns on structured bindings in C++14, so only errors fail here
+    flags=(-std=c++14 -O0)
 else
     flags=(-std=c++17 -O2)
 fi
@@ -129,16 +133,16 @@ mkdir -p /tmp/verdict
 out=$("$cxx" "${flags[@]}" "$solution" -o "$bin" 2>&1) || { echo "FAIL: does not build with ${flags[*]}:"; grep -m5 -E 'error|undefined' <<< "$out"; bad=1; }
 # The -O0 build only proves linking: the binary that gets timed is rebuilt at -O2, an -O0 one runs about 10x slower
 if [[ $old_judge -eq 1 && $bad -eq 0 ]]; then
-    flags=(-std=c++11 -O2)
+    flags=(-std=$std -O2)
     out=$("$cxx" "${flags[@]}" "$solution" -o "$bin" 2>&1) || { echo "FAIL: does not build with ${flags[*]}:"; grep -m5 -E 'error|undefined' <<< "$out"; bad=1; }
 fi
 
 # GCC 14 flags miss GCC 5 library differences, like tuple's explicit constructor or glibc's minor() macro
-if [[ $old_judge -eq 1 ]] && docker image inspect gcc:5 > /dev/null 2>&1; then
+if [[ $std == c++11 ]] && docker image inspect gcc:5 > /dev/null 2>&1; then
     dir="$(cd "$(dirname "$solution")" && pwd)"
     out=$(docker run --rm -v "$dir":/src:ro gcc:5 g++ -std=c++11 -O0 "/src/$(basename "$solution")" -o /dev/null 2>&1) ||
         { echo "FAIL: does not build on GCC 5:"; grep -m5 -E 'error|undefined' <<< "$out"; bad=1; }
-elif [[ $old_judge -eq 1 ]]; then
+elif [[ $std == c++11 ]]; then
     echo "note: docker pull gcc:5 checks against the judge's real compiler"
 fi
 
