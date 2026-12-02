@@ -36,8 +36,10 @@ COMPILE_ONLY="${COMPILE_ONLY:-}"
 # and it adds warnings (unused scanf results) that -Werror turns into CI-only failures
 # -U first: Ubuntu defines it built in, redefining to another value is itself an error under -Werror
 SAN_FLAGS=(-O1 -g -fno-omit-frame-pointer "-fsanitize=address,undefined" -fno-sanitize-recover=all -Wall -Wextra -Werror -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3)
-CXXFLAGS=(-std=c++17 "${SAN_FLAGS[@]}" -D_GLIBCXX_ASSERTIONS)
-[[ "$BUILD_MODE" == "fast" ]] && CXXFLAGS=(-std=c++17 -O2 -Wall -Wextra -Werror -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3)
+# GCC 16's bits/stdc++.h no longer includes <cassert>, and this flag drops it from older GCC's too
+NO_BITS_ASSERT=-D_GLIBCXX_NO_ASSERT
+CXXFLAGS=(-std=c++17 "${SAN_FLAGS[@]}" -D_GLIBCXX_ASSERTIONS "$NO_BITS_ASSERT")
+[[ "$BUILD_MODE" == "fast" ]] && CXXFLAGS=(-std=c++17 -O2 -Wall -Wextra -Werror -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 "$NO_BITS_ASSERT")
 export UBSAN_OPTIONS="print_stacktrace=1"
 
 # Self-tests that cannot run in CI, with the reason
@@ -321,7 +323,7 @@ check_old_judges(){  # POJ, UVa and HDU judge C++11 and SPOJ C++14, so each solu
     fi
     mapfile -t bad < <(grep . <<< "$files" | xargs -r -P "$JOBS" -I{} \
         sh -c 'case "${1##*/}" in spoj_*) std="-std=c++14";; *) std="-std=c++11 -Werror=c++14-extensions -Werror=c++17-extensions";; esac
-            "$0" $std -O0 "$1" -o /dev/null 2>/dev/null || echo "$1"' "$CXX" {})
+            "$0" $std -D_GLIBCXX_NO_ASSERT -O0 "$1" -o /dev/null 2>/dev/null || echo "$1"' "$CXX" {})
 
     echo "old judges: ${#bad[@]} of $(grep -c . <<< "$files") POJ, UVa, HDU or SPOJ solutions do not build as C++11, or C++14 for SPOJ"
     [[ ${#bad[@]} -eq 0 ]] && return

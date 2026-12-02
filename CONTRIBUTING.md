@@ -47,6 +47,7 @@ Each template is one C++17 file under `code_library/<topic>/` that compiles on i
 
 Also:
 
+- **Includes:** `#include <cassert>` on the line before `#include <bits/stdtr1c++.h>` in every file that calls `assert`, since GCC 16's `bits/stdc++.h` no longer includes it; CI builds with `-D_GLIBCXX_NO_ASSERT`, which drops it from older GCC too, so a missing one fails
 - **Python:** templates go in `code_library/python/`, their tests in `stress_tests/python/` using `stress.py`
 - **Recursion:** must fit an 8 MB stack, as on most judges; CI runs with that limit
 - **Shared code:** a template built on another carries a copy of it, as in [Shared code](#shared-code)

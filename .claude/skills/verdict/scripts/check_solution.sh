@@ -130,10 +130,12 @@ fi
 # One binary per solution name, so parallel checks of different problems never overwrite each other
 bin=/tmp/verdict/$(basename "$solution" .cpp)
 mkdir -p /tmp/verdict
+# GCC 16's bits/stdc++.h no longer includes <cassert>, and this flag drops it from older GCC's too
+flags+=(-D_GLIBCXX_NO_ASSERT)
 out=$("$cxx" "${flags[@]}" "$solution" -o "$bin" 2>&1) || { echo "FAIL: does not build with ${flags[*]}:"; grep -m5 -E 'error|undefined' <<< "$out"; bad=1; }
 # The -O0 build only proves linking: the binary that gets timed is rebuilt at -O2, an -O0 one runs about 10x slower
 if [[ $old_judge -eq 1 && $bad -eq 0 ]]; then
-    flags=(-std=$std -O2)
+    flags=(-std=$std -O2 -D_GLIBCXX_NO_ASSERT)
     out=$("$cxx" "${flags[@]}" "$solution" -o "$bin" 2>&1) || { echo "FAIL: does not build with ${flags[*]}:"; grep -m5 -E 'error|undefined' <<< "$out"; bad=1; }
 fi
 
