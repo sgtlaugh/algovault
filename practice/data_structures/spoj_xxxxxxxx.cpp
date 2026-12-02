@@ -423,7 +423,7 @@ void add(int i){
     if (cnt[a[i]]++ == 0) sum += vals[a[i]];
 }
 
-void erase(int i){
+void del(int i){
     if (--cnt[a[i]] == 0) sum -= vals[a[i]];
 }
 
@@ -457,7 +457,7 @@ int main(){
     for (i = 0; i < n; i++) a[i] = rank_of(a[i]);
     for (i = 0; i < (int)updates.size(); i++) updates[i].second = rank_of(updates[i].second);
 
-    vector<long long> res = mo_with_updates(a, queries, updates, add, erase, [&](int){ return sum; });
+    vector<long long> res = mo_with_updates(a, queries, updates, add, del, [&](int){ return sum; });
     for (i = 0; i < (int)res.size(); i++) write(res[i]);
 
     return 0;
