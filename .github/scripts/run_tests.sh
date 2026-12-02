@@ -441,7 +441,7 @@ check_style(){  # ){ and struct X{ open a body, ) {} is empty, keywords take a s
     local line bad=()
     while IFS= read -r line; do
         contains "${line%%:*}" "${STYLE_SKIP[@]}" || bad+=("$line")
-    done < <(git ls-files -co --exclude-standard '*.cpp' '*.h' | xargs grep -nP '\) \{(?!\})|\b(struct|class|namespace|enum)\s+\w+(\s*:\s*[^{;]+)? \{(?!\})|\)\{\}|\b(for|if|while|switch)\(|\b(?!template\b)\w+ <(?=[\w:]+[\s\w:,<>*&]*>)')
+    done < <(git ls-files -co --exclude-standard '*.cpp' '*.h' | xargs grep -nP '\) \{(?!\})|\b(struct|class|namespace|enum)\s+\w+(\s*:\s*[^{;]+)? \{(?!\})|\)\{\}|\b(for|if|while|switch)\(|\b(?!template\b|include\b)\w+ <(?=[\w:]+[\s\w:,<>*&]*>)')
 
     echo "style: ${#bad[@]} lines off the brace or spacing convention"
     [[ ${#bad[@]} -eq 0 ]] && return
