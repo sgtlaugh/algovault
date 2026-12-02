@@ -115,6 +115,7 @@
 - [AtCoder JAG2013SUMMER-WARMINGUP H - Shuffling Machine](https://atcoder.jp/contests/jag2013summer-warmingup/tasks/icpc2013summer_warmingUp_h) [✓](../../practice/combinatorics/atcoder_jag2013summer_warmingup_h.cpp "Accepted solution")
 - [CodeChef RIFFLES - Chef and Riffles](https://www.codechef.com/problems/RIFFLES) [✓](../../practice/combinatorics/codechef_riffles.cpp "Accepted solution")
 - [Codeforces 755F - PolandBall and Gifts](https://codeforces.com/problemset/problem/755/F) [✓](../../practice/combinatorics/codeforces_755f.cpp "Accepted solution")
+- [Codeforces Gym 102040H - Tile Game](https://codeforces.com/gym/102040/problem/H) [✓](../../practice/combinatorics/codeforces_gym_102040h.cpp "Accepted solution")
 - [CSES 1698 - Swap Round Sorting](https://cses.fi/problemset/task/1698) [✓](../../practice/combinatorics/cses_1698.cpp "Accepted solution")
 - [CSES 3398 - Permutation Rounds](https://cses.fi/problemset/task/3398) [✓](../../practice/combinatorics/cses_3398.cpp "Accepted solution")
 - [UVa 1620 - Lazy Susan](https://onlinejudge.org/external/16/1620.pdf) [✓](../../practice/combinatorics/uva_1620.cpp "Accepted solution")
