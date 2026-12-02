@@ -126,6 +126,7 @@
 
 #### [Geometry 3D](geometry_3D.cpp)
 
+- [Codeforces Gym 102040I - Triangles](https://codeforces.com/gym/102040/problem/I) [✓](../../practice/geometry/codeforces_gym_102040i.cpp "Accepted solution")
 - [UVa 11275 - 3D Triangles](https://onlinejudge.org/external/112/11275.pdf) [✓](../../practice/geometry/uva_11275.cpp "Accepted solution")
 
 #### [Half-Plane Intersection](halfplane_intersection.cpp)
