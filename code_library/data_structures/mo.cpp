@@ -11,6 +11,7 @@
  *   - 0 <= l <= r + 1 <= n, r = l - 1 is an empty range
  *   - add(i) and remove(i) move position i into and out of the window, get(i) answers for the current window
  *   - The window starts and ends empty, so the same callbacks and state can serve several runs
+ *   - Index value counts by compress_by_appearance ids, which follow positions: 2x faster than raw values on Codeforces
  *   - Use mo_with_updates.cpp for assignments, mo_with_rollback.cpp for add-only state, tree_path_mo.cpp for tree paths
  *
 ***/
