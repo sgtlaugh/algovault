@@ -6,3 +6,6 @@ eb9ad8941e4c190419b60d65b227539eb839200c # style: open non-empty blocks with ){ 
 2e7bcafb9c697196c2b711fdc4115e3c4a6c24a7 # style: open struct and namespace bodies with { as most code does
 98d3e14c22acaf34b28449ca5718319a87ae776f # style: blank line before a return that follows a closing brace
 78317de04d77f2e31a34965643dc906b55671d34 # style: practice files put a blank line before a return after a brace
+
+# Mechanical include additions, one line per file
+79f2c6908418c8c3015d1ae37fb46affb306187c # fix: include cassert before bits/stdtr1c++.h for gcc 16
