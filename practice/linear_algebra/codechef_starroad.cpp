@@ -127,7 +127,7 @@ typedef vector<vector<long long>> matrix;
 
 long long X;
 
-matrix identity(int n){
+matrix unit_matrix(int n){
     matrix r(n, vector<long long>(n, 0));
     for (int i = 0; i < n; i++) r[i][i] = 1 % X;
     return r;
@@ -161,16 +161,16 @@ void geometric(const matrix& g, long long k, matrix& sum, matrix& pw){
     int n = g.size();
     if (k == 0){
         sum = matrix(n, vector<long long>(n, 0));
-        pw = identity(n);
+        pw = unit_matrix(n);
     }
     else if (k & 1){
         geometric(g, k - 1, sum, pw);
-        sum = add(identity(n), mul(g, sum));
+        sum = add(unit_matrix(n), mul(g, sum));
         pw = mul(g, pw);
     }
     else{
         geometric(g, k / 2, sum, pw);
-        sum = mul(add(identity(n), pw), sum);
+        sum = mul(add(unit_matrix(n), pw), sum);
         pw = mul(pw, pw);
     }
 }
