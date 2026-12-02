@@ -18,6 +18,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -101,6 +102,7 @@ int lds_length(const vector<T>& ar, bool allow_equal=false){
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

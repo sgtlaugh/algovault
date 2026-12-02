@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/number_of_subsequences
 // competitive-verifier: TLE 5
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

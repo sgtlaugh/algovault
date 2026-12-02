@@ -18,6 +18,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -79,6 +80,7 @@ long long largest_rectangle(const vector<T>& h){
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

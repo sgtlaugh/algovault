@@ -18,6 +18,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -281,6 +282,7 @@ vector<long long> bell_numbers(int n, long long m){
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

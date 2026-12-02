@@ -21,6 +21,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -158,6 +159,7 @@ struct Cactus{
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

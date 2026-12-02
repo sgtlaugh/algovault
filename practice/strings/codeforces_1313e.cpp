@@ -12,6 +12,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -77,6 +78,7 @@ vector<int> z_function(const char* s){
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

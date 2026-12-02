@@ -17,6 +17,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -206,6 +207,7 @@ vector<int> wildcard_match(const string& text, const string& pattern, char wildc
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

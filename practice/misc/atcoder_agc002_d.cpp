@@ -16,6 +16,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -69,6 +70,7 @@ vector<int> parallel_binary_search(int q, int t, Reset reset, Apply apply, Check
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

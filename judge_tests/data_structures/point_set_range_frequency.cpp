@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/point_set_range_frequency
 // competitive-verifier: TLE 10
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

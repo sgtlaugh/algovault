@@ -19,6 +19,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -152,6 +153,7 @@ vector<vector<int>> kmp_automaton(const char* pattern, int alphabet = 26, int fi
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://onlinejudge.u-aizu.ac.jp/problems/1068
 // competitive-verifier: TLE 6
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

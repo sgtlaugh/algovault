@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence
 // competitive-verifier: TLE 10
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

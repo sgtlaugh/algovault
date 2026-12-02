@@ -1,6 +1,7 @@
 // competitive-verifier: PROBLEM https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A
 // competitive-verifier: TLE 1
 // competitive-verifier: ERROR 1e-6
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/inv_of_formal_power_series
 // competitive-verifier: TLE 10
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

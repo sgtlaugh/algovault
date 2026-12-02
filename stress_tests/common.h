@@ -17,6 +17,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include <sys/prctl.h>
 #include <sys/wait.h>

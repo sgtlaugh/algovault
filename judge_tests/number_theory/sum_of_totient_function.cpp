@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/sum_of_totient_function
 // competitive-verifier: TLE 5
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

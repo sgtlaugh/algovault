@@ -22,6 +22,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -156,6 +157,7 @@ vector<double> local_minimum(vector<double> x, F f, double step, double eps = 1e
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

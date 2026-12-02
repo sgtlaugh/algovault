@@ -37,6 +37,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -314,6 +315,7 @@ vector<long long> dijkstra_implicit(int n, const vector<int>& sources, Neighbors
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

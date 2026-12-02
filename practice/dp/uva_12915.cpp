@@ -17,6 +17,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -62,6 +63,7 @@ long long aliens_trick(long long k, T lo, T hi, Solver solver){
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

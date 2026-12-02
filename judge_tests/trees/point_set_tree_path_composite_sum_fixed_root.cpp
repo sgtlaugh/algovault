@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root
 // competitive-verifier: TLE 10
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

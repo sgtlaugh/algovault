@@ -18,6 +18,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -85,6 +86,7 @@ auto mo_with_rollback(int n, const vector<pair<int, int>>& queries, Add add, Sna
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

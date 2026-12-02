@@ -22,6 +22,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>

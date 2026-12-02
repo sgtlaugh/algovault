@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/gcd_convolution
 // competitive-verifier: TLE 5
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

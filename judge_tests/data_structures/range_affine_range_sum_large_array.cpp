@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/range_affine_range_sum_large_array
 // competitive-verifier: TLE 10
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

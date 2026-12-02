@@ -1,5 +1,6 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex
 // competitive-verifier: TLE 5
+#include <cassert>
 #include <bits/stdc++.h>
 
 #define main library_main

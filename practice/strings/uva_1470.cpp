@@ -15,6 +15,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -93,6 +94,7 @@ const uint64_t PolyHash::base = mt19937_64(chrono::system_clock::now().time_sinc
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

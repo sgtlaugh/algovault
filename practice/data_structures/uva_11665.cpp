@@ -51,6 +51,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -354,6 +355,7 @@ vector<PointF> segment_intersection(const PointF& a, const PointF& b, const Poin
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;

@@ -21,6 +21,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 #include <ext/rope>
 

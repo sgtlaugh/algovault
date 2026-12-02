@@ -23,6 +23,7 @@
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
@@ -217,6 +218,7 @@ long long count_paths_at_most(CentroidDecomposition& cd, long long k){
  *
 ***/
 
+#include <cassert>
 #include <bits/stdtr1c++.h>
 
 using namespace std;
