@@ -602,7 +602,7 @@ namespace fio{
 using namespace fio;
 
 int n, m, base, k[4], view_id[1 << 20], class_id[1 << 20];
-vector<int> views, class_size, words, color;
+vector<int> view_codes, class_size, words, color;
 
 bool valid(int code){
     int i, cnt[4] = {0, 0, 0, 0};
@@ -627,7 +627,7 @@ void gen(){
     for (code = 0; code < total; code++){
         if (!valid(code)) continue;
         words.push_back(code);
-        if (view_id[code % base] == -1) view_id[code % base] = 0, views.push_back(code % base);
+        if (view_id[code % base] == -1) view_id[code % base] = 0, view_codes.push_back(code % base);
         if (class_id[code] != -1) continue;
 
         int id = class_size.size(), d = 0;
@@ -635,12 +635,12 @@ void gen(){
         class_size.push_back(d);
     }
 
-    sort(views.begin(), views.end());
-    for (i = 0; i < (int)views.size(); i++) view_id[views[i]] = i;
+    sort(view_codes.begin(), view_codes.end());
+    for (i = 0; i < (int)view_codes.size(); i++) view_id[view_codes[i]] = i;
 }
 
 bool check(int p){
-    int i, v = views.size(), c = class_size.size();
+    int i, v = view_codes.size(), c = class_size.size();
     long long need = 0;
 
     FlowGraph g(v + c + 2, 0, 1);
@@ -683,9 +683,9 @@ int main(){
     check(low);
 
     write(low);
-    for (i = 0; i < (int)views.size(); i++){
+    for (i = 0; i < (int)view_codes.size(); i++){
         string s(n - 1, '1');
-        for (j = n - 2, cur = views[i]; j >= 0; j--, cur /= m) s[j] = '1' + cur % m;
+        for (j = n - 2, cur = view_codes[i]; j >= 0; j--, cur /= m) s[j] = '1' + cur % m;
         write(s, (char)('1' + color[i]));
     }
 
