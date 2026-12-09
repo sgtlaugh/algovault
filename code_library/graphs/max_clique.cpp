@@ -17,7 +17,7 @@
  * Notes:
  *   - Every query can be called again, also after adding more edges
  *   - maximal_cliques reports an isolated vertex as a maximal clique, and the empty clique once for n = 0
- *   - Timings are measured with -O2
+ *   - Timings are measured with -O2, paths with shuffled vertex labels
  *
 ***/
 
