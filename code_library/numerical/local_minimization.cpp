@@ -14,6 +14,7 @@
  *   - Probabilities summing to 1: search free x with p_i = x_i^2 / sum x_j^2, starting from x = (1, ..., 1)
  *   - Local only: with several minima, run from several starts and keep the best
  *   - Ends within 1e-9 relative on smooth functions, sums of distances and boxes; a max of distances in 3 dims 1e-6
+ *   - A max of distances in 8 to 16 dims can spend every call allowed and end within about 1e-5 relative
  *   - A minimum on a slanted wall like x_0 + x_1 <= 1 can end 1e-2 off: change variables so walls are axis-aligned
  *   - A value f takes only at exact points, like a cost once a probability is exactly 0, is missed: search those apart
  *   - Long double gains only with eps = 1e-16 and f computed in long double: about 1e4 times closer
@@ -122,17 +123,26 @@ vector<T> local_minimum(vector<T> x, F f, double step, double eps = 1e-12){
     for (T xi : x) scale = max(scale, abs(xi));
     /// A step up to eps * scale is already under the stop tests, so the search would return x unmoved
     assert(!x.empty() && step > eps * scale);
-    T fx = f(x);
+
+    /// Every call is charged, as one Nelder-Mead run can take O(d^3) calls; past the budget f reads as infinity
+    long long calls_left = (eps < 1e-12 ? 5000LL : 2500LL) * x.size() * x.size();
+    auto charged = [&](const vector<T>& y){
+        if (calls_left == 0) return numeric_limits<T>::infinity();
+        calls_left--;
+        return (T)f(y);
+    };
+    T fx = charged(x);
 
     /// A simplex stalled on a ridge of a max of functions often moves again when restarted flipped and smaller
-    for (int pass = 0, idle = 0; idle < 3; pass++){
+    for (int pass = 0, idle = 0; idle < 3 && calls_left > 0; pass++){
         double size = (pass % 2 ? -step : step) / (1 << min(pass, 30));
-        vector<T> y = compass_search(nelder_mead(x, f, size, eps), f, step, eps);
-        T fy = f(y);
+        vector<T> y = compass_search(nelder_mead(x, charged, size, eps), charged, step, eps);
+        T fy = charged(y);
         idle = fy < fx - eps * max(T(1), abs(fx)) ? 0 : idle + 1;
         x = y, fx = fy;
     }
 
+    /// x is the best point seen even when the budget ends a search, as each search calls f at its start first
     return x;
 }
 

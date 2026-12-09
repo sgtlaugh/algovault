@@ -493,6 +493,27 @@ int main(){
     /// A narrow valley the compass search zigzags down past the call bound when its rounds are not capped
     check_valley({1.6, -2.0, -8.1, 6.7, 3.4, -0.9}, {-5.6, 3.4, 9.6, 9.1, 6.6, 3.3}, 1e6, -97.7, 0.1);
 
+    /// A max of distances in 12 dims, where one Nelder-Mead run passes the call bound unless every call is charged
+    long long calls = 0;
+    double least = 1e300;
+    Objective<double> farthest = [&](const Point<double>& x){
+        calls++;
+        double r = 0;
+        for (int p = 0; p < 7; p++){
+            double q = 0;
+            for (int i = 0; i < 12; i++) q += pow(x[i] - sin(p * 3.1 + i * 1.7), 2);
+            r = max(r, sqrt(q));
+        }
+        least = min(least, r);
+        return r;
+    };
+    Point<double> center = local_minimum(Point<double>(12, 0), farthest, 1);
+    assert(calls <= 2500 * 12 * 12);
+    /// The budget ends this search, so the best point seen must come back, not the last one searched from
+    assert(farthest(center) == least);
+    /// 2.3629557 is the least that searches from other starts without a budget reach, after millions of calls
+    assert(least <= 2.3629557 * (1 + 1e-5));
+
     /// Scale: past 1e6, 1e-12 is below a double's spacing, so an absolute stop would spend far more calls
     assert(bowl_calls({1, -0.3}, 7, 1e6) <= 2 * bowl_calls({1, -0.3}, 7, 1));
     check_min<double>({5.5, 7.5}, [](const Point<double>& x){ return floor(abs(x[0])) + floor(abs(x[1])); }, 1, 0);
