@@ -324,8 +324,9 @@ struct FFT{
         while (n > 1 && v1[n - 1] == 0) n--;
         while (m > 1 && v2[m - 1] == 0) m--;
 
-        int len = 1;
-        while (len < n + m) len <<= 1;
+        /// At least 2, so real_product's half-length transform has a half of 1
+        int len = 2;
+        while (len < n + m - 1) len <<= 1;
         v1.resize(len, 0), v2.resize(len, 0);
         return len;
     }

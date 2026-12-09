@@ -203,6 +203,45 @@ int main(){
         }
     }
 
+    /// Products of length exactly 2^k fill the transform, so one slot too few wraps the last coefficient onto the first
+    for (int k = 0; k <= 11; k++){
+        int n = stress::rand_int(1, 1 << k), m = (1 << k) + 1 - n;
+        auto a = random_vector(n, 1, 10000), b = random_vector(m, 1, 10000);
+        assert(fft.multiply(a, b) == naive(a, b));
+        ll wide_hi = sqrtl(4 * FFT::DOUBLE_LIMIT / max(n, m));
+        auto wa = random_vector(n, wide_hi / 2 + 1, wide_hi), wb = random_vector(m, wide_hi / 2 + 1, wide_hi);
+        assert(fft.multiply(wa, wb) == naive(wa, wb));
+        ll big_hi = FFT::LL_MULTIPLY_LIMIT - 1, small_hi = min<ll>(big_hi, 9e18L / max(n, m) / big_hi);
+        auto sa = random_vector(n, big_hi / 2, big_hi), sb = random_vector(m, small_hi / 2, small_hi);
+        assert(fft.multiply(sa, sb) == naive(sa, sb));
+        auto la = random_vector(n, 1, 1000000000), lb = random_vector(m, 1, 1000000000);
+        assert(fft.ll_multiply(la, lb) == naive(la, lb));
+        for (ll mod : {7340033LL, 2147483647LL}){
+            auto p = random_vector(n, 1, mod - 1), q = random_vector(m, 1, mod - 1);
+            assert(fft.mod_multiply(p, q, mod) == naive(p, q, mod));
+        }
+    }
+
+    /// Length 2^18 products through the long double split of multiply and mod_multiply, checked at both ends
+    {
+        int n = 1 << 17, m = n + 1;
+        ll big_hi = FFT::LL_MULTIPLY_LIMIT - 1, small_hi = 9e18L / m / big_hi, mod = 2147483647;
+        auto a = random_vector(n, 1, big_hi), b = random_vector(m, 1, small_hi);
+        auto p = random_vector(n, 1, mod - 1), q = random_vector(m, 1, mod - 1);
+        auto c = fft.multiply(a, b), r = fft.mod_multiply(p, q, mod);
+        assert((int)c.size() == n + m - 1 && (int)r.size() == n + m - 1);
+        for (int t = 0; t < 60; t++){
+            int k = t == 0 ? 0 : t == 1 ? n + m - 2 : stress::rand_int(0, n + m - 2);
+            __int128 expected = 0, expected_mod = 0;
+            for (int i = max(0, k - m + 1); i <= min(k, n - 1); i++){
+                expected += (__int128)a[i] * b[k - i];
+                expected_mod += (__int128)p[i] * q[k - i];
+            }
+            assert(c[k] == (ll)expected);
+            assert(r[k] == (ll)(expected_mod % mod));
+        }
+    }
+
     assert(fft.multiply({7}, {-6}) == vector<ll>({-42}));  /// a length 2 transform with a half of 1
     assert(fft.square({-9}) == vector<ll>({81}));
 
