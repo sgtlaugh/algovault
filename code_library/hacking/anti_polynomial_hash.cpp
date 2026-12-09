@@ -58,12 +58,18 @@ struct AntiHash{
         return a;
     }
 
+    /// a + b can pass 2^63 for mod near it, but not 2^64
+    long long add_mod(long long a, long long b){
+        unsigned long long sum = (unsigned long long)a + b;
+        return sum >= (unsigned long long)mod ? sum - mod : sum;
+    }
+
     inline long long get_hash(const string& s){
         long long h = 0;
         for (int i = 0; i < (int)s.length(); i++){
             h = fast_modmul(h, base, mod);
-            if (s[i] == '0') h = (h + 17) % mod;
-            if (s[i] == '1') h = (h + 1000000009) % mod;
+            if (s[i] == '0') h = add_mod(h, 17 % mod);
+            if (s[i] == '1') h = add_mod(h, 1000000009 % mod);
         }
 
         return h;
@@ -85,7 +91,8 @@ struct AntiHash{
 
         for (int i = 1; i < lim; i++){
             for (int j = 0, k = 0; k + 1 < len; j++, k += 2){
-                long long x = (dp[i - 1][k + 1].first - dp[i - 1][k].first + mod) % mod;
+                /// Each level is sorted, so the difference is already in [0, mod)
+                long long x = dp[i - 1][k + 1].first - dp[i - 1][k].first;
                 dp[i][j] = make_pair(x, j);
             }
             len >>= 1;
@@ -105,7 +112,7 @@ struct AntiHash{
         if (i == chunk) ar[mask] = make_pair(sum, mask);
         else{
             insert_hash(i + 1, sum, mask);
-            insert_hash(i + 1, (sum + dp[lim - 1][sample[i]].first) % mod, mask | (1LL << i));
+            insert_hash(i + 1, add_mod(sum, dp[lim - 1][sample[i]].first), mask | (1LL << i));
         }
     }
 
@@ -132,7 +139,7 @@ struct AntiHash{
         }
         else{
             find_hash(i + 1, sum, mask);
-            find_hash(i + 1, (sum + dp[lim - 1][sample[i + chunk]].first) % mod, mask | (1LL << i));
+            find_hash(i + 1, add_mod(sum, dp[lim - 1][sample[i + chunk]].first), mask | (1LL << i));
         }
     }
 
