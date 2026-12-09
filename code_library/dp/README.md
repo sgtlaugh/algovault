@@ -6,7 +6,7 @@
 |---|---|---|---|
 | [Aliens Trick (WQS)](#aliens-trick-wqs) | [Block Removal DP](#block-removal-dp) | [Bounded Knapsack](#bounded-knapsack) | [Bounded Subset Sum](#bounded-subset-sum) |
 | [CKY](#cky) | [CKY, Weighted](#cky-weighted) | [Concave 1D1D DP](#concave-1d1d-dp) | [Divide and Conquer DP](#divide-and-conquer-dp) |
-| [Garsia-Wachs](#garsia-wachs) | [Hamiltonian Path and Cycle](#hamiltonian-path-and-cycle) | [Knuth Partition DP](#knuth-partition-dp) | [Knuth Optimization](#knuth-optimization) |
+| [Garsia-Wachs](#garsia-wachs) | [Hamiltonian Path and Cycle](#hamiltonian-path-and-cycle) | [Knuth Optimization](#knuth-optimization) | [Knuth Partition DP](#knuth-partition-dp) |
 | [Longest Common Increasing Subsequence](#longest-common-increasing-subsequence) | [Longest Increasing Subsequence](#longest-increasing-subsequence) | [Longest Increasing Subsequence, Range Queries](#longest-increasing-subsequence-range-queries) | [Maximum Square](#maximum-square) |
 | [Meet in the Middle](#meet-in-the-middle) | [Monotone Minima and SMAWK](#monotone-minima-and-smawk) | [Plug DP](#plug-dp) | [Slope Trick](#slope-trick) |
 | [Tree Knapsack](#tree-knapsack) |  |  |  |
@@ -95,11 +95,6 @@
 - [UVa 11643 - Knight Tour](https://onlinejudge.org/external/116/11643.pdf) [✓](../../practice/dp/uva_11643_hamiltonian_dp.cpp "Accepted solution")
 - [UVa 11813 - Shopping](https://onlinejudge.org/external/118/11813.pdf) [✓](../../practice/dp/uva_11813.cpp "Accepted solution")
 
-#### [Knuth Partition DP](knuth_partition_dp.cpp)
-
-- [UVa 1737 - Branch Assignment](https://onlinejudge.org/external/17/1737.pdf) [✓](../../practice/dp/uva_1737.cpp "Accepted solution")
-- [UVa 12524 - Arranging Heaps](https://onlinejudge.org/external/125/12524.pdf) [✓](../../practice/dp/uva_12524_knuth_partition_dp.cpp "Accepted solution")
-
 #### [Knuth Optimization](knuth_optimization.cpp)
 
 - [CSES 2088 - Knuth Division](https://cses.fi/problemset/task/2088) [✓](../../practice/dp/cses_2088.cpp "Accepted solution")
@@ -107,6 +102,11 @@
 - [UVa 10304 - Optimal Binary Search Tree](https://onlinejudge.org/external/103/10304.pdf) [✓](../../practice/dp/uva_10304.cpp "Accepted solution")
 - [UVa 12057 - Prefix Codes](https://onlinejudge.org/external/120/12057.pdf) [✓](../../practice/dp/uva_12057.cpp "Accepted solution")
 - [UVa 12836 - Gain Battle Power](https://onlinejudge.org/external/128/12836.pdf) [✓](../../practice/dp/uva_12836_knuth_optimization.cpp "Accepted solution")
+
+#### [Knuth Partition DP](knuth_partition_dp.cpp)
+
+- [UVa 1737 - Branch Assignment](https://onlinejudge.org/external/17/1737.pdf) [✓](../../practice/dp/uva_1737.cpp "Accepted solution")
+- [UVa 12524 - Arranging Heaps](https://onlinejudge.org/external/125/12524.pdf) [✓](../../practice/dp/uva_12524_knuth_partition_dp.cpp "Accepted solution")
 
 #### [Longest Common Increasing Subsequence](lcis.cpp)
 
