@@ -13,7 +13,8 @@
  * Notes:
  *   - Self loops and parallel edges are allowed
  *   - n <= 1e4 and |cost| <= 1e9
- *   - The total cost sum(flow * cost) and the capacity sum into any node must fit in long long
+ *   - The total cost sum(flow * cost) and the capacity sums into and out of each node must fit in long long
+ *   - Requires __int128 for the total cost
  *   - Min cost max flow from s to t with negative cycles: add_edge(t, s, sum of caps out of s, -M), M = 1 + sum |cost|
  *       - Max flow is the flow on that edge, min cost is solve() + M * max flow, M must respect the cost limit above
  *
@@ -62,18 +63,28 @@ struct MinCostCirculation{
             for (auto& a : arcs) eps = max(eps, abs(a.cost));
         }
 
+        /// refine saturates every negative arc at once, so an excess reaches minus the capacity out of its node
+        vector<long long> cap_in(n), cap_out(n);
+        for (auto [u, i] : pos){
+            const Arc& a = adj[u][i];
+            long long cap = a.cap + adj[a.to][a.rev].cap;
+            assert(cap <= LLONG_MAX - cap_out[u] && cap <= LLONG_MAX - cap_in[a.to]);
+            cap_out[u] += cap, cap_in[a.to] += cap;
+        }
+
         fill(potential.begin(), potential.end(), 0);
         while (eps > 1){
             eps = max(1LL, eps / ALPHA);
             refine(eps);
         }
 
-        long long total = 0;
+        __int128 total = 0;
         for (int id = 0; id < (int)pos.size(); id++){
             auto [u, i] = pos[id];
-            total += flow(id) * (adj[u][i].cost / (n + 1));
+            total += (__int128)flow(id) * (adj[u][i].cost / (n + 1));
         }
 
+        assert(LLONG_MIN <= total && total <= LLONG_MAX);
         return total;
     }
 

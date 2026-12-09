@@ -129,6 +129,25 @@ int main(){
     long long cost = g.solve();
     check_optimal(n, arcs, g, ids, cost);
 
+    /// 8e18 out of node 0 fits, the saturated excess -8e18 included; one cycle carrying 1e18 units, total cost -1e18
+    MinCostCirculation wide(3);
+    wide.add_edge(0, 1, 4000000000000000000LL, -1), wide.add_edge(0, 2, 4000000000000000000LL, -1);
+    wide.add_edge(1, 0, 1, 0), wide.add_edge(2, 0, 1, 0);
+    assert(wide.solve() == -2);
+
+    MinCostCirculation heavy(3);
+    heavy.add_edge(0, 1, 1000000000000000000LL, 1000000000), heavy.add_edge(1, 2, 1000000000000000000LL, -1000000000);
+    heavy.add_edge(2, 0, 1000000000000000000LL, -1);
+    assert(heavy.solve() == -1000000000000000000LL);
+
+    /// 1.2e19 out of node 0 overflows its excess when refine saturates both arcs, so solve must abort
+    stress::expect_assert("graphs/min_cost_circulation.cpp", []{
+        MinCostCirculation g(3);
+        g.add_edge(0, 1, 6000000000000000000LL, -1), g.add_edge(0, 2, 6000000000000000000LL, -1);
+        g.add_edge(1, 0, 1, 0), g.add_edge(2, 0, 1, 0);
+        g.solve();
+    });
+
     /// Costs beyond 1e9 or n beyond 1e4 overflow the scaled costs silently, so both must abort
     stress::expect_assert("graphs/min_cost_circulation.cpp", []{ MinCostCirculation(2).add_edge(0, 1, 1, -4000000000000000000LL); });
     stress::expect_assert("graphs/min_cost_circulation.cpp", []{ MinCostCirculation(2).add_edge(0, 1, 1, 1000000001); });
