@@ -3,7 +3,7 @@
  * Run-Length Implicit Treap
  * A sequence of up to 4.6e18 values kept as runs of equal values, edited and queried by position
  *
- * Complexity: expected O(log r) per operation, r = number of runs, each operation adds at most 3 runs
+ * Complexity: expected O(log r) per operation, plus O(log n) in max_right and min_left, for r runs of total length n
  *
  * RunLengthImplicitTreap<Runs = SumRuns> seq(n, x): n copies of x, 0 <= n <= 4.6e18
  * RunLengthImplicitTreap<Runs> seq(runs): built from {value, count} pairs in O(r), every count >= 1
@@ -21,6 +21,7 @@
  *
  * Notes:
  *   - Positions are 0-based and ranges need 0 <= l <= r < size()
+ *   - Each operation adds at most 3 runs
  *   - ok must stay false once false as the range grows, it is never called on an empty range
  *   - For fixed positions known in advance, a segment tree over compressed coordinates is simpler
  *   - Runs says what a run holds, SumRuns below (long long values, sums, add as the lazy) is the model to copy:
