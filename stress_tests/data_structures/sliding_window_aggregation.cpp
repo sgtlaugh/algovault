@@ -101,6 +101,21 @@ void long_runs(){
     }
 }
 
+/// An identity written as 0 under a long long op must keep long long sums, which an int T would wrap
+void literal_identity(){
+    SlidingWindowAggregation sum(0, [](long long a, long long b){ return a + b; });
+    deque<long long> ref;
+
+    for (long long op = 0; op < stress::scaled(20000); op++){
+        if (!ref.empty() && stress::rand_int(0, 2) == 0) sum.pop(), ref.pop_front();
+        else{
+            long long x = stress::rand_int(-4000000000000LL, 4000000000000LL);
+            sum.push(x), ref.push_back(x);
+        }
+        assert(sum.fold() == accumulate(ref.begin(), ref.end(), 0LL));
+    }
+}
+
 /// pop and best on an empty queue, fresh and after the last element left
 void empty_queue_misuse(){
     stress::expect_assert("data_structures/sliding_window_aggregation.cpp", []{ SlidingWindowAggregation(string(), concat).pop(); });
@@ -123,6 +138,7 @@ int main(){
     exhaustive_patterns();
     random_operations();
     long_runs();
+    literal_identity();
 
     return 0;
 }

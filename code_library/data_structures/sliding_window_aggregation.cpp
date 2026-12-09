@@ -5,7 +5,7 @@
  *
  * Complexity: O(1) amortized per operation, a pop that refills the front stack takes O(n)
  *
- * SlidingWindowAggregation q(identity, op): an empty queue
+ * SlidingWindowAggregation q(identity, op): an empty queue of the type op returns
  * q.pop(): removes the oldest element, the queue must not be empty
  * q.push(x): appends x
  * q.empty(): true if the queue has no elements
@@ -64,6 +64,10 @@ struct SlidingWindowAggregation{
         return front.size() + back.size();
     }
 };
+
+/// T is what op returns, so an identity written as 0 cannot make T int under a long long op and wrap silently
+template <typename I, typename Op>
+SlidingWindowAggregation(I, Op) -> SlidingWindowAggregation<decay_t<invoke_result_t<Op, I, I>>, Op>;
 
 template <typename T, typename Compare = less<T>>
 struct MonotonicQueue{
