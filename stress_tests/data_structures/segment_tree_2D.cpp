@@ -63,6 +63,28 @@ void check_rejects(Call call){
     stress::expect_assert("data_structures/segment_tree_2D.cpp", call);
 }
 
+/// An identity written as 0, with plus<long long> or no combine, must keep long long sums that an int T would wrap
+void check_literal_identity(){
+    for (long long it = 0; it < stress::scaled(200); it++){
+        int n = stress::rand_int(1, 6), m = stress::rand_int(1, 6);
+        vector<vector<long long>> a(n, vector<long long>(m, 0));
+        SegmentTree2D given(n, m, 0, plus<long long>());
+
+        SegmentTree2D plain(n, m, 0);
+        for (int op = 0; op < 50; op++){
+            int x = stress::rand_int(0, n - 1), y = stress::rand_int(0, m - 1);
+            long long v = stress::rand_int(-4000000000000LL, 4000000000000LL);
+            a[x][y] = v;
+            given.update(x, y, v);
+            plain.update(x, y, v);
+
+            long long want = brute(a, 0, 0, n - 1, m - 1, 0LL, plus<long long>());
+            assert(given.query(0, 0, n - 1, m - 1) == want);
+            assert(plain.query(0, 0, n - 1, m - 1) == want);
+        }
+    }
+}
+
 int main(){
     auto mn = [](int a, int b){ return min(a, b); };
     auto mx = [](int a, int b){ return max(a, b); };
@@ -94,6 +116,8 @@ int main(){
     /// Odd sizes give nodes whose range wraps past the row end, which a query must never pick; a power of two has none
     check(64, 64, 3000, -50, 50, INT_MAX, mn);
     check(37, 53, 3000, -50, 50, INT_MIN, mx);
+
+    check_literal_identity();
 
     /// A ragged grid would read past the end of a shorter row
     check_rejects([&]{ SegmentTree2D<int, decltype(mn)> ragged(vector<vector<int>>{{1, 2}, {3}}, INT_MAX, mn); });

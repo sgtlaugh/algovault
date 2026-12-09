@@ -16,6 +16,7 @@
  *
  * Notes:
  *   - combine must be associative and commutative, as a rectangle's cells have no order, and combine(identity, a) = a
+ *   - A deduced st(n, m, ...) takes T from what combine returns, or long long for an int identity and no combine
  *   - Point add on sums is st.update(x, y, st.query(x, y) + v)
  *   - Memory is 4 n m values, use fenwick_tree_2D.cpp for plain sums in a quarter of it
  *
@@ -98,6 +99,11 @@ struct SegmentTree2D{
         return res;
     }
 };
+
+/// T comes from what combine returns, or is long long for an int identity, so a literal 0 cannot wrap values as int
+template <typename I, typename Combine>
+SegmentTree2D(int, int, I, Combine) -> SegmentTree2D<decay_t<invoke_result_t<Combine, I, I>>, Combine>;
+SegmentTree2D(int, int, int) -> SegmentTree2D<long long>;
 
 int main(){
     /// Rectangle sums on a 3 x 4 grid, then a point assignment
