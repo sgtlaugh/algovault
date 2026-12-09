@@ -45,6 +45,10 @@ void check_tables(int n, long long mod){
 int main(){
     stress::expect_assert("combinatorics/combinatorics.cpp", []{ Combinatorics(10, 1000000007).inverse(11); });
     stress::expect_assert("combinatorics/combinatorics.cpp", []{ Combinatorics(10, 1000000007).inverse(0); });
+    /// Composite moduli give wrong nCr silently, 46337^2 has its only factor at the end of the trial range
+    for (long long mod : {1LL, 4LL, 221LL, 46337LL * 46337}){
+        stress::expect_assert("combinatorics/combinatorics.cpp", [mod]{ Combinatorics(0, mod); });
+    }
 
     const long long INT31 = (1LL << 31) - 1;
 

@@ -3,7 +3,7 @@
  * Combinatorics
  * Factorial tables, nCr and nPr modulo a prime
  *
- * Complexity: O(n) to build, O(1) per query
+ * Complexity: O(n + sqrt(mod)) to build, the sqrt(mod) primality check about 0.1 ms, O(1) per query
  *
  * Combinatorics comb(n, mod): tables for 0..n, mod must be a prime with n < mod < 2^31
  * comb.inverse(i): inverse of i for 1 <= i <= n
@@ -28,7 +28,7 @@ struct Combinatorics{
     vector<int> fact, inv_fact, inv;
 
     Combinatorics(int n, long long mod) : mod(mod), fact(n + 1), inv_fact(n + 1), inv(n + 1){
-        assert(n >= 0 && n < mod && mod < (1LL << 31));
+        assert(n >= 0 && n < mod && mod < (1LL << 31) && is_prime(mod));
 
         fact[0] = 1;
         for (int i = 1; i <= n; i++) fact[i] = (long long)fact[i - 1] * i % mod;
@@ -71,6 +71,15 @@ struct Combinatorics{
         assert(n < (int)fact.size());
         if (k < 0 || k > n) return 0;
         return (long long)fact[n] * inv_fact[n - k] % mod;
+    }
+
+    static bool is_prime(int x){
+        if (x < 2) return false;
+        for (int d = 2; (long long)d * d <= x; d++){
+            if (x % d == 0) return false;
+        }
+
+        return true;
     }
 };
 
