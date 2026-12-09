@@ -16,6 +16,10 @@ def is_prime(x):
 
 
 def main():
+    for n in range(-5, 0):
+        assert sieve(n) == bytearray(), n
+        assert primes_up_to(n) == [], n
+
     for n in range(0, 300):
         flags = sieve(n)
         assert len(flags) == n + 1
