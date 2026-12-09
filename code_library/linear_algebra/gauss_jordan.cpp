@@ -13,7 +13,7 @@
  *   - x is one solution, empty when solvable is false, and free_variables is m minus the rank either way
  *   - Each row is first divided by its largest |coefficient|, then a pivot within eps counts as 0
  *   - The right-hand side of gauss is left out of that scale, so x = 1e9 with coefficients of 1 still solves
- *   - A gauss row reducing to 0 = r is consistent when |r| is within eps scaled by the largest scaled |entry|
+ *   - A gauss row reducing to 0 = r is consistent when |r| <= eps max(1, largest |right side| of rows combined in it)
  *   - T may be an exact type such as a fraction with eps = 0, and long double or __float128 give more precision
  *
 ***/
@@ -51,9 +51,12 @@ void scale_rows(vector<vector<T>>& a, int cols){
 
 /// Row echelon form of the first cols columns, unscaled pivots in rows 0 to rank - 1, pos[j] = pivot row of j or -1
 template <class T>
-vector<int> row_reduce(vector<vector<T>>& a, int cols, T tol){
+pair<vector<int>, vector<T>> row_reduce(vector<vector<T>>& a, int cols, T tol){
     int n = a.size(), i = 0;
     vector<int> pos(cols, -1);
+    /// magnitude[k] = largest |last entry| of the rows combined into row k, which bounds the rounding left in it
+    vector<T> magnitude(n);
+    for (int k = 0; k < n; k++) magnitude[k] = a[k].empty() ? 0 : abs(a[k].back());
 
     for (int j = 0; j < cols && i < n; j++){
         int p = i;
@@ -63,17 +66,19 @@ vector<int> row_reduce(vector<vector<T>>& a, int cols, T tol){
         if (abs(a[p][j]) <= tol) continue;
 
         swap(a[p], a[i]);
+        swap(magnitude[p], magnitude[i]);
         int width = a[i].size();
         for (int k = i + 1; k < n; k++){
             if (a[k][j] == 0) continue;
             T factor = a[k][j] / a[i][j];
             for (int l = j; l < width; l++) a[k][l] -= a[i][l] * factor;
+            magnitude[k] = max(magnitude[k], magnitude[i]);
         }
 
         pos[j] = i++;
     }
 
-    return pos;
+    return {move(pos), move(magnitude)};
 }
 
 template <class T>
@@ -81,13 +86,12 @@ GaussSolution<T> gauss(vector<vector<T>> equations, const T eps=1e-9){
     assert(!equations.empty());
     int n = equations.size(), m = equations[0].size() - 1;
     scale_rows(equations, m);
-    T tol = tolerance(equations, m + 1, eps);
-    vector<int> pos = row_reduce(equations, m, tolerance(equations, m, eps));
+    auto [pos, magnitude] = row_reduce(equations, m, tolerance(equations, m, eps));
     int rank = m - count(pos.begin(), pos.end(), -1);
 
-    /// Only rows without a pivot can be inconsistent, as 0 = nonzero
+    /// Only rows without a pivot can be inconsistent, each judged by its own magnitude so another row's cannot hide it
     for (int k = rank; k < n; k++){
-        if (abs(equations[k][m]) > tol) return {false, {}, m - rank};
+        if (abs(equations[k][m]) > eps * max((T)1, magnitude[k])) return {false, {}, m - rank};
     }
 
     /// Back substitution from the last pivot up, free variables stay 0
@@ -116,7 +120,7 @@ optional<vector<vector<T>>> matrix_inverse(const vector<vector<T>>& a, const T e
     }
 
     scale_rows(aug, n);
-    vector<int> pos = row_reduce(aug, n, tolerance(aug, n, eps));
+    vector<int> pos = row_reduce(aug, n, tolerance(aug, n, eps)).first;
     if (n && pos[n - 1] != n - 1) return nullopt;
 
     /// Clears above each pivot from the last up, the left half of a pivot row is then 0 past its pivot
@@ -140,7 +144,7 @@ template <class T>
 int matrix_rank(vector<vector<T>> a, const T eps=1e-9){
     int cols = a.empty() ? 0 : a[0].size();
     scale_rows(a, cols);
-    vector<int> pos = row_reduce(a, cols, tolerance(a, cols, eps));
+    vector<int> pos = row_reduce(a, cols, tolerance(a, cols, eps)).first;
     return cols - count(pos.begin(), pos.end(), -1);
 }
 

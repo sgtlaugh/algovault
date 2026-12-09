@@ -93,6 +93,33 @@ int main(){
     assert(gauss(vector<vector<double>>{{1000, 1, 1e13}, {1, 1000, 1e13}}).solvable);
     assert(gauss(vector<vector<long double>>{{1, 1e9L}}).solvable);
 
+    /// 0 = 999 and 0 = 1 next to x = 1e12, which a tolerance scaled by the largest right side of any row accepted
+    assert(!gauss(vector<vector<double>>{{1, 0, 1e12}, {0, 0, 999}}).solvable);
+    assert(!gauss(vector<vector<double>>{{1, 0, 1e12}, {0, 0, 1}}).solvable);
+    assert(gauss(vector<vector<double>>{{1, 0, 1e12}, {0, 0, 0}}).solvable);
+    /// 0 = 1e-12 is within eps of 0, which a scale not floored at 1 rejects
+    assert(gauss(vector<vector<double>>{{1, 1, 1e-12}, {2, 2, 3e-12}}).solvable);
+
+    /// Rows orthogonal to a large solution: right side 0, reduced through large ones, so their own scale rejects them
+    for (long long it = 0; it < stress::scaled(20000); it++){
+        int n = stress::rand_int(2, 6), m = stress::rand_int(2, 5);
+        long long s = stress::rand_int(1, 100000000), ww = 0;
+        vector<long long> w(m);
+        for (auto& v : w) v = stress::rand_int(-11, 11), ww += v * v;
+        if (ww == 0) continue;
+
+        vector<vector<long long>> a(n, vector<long long>(m + 1, 0));
+        for (auto& row : a){
+            long long rw = 0;
+            for (int j = 0; j < m; j++) row[j] = stress::rand_int(-11, 11), rw += row[j] * w[j];
+            if (stress::rand_int(0, 1)) for (int j = 0; j < m; j++) row[j] = row[j] * ww - rw * w[j];
+            for (int j = 0; j < m; j++) row[m] += row[j] * w[j] * s;
+        }
+
+        auto [solvable, res, free_variables] = gauss(to_double(a));
+        assert(solvable && free_variables == m - exact_rank(a, m));
+    }
+
     /// Small coefficients and a planted solution up to 1e9, so the right-hand side dwarfs every coefficient
     for (long long it = 0; it < stress::scaled(20000); it++){
         int n = stress::rand_int(1, 5), m = stress::rand_int(1, 5);
@@ -131,6 +158,13 @@ int main(){
         vector<vector<double>> eq(n, vector<double>(m + 1));
         for (int i = 0; i < n; i++) for (int j = 0; j <= m; j++) eq[i][j] = a[i][j];
         int rank = exact_rank(a, m), expected = rank == exact_rank(a, m + 1) ? m - rank : -1;
+        /// An extra equation y = 1e12 on a new variable, which a tolerance shared by all rows let hide a broken row
+        if (stress::rand_int(0, 1)){
+            for (auto& row : eq) row.insert(row.end() - 1, 0);
+            eq.push_back(vector<double>(m + 2, 0));
+            eq[n][m] = 1, eq[n][m + 1] = 1e12;
+            n++, m++, rank++;
+        }
 
         auto [solvable, res, free_variables] = gauss(eq);
         assert(free_variables == m - rank);
