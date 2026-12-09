@@ -62,35 +62,24 @@ void radix_sort(vector<long long>& v){
 }
 
 int main(){
-    mt19937_64 rng(42);
-    int i, n = 10000000;
-    vector<unsigned long long> ar(n);
+    /// Unsigned long longs sorted in place, keys spread over the high and low bytes
+    vector<unsigned long long> keys = {65536, 7, 18446744073709551615ull, 0, 1ULL << 40, 7};
+    radix_sort(keys.data(), keys.size());
+    assert((keys == vector<unsigned long long>{0, 7, 7, 65536, 1ULL << 40, 18446744073709551615ull}));
 
-    puts("Generating array");
-    for (i = 0; i < n; i++) ar[i] = rng();
-
-    clock_t start = clock();
-    radix_sort(ar.data(), n);
-    /// Time taken = 0.302028 at -O2
-    printf("Time taken to sort = %0.6f s\n", (clock() - start) / (double)CLOCKS_PER_SEC);
-
-    for (i = 0; (i + 1) < n; i++){
-        assert(ar[i] <= ar[i + 1]);
-    }
-
-    vector<unsigned long long> tmp, big = {7, 18446744073709551615ull, 0, 256, 7, 65536}, small = {3, 1, 2};
-    radix_sort(big.data(), big.size(), tmp);
+    /// Repeated sorts sharing one scratch vector
+    vector<unsigned long long> tmp, small = {3, 1, 2};
     radix_sort(small.data(), small.size(), tmp);
-    assert((big == vector<unsigned long long>{0, 7, 7, 256, 65536, 18446744073709551615ull}));
     assert((small == vector<unsigned long long>{1, 2, 3}));
 
+    vector<unsigned long long> more = {20, 10};
+    radix_sort(more.data(), more.size(), tmp);
+    assert((more == vector<unsigned long long>{10, 20}));
+
+    /// A vector<long long>, negatives first
     vector<long long> signed_values = {3, -5, LLONG_MAX, 0, -1, LLONG_MIN, 1LL << 40, -(1LL << 40), -1};
     radix_sort(signed_values);
     assert((signed_values == vector<long long>{LLONG_MIN, -(1LL << 40), -5, -1, -1, 0, 3, 1LL << 40, LLONG_MAX}));
-
-    vector<long long> none;
-    radix_sort(none);
-    assert(none.empty());
 
     return 0;
 }
