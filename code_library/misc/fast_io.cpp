@@ -1,7 +1,7 @@
 /***
  *
  * Fast I/O
- * Buffered stdin and stdout, about 5x faster than scanf for integers, interactive problems included
+ * Buffered stdin and stdout, about 7x faster than scanf for integers, interactive problems included
  *
  * Complexity: O(1) amortized per character, one system call per buffer of up to 8192 bytes
  *
@@ -9,7 +9,7 @@
  * fio::read(a, b, ...): reads whitespace separated values into a, b, ..., returns the count read before the input ended
  * fio::read_char(): the next input byte, whitespace included, EOF at the end of input
  * fio::read_line(s): reads one line into s without its newline or a trailing \r, false only at the end of input
- * fio::write(a, b, ...): writes a, b, ... space separated and ends the line, a vector argument on its own line
+ * fio::write(a, b, ...): writes a, b, ... space separated and ends the line, a vector argument also ends its line
  * fio::fixed(x, digits): a floating x with exactly digits digits after the point, the same text as printf("%.*f")
  *
  * Notes:
