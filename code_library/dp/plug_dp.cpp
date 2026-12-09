@@ -36,6 +36,7 @@
  *   - Small states hash too: a direct-indexed table measured only 1.1-1.2x faster at up to 20 state bits
  *   - (m + 1) bits <= 64, bits <= 8: 2 bits fit brackets, labels need 2^bits >= components + 2 to leave a fresh one
  *   - A state holds plugs 0..m only: the row shift moves every bit up by bits, so nothing can be kept above plug m
+ *   - A deduced dp(n, m, bits, start, ...) takes T from what merge returns, or long long for an int start and no merge
  *   - main() writes Formula 1 (one cycle, bracket encoding) and HDU 1693 (any cycles, 1 bit) as transitions
  *
 ***/
@@ -190,6 +191,11 @@ struct PlugDP{
         return x & low;
     }
 };
+
+/// T comes from what merge returns, or is long long for an int start, so a literal 1 cannot wrap the values as int
+template <typename I, typename Merge>
+PlugDP(int, int, int, I, Merge) -> PlugDP<decay_t<invoke_result_t<Merge, I, I>>, Merge>;
+PlugDP(int, int, int, int) -> PlugDP<long long>;
 
 int main(){
     /// Formula 1 (Timus 1519): count the single cycles through every free cell, '#' blocked, bracket encoding

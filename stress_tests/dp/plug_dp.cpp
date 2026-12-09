@@ -477,6 +477,23 @@ Grid right_window(int n, int m, int w, int blocked_percent){
     return open;
 }
 
+/// Deduced from an int start, sums and a long long merge must stay long long, which an int T would wrap
+void check_literal_start(){
+    PlugDP doubling(1, 40, 1, 1);
+    doubling.run([&](int, int, uint64_t s, long long v){
+        doubling.add(s, v);
+        doubling.add(s, v);
+    });
+    assert(doubling.result() == 1LL << 40);
+
+    PlugDP best(1, 2, 1, 0, [](long long a, long long b){ return max(a, b); });
+    best.run([&](int, int, uint64_t s, long long v){
+        best.add(s, v);
+        best.add(s, v + 3000000000LL);
+    });
+    assert(best.result() == 6000000000LL);
+}
+
 int main(){
     /// Hamiltonian cycles of the full 2k x 2k grid, OEIS A003763; 12 x 12 is Timus 1519's largest and needs 60 bits
     vector<long long> full = {1, 6, 1072, 4638576, 467260456608LL, 1076226888605605706LL};
@@ -508,6 +525,7 @@ int main(){
     }
 
     for (auto [l, u] : vector<pair<int, int>>{{1, 2}, {0, 0}, {0, 1}, {2, 0}, {3, 1}, {2, 3}}) check_rejects(l, u);
+    check_literal_start();
 
     /// Every balanced sequence of 2 to 8 plugs, at 2 bits and at 3, where a label read past bit 1 shows up
     for (int len = 2; len <= 8; len++){
