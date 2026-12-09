@@ -253,12 +253,11 @@ check_practice(){  # practice/ holds exactly the solutions linked from the pract
 check_practice_titles(){  # a title not in Latin script is left out, so every entry reads in the README
     local bad
     bad="$(python3 - <<'PY'
-import glob, re
-cjk = re.compile('[\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]')
+import glob, re, unicodedata
 for path in sorted(glob.glob('code_library/*/README.md')):
     for number, line in enumerate(open(path, encoding='utf-8'), 1):
         m = re.match(r'- \[(.+?) - (.*)\]\(', line)
-        if m and cjk.search(m.group(2)):
+        if m and any(c.isalpha() and 'LATIN' not in unicodedata.name(c, '') for c in m.group(2)):
             print(f'{path}:{number}: {m.group(1)}')
 PY
 )" || script_crashed "practice titles"
