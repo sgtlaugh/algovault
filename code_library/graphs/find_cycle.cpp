@@ -14,7 +14,7 @@
  *   - A self loop is a cycle of one; undirected cycles never reuse an edge, so two parallel edges are a cycle of two
  *   - No cycle means a DAG when directed, a forest when undirected
  *   - Iterative, so 5e5 vertices on one path cannot overflow the stack
- *   - For the lightest cycle use minimum_weight_cycle.cpp, which costs O(n m)
+ *   - For the lightest cycle use minimum_weight_cycle.cpp, which costs O(n + n m log m)
  *
 ***/
 
