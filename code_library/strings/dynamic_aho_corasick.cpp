@@ -66,13 +66,13 @@ struct AhoCorasick{
         new_node();
     }
 
-    int insert(const char* str){
+    int insert(const string& str){
         assert(!built);
-        assert(str[0]);  /// an empty pattern would end at the root, whose count build() never sets
+        assert(!str.empty());  /// an empty pattern would end at the root, whose count build() never sets
         int cur = 0;
 
-        for (int j = 0; str[j] != 0; j++){
-            int x = str[j] - BASE;
+        for (char ch : str){
+            int x = ch - BASE;
             assert(0 <= x && x < SIGMA);
             if (!go[cur][x]){
                 int next_node = new_node();
@@ -87,23 +87,16 @@ struct AhoCorasick{
         return cur;
     }
 
-    int insert(const string& str){
-        return insert(str.c_str());
-    }
-
-    long long count(const char* str){
+    long long count(const string& str){
         assert(built);
         long long res = 0;
-        for (int j = 0, cur = 0; str[j]; j++){
-            cur = next(cur, str[j]);
+        int cur = 0;
+        for (char ch : str){
+            cur = next(cur, ch);
             res += counter[cur];
         }
 
         return res;
-    }
-
-    long long count(const string& str){
-        return count(str.c_str());
     }
 
     inline int ends(int v){
@@ -122,6 +115,7 @@ struct AhoCorasick{
     }
 
     inline int next(int cur, char ch){
+        assert(built);
         int x = ch - BASE;
         if (x < 0 || x >= SIGMA) return 0;  /// a letter outside the alphabet ends every match
         return go[cur][x];

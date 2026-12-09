@@ -97,8 +97,8 @@ int main(){
 
         for (int q = 0; q < 10; q++){
             string text = random_word(stress::rand_int(0, it % 10 ? 40 : 2000), alphabet);
-            /// outside the alphabet, including bytes above 0x7f
-            for (auto& c : text) if (stress::rand_int(0, 15) == 0) c = "A{ .\xe9\x80"[stress::rand_int(0, 5)];
+            /// outside the alphabet, including bytes above 0x7f and a NUL that a c_str() walk would stop at
+            for (auto& c : text) if (stress::rand_int(0, 15) == 0) c = "A{ .\xe9\x80\0"[stress::rand_int(0, 6)];
             assert(ac.count(text) == brute(patterns, text));
             assert(ac.occurrences(text) == brute_each(patterns, text));
         }
@@ -121,6 +121,24 @@ int main(){
         assert(ac.occurrences(text) == brute_each(patterns, text));
     }
 
+    /// BASE = 0 as for a remapped ACGT, so byte 0 is a letter that a c_str() walk would truncate patterns and texts at
+    for (long long it = 0; it < stress::scaled(300); it++){
+        vector<string> patterns(stress::rand_int(1, 10));
+        for (auto& p : patterns){
+            p = string(stress::rand_int(1, 4), 0);
+            for (auto& c : p) c = stress::rand_int(0, 3);
+        }
+
+        AhoCorasick<4, 0> ac;
+        for (const auto& p : patterns) ac.insert(p);
+        ac.build();
+        string text(stress::rand_int(0, 60), 0);
+        for (auto& c : text) c = stress::rand_int(0, 7) ? stress::rand_int(0, 3) : "\x04" "a\xff"[stress::rand_int(0, 2)];
+        assert(ac.count(text) == brute(patterns, text));
+        assert(ac.occurrences(text) == brute_each(patterns, text));
+    }
+
     stress::expect_assert("strings/aho_corasick.cpp", []{ AhoCorasick<> ac; ac.insert(""); });
+    stress::expect_assert("strings/aho_corasick.cpp", []{ AhoCorasick<> ac; ac.insert("a"); ac.next(0, 'a'); });
     return 0;
 }
