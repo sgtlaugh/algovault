@@ -4,7 +4,7 @@
  * Colors the edges so that edges sharing a vertex get different colors
  *
  * Complexity:
- *   - BipartiteEdgeColoring: O(n + m n) expected time
+ *   - BipartiteEdgeColoring: O(n + m n) expected time, 100 to 170 bytes per edge, 132 MB at m = 1.1e6
  *   - VizingEdgeColoring: O(n m) time, O(n D) memory for maximum degree D
  *
  * BipartiteEdgeColoring g(n_left, n_right): left vertices 0..n_left - 1, right vertices 0..n_right - 1
@@ -53,17 +53,17 @@ struct BipartiteEdgeColoring{
             }
         }
 
-        /// (side, vertex, color) -> edge or -1, hashed instead of an O(n D) table, 8m slots for at most 4m keys ever
+        /// (side, vertex, color) -> edge or -1, hashed instead of an O(n D) table, 6m slots for at most 4m keys ever
         int bits = 1;
-        while ((1LL << bits) < 8LL * m) bits++;
-        vector<pair<long long, int>> table(1LL << bits, {-1, -1});
-        vector<int> color(m, -1), path;
+        while ((1LL << bits) < 6LL * m) bits++;
+        vector<long long> keys(1LL << bits, -1);  /// apart from table: 12 bytes a slot instead of a padded pair's 16
+        vector<int> table(1LL << bits, -1), color(m, -1), path;
         auto slot = [&](int s, int x, int c) -> int& {
             long long key = (s ? (long long)n_left + x : x) * k + c;
             size_t i = (unsigned long long)key * 0x9E3779B97F4A7C15ULL >> (64 - bits);
-            while (table[i].first != key && table[i].first != -1) i = (i + 1) & (table.size() - 1);
-            if (table[i].first == -1) table[i] = {key, -1};
-            return table[i].second;
+            while (keys[i] != key && keys[i] != -1) i = (i + 1) & (keys.size() - 1);
+            if (keys[i] == -1) keys[i] = key;
+            return table[i];
         };
         auto first_free = [&](int s, int x){
             auto& list = candidates[s][x];
