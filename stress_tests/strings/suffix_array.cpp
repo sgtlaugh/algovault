@@ -4,6 +4,13 @@
 #include "../../code_library/strings/suffix_array.cpp"
 #undef main
 
+/// The order of std::string::compare, which ranks char as unsigned char
+template <typename T>
+bool value_less(T x, T y){
+    if constexpr (is_same_v<T, char>) return (unsigned char)x < (unsigned char)y;
+    else return x < y;
+}
+
 /// Each adjacent pair's lcp k decides its order, so one naive lcp pass checks sa and lcp without quadratic sorting
 template <typename Container>
 void check(const Container& c){
@@ -23,7 +30,7 @@ void check(const Container& c){
         int a = res.sa[i], b = res.sa[i + 1], k = 0;
         while (a + k < n && b + k < n && c[a + k] == c[b + k]) k++;
         /// suffix a ends first or is smaller at k
-        assert(res.lcp[i] == k && (a + k == n || (b + k < n && c[a + k] < c[b + k])));
+        assert(res.lcp[i] == k && (a + k == n || (b + k < n && value_less(c[a + k], c[b + k]))));
         distinct -= k;
     }
     assert(res.distinct_substrings() == distinct);
@@ -52,7 +59,7 @@ void check_range(const SuffixArrayQueries<Container>& q, const Container& c, con
     /// Insertion point: every suffix before lo is smaller than the pattern, every suffix from hi on is larger
     auto below = [&](int p){
         int k = naive_prefix(c, p, pattern, 0, m);
-        return k < m && (p + k == n || c[p + k] < pattern[k]);
+        return k < m && (p + k == n || value_less(c[p + k], pattern[k]));
     };
     if (lo > 0) assert(below(q.sa[lo - 1]));
     if (hi < n) assert(!below(q.sa[hi]) && naive_prefix(c, q.sa[hi], pattern, 0, m) < m);
@@ -125,6 +132,11 @@ int main(){
         for (auto& ch : s) ch = (char)stress::rand_int(0, 2) ? 'a' + stress::rand_int(0, alphabet - 1) : (char)stress::rand_int(-128, 127);
         check(s);
         check_queries(s);
+        /// std::string::compare itself as the reference order, so bytes 128 to 255 must sort above 'a'
+        if (n <= 40){
+            auto res = suffix_array(s);
+            for (int i = 0; i + 1 < n; i++) assert(s.compare(res.sa[i], n, s, res.sa[i + 1], n) < 0);
+        }
 
         vector<unsigned long long> u(n);
         /// values past LLONG_MAX next to small ones, 64-bit hashes

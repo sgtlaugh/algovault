@@ -23,6 +23,7 @@
  *
  * Notes:
  *   - The count is hi - lo, an absent pattern gives lo == hi at its insertion point, an empty one gives [0, n)
+ *   - A string sorts as std::string compares, char as unsigned char, so bytes 128 to 255 come after 'z'
  *
 ***/
 
@@ -32,6 +33,10 @@
 using namespace std;
 
 namespace SuffixArraySAIS{
+    /// char ranks as unsigned char, the order of std::string::compare; sa and compare() must agree on it
+    template<typename V>
+    using Rank = conditional_t<is_same_v<V, char>, unsigned char, V>;
+
     /// Sorts the suffixes of text, values in [0, alphabet), as if a sentinel below every value ended it
     template<typename Char>
     void sais(const Char* text, int* sa, int n, int alphabet){
@@ -185,9 +190,10 @@ SuffixArray suffix_array(const Container& c){
     if (n == 0) return result;
 
     /// Values are ranked in T, a cast to long long would wrap unsigned values past LLONG_MAX
-    using T = typename Container::value_type;
+    using T = SuffixArraySAIS::Rank<typename Container::value_type>;
     using U = make_unsigned_t<T>;
-    T lo = *min_element(c.begin(), c.end()), hi = *max_element(c.begin(), c.end());
+    auto [min_it, max_it] = minmax_element(c.begin(), c.end(), [](T x, T y){ return x < y; });
+    T lo = *min_it, hi = *max_it;
     auto offset = [&](T x){ return (unsigned long long)U(U(x) - U(lo)); };  /// exact as x >= lo
 
     bool compress = offset(hi) > (unsigned long long)n + 256;
@@ -288,10 +294,11 @@ struct SuffixArrayQueries : SuffixArray{
 
     /// Sign of the suffix at p cut to |pattern| minus pattern, a suffix that ends first is smaller
     int compare(int p, const Container& pattern) const{
+        using T = SuffixArraySAIS::Rank<typename Container::value_type>;
         int m = pattern.size();
         for (int k = 0; k < m; k++){
             if (p + k == n) return -1;
-            if (text[p + k] != pattern[k]) return text[p + k] < pattern[k] ? -1 : 1;
+            if (text[p + k] != pattern[k]) return T(text[p + k]) < T(pattern[k]) ? -1 : 1;
         }
 
         return 0;
