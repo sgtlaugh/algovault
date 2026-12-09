@@ -49,6 +49,54 @@ long long lagrange_sum(long long n, int k){
     return res;
 }
 
+long long mul_mod(long long a, long long b, long long m){
+    return (long long)((__int128)a * b % m);
+}
+
+long long power_mod(long long x, int k, long long m){
+    long long res = 1 % m;
+    for (int i = 0; i < k; i++) res = mul_mod(res, x % m, m);
+    return res;
+}
+
+/// power_sums against direct summation, every exponent, moduli from 1 to just below 2^62 including composites
+void check_power_sums_small(){
+    const long long mods[] = {1, 2, 12, 360, 1000000000, 1LL << 32, 998244353, (1LL << 62) - 1};
+    for (long long m : mods){
+        for (int n = 0; n <= 70; n++){
+            int k = stress::rand_int(0, 9);
+            vector<long long> res = power_sums(n, k, m);
+            assert((int)res.size() == k + 1);
+            for (int y = 0; y <= k; y++){
+                long long sum = y == 0 ? n % m : 0;
+                for (int i = 1; i <= n && y > 0; i++) sum = (sum + power_mod(i, y, m)) % m;
+                assert(res[y] == sum);
+            }
+        }
+    }
+}
+
+/// Huge n under any modulus: consecutive results must differ by n^y, which catches a wrong doubling step or bit order
+void check_power_sums_step(){
+    for (long long it = 0; it < stress::scaled(150); it++){
+        long long m = it % 3 ? stress::rand_int(1, (1LL << 62) - 1) : stress::rand_int(1, 1000);
+        long long n = it == 0 ? LLONG_MAX : stress::rand_int(1, LLONG_MAX);
+        int k = stress::rand_int(0, 25);
+        vector<long long> hi = power_sums(n, k, m), lo = power_sums(n - 1, k, m);
+        for (int y = 0; y <= k; y++) assert((hi[y] - lo[y] + m) % m == power_mod(n, y, m));
+    }
+}
+
+/// Under the prime 10^9 + 7 both methods apply, so power_sums must agree with Faulhaber on every exponent
+void check_power_sums_against_faulhaber(const Faulhaber<>& f){
+    for (long long it = 0; it < stress::scaled(8); it++){
+        long long n = it == 0 ? LLONG_MAX : stress::rand_int(0, LLONG_MAX);
+        int k = stress::rand_int(0, 150);
+        vector<long long> res = power_sums(n, k, MOD);
+        for (int y = 0; y <= k; y++) assert(res[y] == f.sum(n, y));
+    }
+}
+
 /// Compares against direct summation for small n, Lagrange interpolation for huge n, and the n^k step identity
 int main(){
     const int MAXK = 1009;
@@ -93,6 +141,10 @@ int main(){
         long long n = it % 3 ? stress::rand_int(1, LLONG_MAX) : MOD * stress::rand_int(1, LLONG_MAX / MOD - 1) + stress::rand_int(-2, 2);
         assert((f.sum(n, k) - f.sum(n - 1, k) + MOD) % MOD == power(n, k));
     }
+
+    check_power_sums_small();
+    check_power_sums_step();
+    check_power_sums_against_faulhaber(f);
 
     return 0;
 }

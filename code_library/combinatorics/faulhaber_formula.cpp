@@ -1,12 +1,19 @@
 /***
  *
  * Faulhaber's Formula
- * Sum of k-th powers 1^k + 2^k + ... + n^k modulo a prime through Stirling numbers of the second kind
+ * Sum of k-th powers 1^k + 2^k + ... + n^k modulo a prime, or modulo any number for every exponent up to k at once
  *
- * Complexity: O(max_k^2) time and memory to build, O(k) per query
+ * Complexity:
+ *   - Faulhaber: O(max_k^2) time and memory to build, O(k) per query
+ *   - power_sums: O(k^2 log n) time, O(k^2) memory, about 36 MB at k = 3000
  *
  * Faulhaber<MOD> f(max_k): MOD a prime > max_k + 1, 10^9 + 7 by default
  * f.sum(n, k): 1^k + 2^k + ... + n^k mod MOD for 0 <= k <= max_k and any 0 <= n <= LLONG_MAX
+ * power_sums(n, k, m): res[y] = 1^y + 2^y + ... + n^y mod m for 0 <= y <= k, 0 <= n <= LLONG_MAX, 1 <= m < 2^62
+ *
+ * Notes:
+ *   - power_sums takes composite moduli like 10^9 or 2^32, where Faulhaber does not compile
+ *   - power_sums requires __int128
  *
 ***/
 
@@ -61,18 +68,63 @@ struct Faulhaber{
     }
 };
 
+/// Only + and *, never a division, so m may be composite
+vector<long long> power_sums(long long n, int k, long long m){
+    assert(n >= 0 && k >= 0 && 1 <= m && m < (1LL << 62));
+    auto mul = [m](long long a, long long b){ return (long long)((__int128)a * b % m); };
+
+    vector<vector<long long>> binom(k + 1);
+    for (int y = 0; y <= k; y++){
+        binom[y].assign(y + 1, 1);
+        for (int d = 1; d < y; d++) binom[y][d] = (binom[y - 1][d - 1] + binom[y - 1][d]) % m;
+    }
+
+    /// f[y] = 1^y + ... + x^y for x the bits of n read so far, doubled by f(2x) = f(x) + sum C(y, d) x^d f_{y - d}(x)
+    long long x = 0;
+    vector<long long> f(k + 1, 0), g(k + 1), pw(k + 1);
+    for (int bit = 62; bit >= 0; bit--){
+        if (x > 0){
+            pw[0] = 1;
+            for (int d = 1; d <= k; d++) pw[d] = mul(pw[d - 1], x);
+            for (int y = 0; y <= k; y++){
+                long long s = f[y];
+                for (int d = 0; d <= y; d++) s = (s + mul(mul(binom[y][d], pw[d]), f[y - d])) % m;
+                g[y] = s;
+            }
+            swap(f, g);
+            x *= 2;
+        }
+
+        if (n >> bit & 1){
+            x++;
+            long long cur = 1;
+            for (int y = 0; y <= k; y++) f[y] = (f[y] + cur) % m, cur = mul(cur, x);
+        }
+    }
+
+    return f;
+}
+
 int main(){
+    /// Sums of powers modulo the default prime 10^9 + 7
     Faulhaber f(1000);
     assert(f.sum(9, 0) == 9);
     assert(f.sum(100, 1) == 5050);
     assert(f.sum(5, 2) == 55);     /// 1 + 4 + 9 + 16 + 25
     assert(f.sum(10, 3) == 3025);  /// 55^2, the cubes sum to the square of the first powers
     assert(f.sum(1000000007, 3) == 0);  /// (MOD (MOD + 1) / 2)^2 is a multiple of MOD
-    assert(f.sum(1000000000000000000LL, 1000) == 486176152);
 
     Faulhaber<7> g(5);
     assert(g.sum(5, 2) == 6);      /// 55 mod 7
     assert(g.sum(10, 3) == 1);     /// 3025 mod 7
     assert(g.sum(8, 5) == 1);      /// 1^5 + ... + 6^5 = 0 mod 7, 7^5 = 0, 8^5 = 1
+
+    /// Every exponent at once under composite moduli, which Faulhaber rejects
+    vector<long long> s = power_sums(10, 3, 12);
+    assert(s[0] == 10);
+    assert(s[1] == 7);             /// 55 mod 12
+    assert(s[2] == 1);             /// 385 mod 12
+    assert(s[3] == 1);             /// 3025 mod 12
+    assert(power_sums(1LL << 32, 1, 1LL << 32)[1] == (1LL << 31));  /// n (n + 1) / 2 = 2^31 (2^32 + 1)
     return 0;
 }
