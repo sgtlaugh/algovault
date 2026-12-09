@@ -209,6 +209,20 @@ void check_max_right(int n, int ops){
     assert(treap.to_vector() == ref);
 }
 
+/// Adds that keep one value inside long long: a push that leaves its lazy behind overflows composing it with the next
+void check_extreme_adds(int ops){
+    const long long LIM = 9000000000000000000LL;
+    long long value = stress::rand_int(-LIM, LIM);
+    ImplicitTreap seq(vector<long long>{value});
+
+    for (int op = 0; op < ops; op++){
+        long long next = stress::rand_int(value < 0 ? -LIM : value - LIM, value > 0 ? LIM : value + LIM);
+        seq.update(0, 0, next - value);
+        value = next;
+        assert(seq.get(0) == value);
+    }
+}
+
 template <typename Tree>
 int max_depth(const Tree& tree){
     int res = 0;
@@ -287,6 +301,7 @@ int main(){
         check_sequence(stress::rand_int(0, 40), stress::rand_int(1, 200));
         check_ops(stress::rand_int(0, 40), stress::rand_int(1, 200));
         check_max_right(stress::rand_int(0, 40), stress::rand_int(1, 100));
+        check_extreme_adds(stress::rand_int(1, 10));
     }
 
     /// Large inputs: depth stays logarithmic, so recursion is safe and operations stay fast

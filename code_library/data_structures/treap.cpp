@@ -28,11 +28,12 @@
  *
  * Notes:
  *   - Positions are 0-based, ranges need 0 <= l <= r < size(), and every aggregate must fit T
+ *   - SumAdd also needs the adds pending on a range, summed and times its length, to fit T
  *   - pred must stay false once false as the range grows, it is never called on an empty range
  *   - Ops holds four static functions, like SegmentTree's, L is the lazy type when it differs from T:
  *       - combine(a, b): fold of two adjacent ranges, a on the left
  *       - apply(val, lz, len): value of a range of len elements after lz, len = 1 for a single value
- *       - compose(old, new): one lazy meaning old then new, also called on a stale old whose result is dropped
+ *       - compose(old, new): one lazy meaning old then new, also called with old = L{} and the result dropped
  *       - reversed(a): the aggregate of the range read backwards, a itself when combine is commutative
  *   - Best subarray sum with reversals: T = {sum, prefix, suffix, best}, reversed swaps prefix and suffix
  *   - Treap is a portable, augmentable alternative to ordered_set.cpp's OrderedMultiset for judges without pb_ds
@@ -377,7 +378,7 @@ struct ImplicitTreap{
         Node& node = nodes[t];
         node.value = Ops::apply(node.value, lz, 1);
         node.agg = Ops::apply(node.agg, lz, node.size);
-        /// compose also runs on a stale lazy and the result is dropped: this select beat a branch by 12%
+        /// compose also runs on the L{} push leaves behind and the result is dropped: this select beat a branch by 12%
         L composed = Ops::compose(node.lazy, lz);
         node.lazy = node.has_lazy ? composed : lz;
         node.has_lazy = true;
@@ -432,7 +433,7 @@ struct ImplicitTreap{
         if (node.has_lazy){
             apply_lazy(l, node.lazy);
             apply_lazy(r, node.lazy);
-            node.has_lazy = false;
+            node.has_lazy = false, node.lazy = L{};
         }
         if (node.flip){
             apply_flip(l);
