@@ -105,6 +105,20 @@ struct Compose{
     static Fn reversed(Fn f){ return {f.ra, f.rb, f.a, f.b}; }
 };
 
+/// value -> a value + b mod MOD: L{} = {0, 0} zeroes values, so applying a pushed lazy as if pending gives wrong sums
+struct Affine{
+    long long a, b;
+};
+
+struct AffineSum{
+    static long long combine(long long x, long long y){ return (x + y) % MOD; }
+    static long long apply(long long val, Affine lz, int len){ return (lz.a * val + lz.b * len) % MOD; }
+    static Affine compose(Affine old_lz, Affine new_lz){
+        return {old_lz.a * new_lz.a % MOD, (new_lz.a * old_lz.b + new_lz.b) % MOD};
+    }
+    static long long reversed(long long x){ return x; }
+};
+
 /// Against NaiveForest: fold reads the path values u..v in order, key reads the template's aggregate the same way
 template <typename Ops, typename L, typename MakeValue, typename MakeLazy, typename Fold, typename Key, typename Apply>
 void check_random(int n, int ops, MakeValue make_value, MakeLazy make_lazy, Fold fold, Key key, Apply apply_lazy){
@@ -177,6 +191,25 @@ void check_long_path(int n){
     assert(lct.lca(mid, n - 2) == n - 2 && lct.query(n - 1, mid) == prefix[n] - prefix[mid]);
 }
 
+/// Node 1 swings across all of long long, node 0 set so path sums stay in range; composing a pushed lazy overflows
+void check_extreme_adds(int ops){
+    const long long LIM = 9000000000000000000LL;
+    LinkCutTree<long long> lct(2);
+    lct.link(1, 0);
+    lct.set(1, -LIM);
+
+    long long value = -LIM;
+    for (int op = 0; op < ops; op++){
+        long long low = value < 0 ? -LIM : value - LIM, high = value > 0 ? LIM : value + LIM;
+        long long next = op < 2 ? value + LIM : stress::rand_int(low, high);
+        lct.set(0, -next);
+        lct.update(1, 0, next - value);
+        assert(lct.get(0) == -value);
+        value = next;
+        assert(lct.get(1) == value);
+    }
+}
+
 int main(){
     /// Without the assert a query across two trees would return a fold over a path that does not exist
     stress::expect_assert("data_structures/link_cut_tree.cpp", []{ LinkCutTree<long long>(3).query(0, 2); });
@@ -213,7 +246,23 @@ int main(){
         }
     }
 
+    for (long long it = 0; it < stress::scaled(500); it++){
+        int n = stress::rand_int(1, 30), ops = stress::rand_int(1, 300);
+        auto value = []{ return (long long)stress::rand_int(0, MOD - 1); };
+        auto lazy = []{ return Affine{stress::rand_int(0, MOD - 1), stress::rand_int(0, MOD - 1)}; };
+        auto sum = [](const vector<long long>& xs){
+            long long res = 0;
+            for (long long x : xs) res = (res + x) % MOD;
+            return res;
+        };
+        auto same = [](long long x){ return x; };
+        auto apply_affine = [](long long x, Affine lz){ return (lz.a * x + lz.b) % MOD; };
+        check_random<AffineSum, Affine>(n, ops, value, lazy, sum, same, apply_affine);
+    }
+
     check_long_path(200000);
+
+    for (long long it = 0; it < stress::scaled(2000); it++) check_extreme_adds(stress::rand_int(1, 10));
 
     return 0;
 }

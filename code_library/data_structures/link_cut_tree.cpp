@@ -23,7 +23,7 @@
  *   - Ops holds four static functions, like SegmentTree's, L is the lazy type when it differs from T:
  *       - combine(a, b): fold of two adjacent path pieces, a nearer u
  *       - apply(val, lz, len): value of a piece of len nodes after lz, len = 1 for a single value
- *       - compose(old, new): one lazy meaning old then new, also called on a stale old whose result is dropped
+ *       - compose(old, new): one lazy meaning old then new, also called with old = L{} and the result dropped
  *       - reversed(a): the aggregate of the piece read backwards, a itself when combine is commutative
  *   - link re-roots u's tree at u and v's tree keeps its root, so link(child, parent) builds a rooted forest for lca
  *   - After cut the piece holding the old root keeps it, the other piece is rooted at its endpoint of the edge
@@ -198,7 +198,7 @@ struct LinkCutTree{
         Node& node = nodes[x];
         node.value = Ops::apply(node.value, lz, 1);
         node.agg = Ops::apply(node.agg, lz, node.meta & SIZE);
-        /// compose also runs on a stale lazy and the result is dropped: a select, not a branch, like ImplicitTreap
+        /// compose also runs on the L{} push leaves behind and the result is dropped: a select, like ImplicitTreap
         L composed = Ops::compose(lazy[x], lz);
         lazy[x] = (node.meta & LAZY) ? composed : lz;
         node.meta |= LAZY;
@@ -221,7 +221,7 @@ struct LinkCutTree{
         if (node.meta & LAZY){
             apply_lazy(l, lazy[x]);
             apply_lazy(r, lazy[x]);
-            node.meta &= ~LAZY;
+            node.meta &= ~LAZY, lazy[x] = L{};
         }
         if (node.meta & FLIP){
             apply_flip(l);
