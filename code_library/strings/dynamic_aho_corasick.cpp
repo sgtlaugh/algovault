@@ -157,7 +157,7 @@ struct DynamicAhoCorasick{
     /// ar[i] holds 2^i patterns or none, a new top slot is added when every slot is full
     vector<AhoCorasick<SIGMA, BASE>> ar;
 
-    inline void insert(const char* str){
+    inline void insert(const string& str){
         int i, k;
 
         for (k = 0; k < (int)ar.size() && ar[k].size(); k++) {}
@@ -174,18 +174,10 @@ struct DynamicAhoCorasick{
         ar[k].build();
     }
 
-    inline void insert(const string& str){
-        insert(str.c_str());
-    }
-
-    long long count(const char* str){
+    long long count(const string& str){
         long long res = 0;
         for (auto& a: ar) if (a.size()) res += a.count(str);
         return res;
-    }
-
-    long long count(const string& str){
-        return count(str.c_str());
     }
 };
 

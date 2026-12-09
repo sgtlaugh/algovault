@@ -32,8 +32,25 @@ int main(){
             assert((int)ac.ar.size() == __lg((int)patterns.size()) + 1);
 
             string text = random_word(stress::rand_int(0, 60), alphabet);
-            /// outside the alphabet, including bytes above 0x7f
-            for (auto& c : text) if (stress::rand_int(0, 15) == 0) c = "A{ .\xe9\x80"[stress::rand_int(0, 5)];
+            /// outside the alphabet, including bytes above 0x7f and a NUL that a c_str() walk would stop at
+            for (auto& c : text) if (stress::rand_int(0, 15) == 0) c = "A{ .\xe9\x80\0"[stress::rand_int(0, 6)];
+            assert(ac.count(text) == brute(patterns, text));
+        }
+    }
+
+    /// BASE = 0 as for a remapped ACGT, so byte 0 is a letter in patterns, in merged rebuilds and in texts
+    for (long long it = 0; it < stress::scaled(100); it++){
+        vector<string> patterns;
+        DynamicAhoCorasick<4, 0> ac;
+
+        for (int ins = stress::rand_int(1, 20); ins; ins--){
+            string p(stress::rand_int(1, 4), 0);
+            for (auto& c : p) c = stress::rand_int(0, 3);
+            patterns.push_back(p);
+            ac.insert(p);
+
+            string text(stress::rand_int(0, 60), 0);
+            for (auto& c : text) c = stress::rand_int(0, 7) ? stress::rand_int(0, 3) : "\x04" "a\xff"[stress::rand_int(0, 2)];
             assert(ac.count(text) == brute(patterns, text));
         }
     }
