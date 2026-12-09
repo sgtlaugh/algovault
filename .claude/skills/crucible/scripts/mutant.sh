@@ -6,9 +6,9 @@ set -uo pipefail
 REL="$1" EXPR="$2"
 [[ -f "code_library/$REL" ]] || { echo "no such file: code_library/$REL (run from the repo root)"; exit 2; }
 
-# The CI flags, read from run_tests.sh so this never drifts from CI
-eval "$(grep -E '^SAN_FLAGS=' .github/scripts/run_tests.sh)"
-export LD_LIBRARY_PATH="$(dirname "$(g++ -print-file-name=libstdc++.so)")"
+# The CI compiler and flags, read from run_tests.sh so this never drifts from CI
+eval "$(grep -E '^(CXX|SAN_FLAGS|NO_BITS_ASSERT|CXXFLAGS)=' .github/scripts/run_tests.sh)"
+export LD_LIBRARY_PATH="$(dirname "$("$CXX" -print-file-name=libstdc++.so)")"
 ulimit -s 8192
 
 M=$(mktemp -d /tmp/crucible_mutant.XXXX)
@@ -18,7 +18,7 @@ sed "$EXPR" "code_library/$REL" > "$M/code_library/$REL"
 if cmp -s "code_library/$REL" "$M/code_library/$REL"; then
     echo "INVALID MUTANT: the sed expression changed nothing"; exit 3
 fi
-echo "planted: $(diff "code_library/$REL" "$M/code_library/$REL" | grep '^>' | head -2 | sed 's/^> *//')"
+echo "planted: $(diff "code_library/$REL" "$M/code_library/$REL" | grep '^[<>]' | head -4 | sed 's/^< */- /; s/^> */+ /' | paste -sd'|' | sed 's/|/ | /g')"
 
 cd "$M" || exit 2
 base="stress_tests/${REL%.*}"
@@ -38,14 +38,13 @@ if [[ "$REL" == *.py ]]; then
     run self python3 "code_library/$REL"
     run stress python3 "$base.py"
 else
-    compiler=(g++ -std=c++17); [[ "$REL" == *.c ]] && compiler=(gcc -std=c11)
-    "${compiler[@]}" "${SAN_FLAGS[@]}" $([[ "$REL" == *.c ]] || echo -D_GLIBCXX_ASSERTIONS) "code_library/$REL" -o "$M/self" -lm > "$M/self.log" 2>&1 \
+    "$CXX" "${CXXFLAGS[@]}" "code_library/$REL" -o "$M/self" > "$M/self.log" 2>&1 \
         || { echo "INVALID MUTANT: the library does not compile"; tail -5 "$M/self.log"; exit 3; }
     run self "$M/self"
 
     stress="$base.cpp"
     link=$(sed -n 's|^// LINK: *||p' "$stress")
-    g++ -std=c++17 "${SAN_FLAGS[@]}" -D_GLIBCXX_ASSERTIONS "$stress" $link -o "$M/stress" > "$M/stress.log" 2>&1 \
+    "$CXX" "${CXXFLAGS[@]}" "$stress" $link -o "$M/stress" > "$M/stress.log" 2>&1 \
         || { echo "INVALID MUTANT: the stress test does not compile"; tail -5 "$M/stress.log"; exit 3; }
     run stress "$M/stress"
 fi
