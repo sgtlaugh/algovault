@@ -307,7 +307,7 @@ bash .github/scripts/judge_tests.sh         # every judge test, or name files; n
 Both `run_tests.sh` modes build with `-std=c++17 -Wall -Wextra -Werror` under AddressSanitizer and UndefinedBehaviorSanitizer. CI fails on:
 
 - **Tests:** a failing test, a compiler warning (also at `-O2` on pushes), a library file without a stress test, a `fast_io.cpp` that does not build as C++20
-- **Index:** a library file missing from the index, an entry out of order, a description over 50 characters, a ✓ that disagrees with `judge_tests/`
+- **Index:** a library file missing from the index, an entry out of order, a description missing or over 50 characters, a ✓ that disagrees with `judge_tests/`
 - **Practice:** a ✓ that disagrees with `practice/`, copies of a problem that differ in title or URL, entries or headings out of order, a stale table of contents, a POJ, UVa or HDU solution that does not build as C++11, a SPOJ one that does not build as C++14
 - **Headers:** no complexity, a `*` in an `O(...)` product, a line over 120 characters
 - **Code:** a copied region that drifted, a field or type after a method, API calls out of header order, two `///` lines in a row, a whitespace or style error

@@ -186,16 +186,21 @@ check_index_descriptions(){  # an index entry's description says what the templa
     long="$(python3 - <<'PY'
 import re
 for line in open('README.md', encoding='utf-8'):
-    m = re.match(r'\s*- \[[^\]]+\]\((code_library/[^)]+)\) - (.*?)(?: \[✓\]\(.*)?$', line.rstrip('\n'))
-    if m and len(m.group(2)) > 50:
-        print(f"{m.group(1)} ({len(m.group(2))} characters)")
+    m = re.match(r'\s*- \[[^\]]+\]\((code_library/[^)]+)\)(.*)$', line.rstrip('\n'))
+    if not m:
+        continue
+    d = re.match(r' - (.*?)(?: \[✓\]\(.*)?$', m.group(2))
+    if not d or not d.group(1).strip():
+        print(f"{m.group(1)} (no description)")
+    elif len(d.group(1)) > 50:
+        print(f"{m.group(1)} ({len(d.group(1))} characters)")
 PY
 )" || script_crashed "index descriptions"
     local count=0
     [[ -n "$long" ]] && count=$(grep -c . <<< "$long")
-    echo "index descriptions: $count README index entries over 50 characters"
+    echo "index descriptions: $count README index entries without a description or over 50 characters"
     [[ $count -eq 0 ]] && return
-    sed 's/^/  long: /' <<< "$long"
+    sed 's/^/  bad: /' <<< "$long"
     failed=$((failed + count))
     while IFS= read -r line; do failures+=("$line (index description)"); done <<< "$long"
 }
