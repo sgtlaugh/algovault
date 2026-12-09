@@ -176,7 +176,7 @@ struct FlowGraphWithNodeCap{
     FlowGraph flowgraph;
 
     FlowGraphWithNodeCap(int n, int src, int sink, vector<long long> node_capacity) : flowgraph(2 * n, 2 * src, 2 * sink + 1){
-        assert(src != sink);
+        assert(src != sink && (int)node_capacity.size() == n);
         for (int i = 0; i < n; i++){
             flowgraph.add_directed_edge(2 * i, 2 * i + 1, node_capacity[i]);
         }

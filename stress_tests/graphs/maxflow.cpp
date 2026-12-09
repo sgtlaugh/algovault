@@ -275,6 +275,10 @@ int main(){
     /// src == sink splits into distinct nodes 2 src and 2 src + 1, so maxflow() would return the node capacity
     stress::expect_assert("graphs/maxflow.cpp", []{ FlowGraphWithNodeCap(3, 1, 1, {5, 5, 5}); });
 
+    /// A node_capacity shorter than n reads past its end, a longer one hints at a wrong n
+    stress::expect_assert("graphs/maxflow.cpp", []{ FlowGraphWithNodeCap(3, 0, 1, {5, 5}); });
+    stress::expect_assert("graphs/maxflow.cpp", []{ FlowGraphWithNodeCap(3, 0, 1, {5, 5, 5, 5}); });
+
     /// Node splitting doubles the node count, so storage sized for n nodes overflows
     {
         int n = 30000;
