@@ -120,7 +120,8 @@ warnings=$("$cxx" -std=c++17 -Wall -Wextra -fsyntax-only "$solution" 2>&1 | grep
 
 if [[ $std == c++11 ]]; then
     # GCC 5 in C++11 mode on the judge; -O0 linking catches static constexpr members used without a definition
-    flags=(-std=c++11 -Werror=c++14-extensions -Werror=c++17-extensions -O0)
+    # -Wpedantic makes GCC flag C++17 features like namespace a::b, and only the -extensions groups become errors
+    flags=(-std=c++11 -Wpedantic -Werror=c++14-extensions -Werror=c++17-extensions -O0)
 elif [[ $std == c++14 ]]; then
     # SPOJ's GCC only warns on structured bindings in C++14, so only errors fail here
     flags=(-std=c++14 -O0)

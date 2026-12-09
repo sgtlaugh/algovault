@@ -321,8 +321,9 @@ check_old_judges(){  # POJ, UVa and HDU judge C++11 and SPOJ C++14, so each solu
     if [[ -n "${CHANGED_SINCE:-}" ]] && git cat-file -e "${CHANGED_SINCE}^{commit}" 2> /dev/null; then
         files="$(grep -xFf <(changed_files) <<< "$files")"
     fi
+    # GCC flags some C++17 features, like namespace a::b, only under -Wpedantic; its other warnings, like __int128, stay warnings
     mapfile -t bad < <(grep . <<< "$files" | xargs -r -P "$JOBS" -I{} \
-        sh -c 'case "${1##*/}" in spoj_*) std="-std=c++14";; *) std="-std=c++11 -Werror=c++14-extensions -Werror=c++17-extensions";; esac
+        sh -c 'case "${1##*/}" in spoj_*) std="-std=c++14";; *) std="-std=c++11 -Wpedantic -Werror=c++14-extensions -Werror=c++17-extensions";; esac
             "$0" $std -D_GLIBCXX_NO_ASSERT -O0 "$1" -o /dev/null 2>/dev/null || echo "$1"' "$CXX" {})
 
     echo "old judges: ${#bad[@]} of $(grep -c . <<< "$files") POJ, UVa, HDU or SPOJ solutions do not build as C++11, or C++14 for SPOJ"
