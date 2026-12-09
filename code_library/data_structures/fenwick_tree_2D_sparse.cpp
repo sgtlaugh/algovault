@@ -7,7 +7,7 @@
  *   - build: O(2^lg_capacity)
  *   - update, prefix, query: O(log n log m) hash probes, each expected O(1) while the table is at most half full
  *
- * FenwickSparse2D<T> fen(n, m, lg_capacity = 24): n rows, m columns, all zeros, 2^lg_capacity slots, lg_capacity <= 30
+ * FenwickSparse2D<T> fen(n, m, lg_capacity = 24): n x m zeros in 2^lg_capacity slots, n, m < 2^30, lg_capacity <= 30
  * fen.update(i, j, v): add v to a[i][j]
  * fen.prefix(i, j): sum of a[0..i][0..j], 0 when i or j is -1
  * fen.query(i, j, k, l): sum of a[i..k][j..l], 0 when i > k or j > l
@@ -38,7 +38,9 @@ struct FenwickSparse2D{
     /// The assert sits in mask's initializer: 1 << 31 overflows before the constructor body would run
     FenwickSparse2D(int n, int m, int lg_capacity = 24)
         : n(n), m(m), mask((assert(1 <= lg_capacity && lg_capacity <= 30), (1 << lg_capacity) - 1)),
-        vals(mask + 1, 0), keys(mask + 1, 0) {}
+        vals(mask + 1, 0), keys(mask + 1, 0){
+        assert(n < (1 << 30) && m < (1 << 30));
+    }
 
     void update(int i, int j, T v){
         assert(0 <= i && i < n && 0 <= j && j < m);

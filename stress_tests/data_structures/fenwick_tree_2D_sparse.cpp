@@ -46,6 +46,14 @@ int main(){
 
     stress::expect_assert("data_structures/fenwick_tree_2D_sparse.cpp", []{ FenwickSparse2D<int> bad(10, 10, 31); });
     stress::expect_assert("data_structures/fenwick_tree_2D_sparse.cpp", []{ FenwickSparse2D<int> bad(10, 10, 0); });
+
+    /// At n = 2^30 an update's x += x & -x steps from 2^30 to 2^31 and overflows int
+    stress::expect_assert("data_structures/fenwick_tree_2D_sparse.cpp", []{ FenwickSparse2D<int> bad(1 << 30, 1, 4); });
+    stress::expect_assert("data_structures/fenwick_tree_2D_sparse.cpp", []{ FenwickSparse2D<int> bad(1, 1 << 30, 4); });
+    FenwickSparse2D<long long> widest((1 << 30) - 1, (1 << 30) - 1, 12);
+    widest.update(0, 0, 5), widest.update((1 << 30) - 2, (1 << 29) - 1, 7);
+    assert(widest.prefix((1 << 30) - 2, (1 << 30) - 2) == 12);
+    assert(widest.query(1, 1, (1 << 30) - 2, (1 << 29) - 1) == 7);
     check_anti_hash();
 
     const int N = 1000000000, M = 1000000000;
