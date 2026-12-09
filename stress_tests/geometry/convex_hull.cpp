@@ -177,7 +177,7 @@ void stress_convexity_orders(){
                 Point p(stress::rand_int(-range, range), stress::rand_int(-range, range));
                 if (find(polygon.begin(), polygon.end(), p) == polygon.end()) polygon[stress::rand_int(0, m - 1)] = p;
             }
-        } else {
+        } else{
             for (int i = stress::rand_int(3, 8); i > 0; i--){
                 Point p(stress::rand_int(-range, range), stress::rand_int(-range, range));
                 if (find(polygon.begin(), polygon.end(), p) == polygon.end()) polygon.push_back(p);

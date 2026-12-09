@@ -147,7 +147,7 @@ vector<Clause> chains(int n){
                 clauses.push_back({-decoy, -decoy}), clauses.push_back({-decoy, -lit[end - 1]});
             }
         }
-        else {  /// a hub: s -> p_1 -> ... -> p_k -> !s, no s an ancestor of another, so each s is its own query
+        else{  /// a hub: s -> p_1 -> ... -> p_k -> !s, no s an ancestor of another, so each s is its own query
             int mid = stress::rand_int(start + 1, end - 1);
             for (int i = mid; i < end; i++){
                 hidden[abs(lit[i])] = lit[i] > 0;
@@ -227,7 +227,7 @@ int main(){
         vector<Clause> clauses;
         if (mode < 2) clauses = adversarial(n, stress::rand_int(n / 2, 2 * n), mode == 1);
         else if (mode >= 4) clauses = chains(2 * n);
-        else {
+        else{
             int vars = 4 * n, m = mode == 2 ? 9 * vars / 10 : 3 * vars;  /// under the 2SAT threshold, and dense
             vector<int> hidden(vars + 1);
             for (auto& h : hidden) h = stress::rand_int(0, 1);

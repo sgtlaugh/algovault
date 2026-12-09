@@ -123,7 +123,7 @@ struct AntiHash{
                 }
 
                 if (get_hash(res[0]) == get_hash(res[1]) && res[0] != res[1]) found = 1;
-                else {
+                else{
                     for (i = 0; i < n; i++) res[0][i] = res[1][i] = '0';
                 }
 

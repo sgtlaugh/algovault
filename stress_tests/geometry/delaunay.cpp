@@ -285,7 +285,7 @@ int main(){
                 p.push_back({t * dx, t * dy});
             }
         }
-        else {
+        else{
             /// Two far clusters at opposite corners, merged across a huge gap
             for (int i = 0; i < n; i++){
                 long long s = i % 2 ? 1 : -1;

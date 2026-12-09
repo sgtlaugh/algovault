@@ -247,7 +247,7 @@ int main(){
             if (mode == 0) x = powl(10, (long double)stress::rand_int(-20000, 20000) / 1000);
             else if (mode == 1) x = (long double)stress::rand_int(-1000000, 1000000) / (1 << stress::rand_int(0, 20));
             else if (mode == 2) x = ldexpl((long double)stress::rng()(), stress::rand_int(-130, 10));
-            else {
+            else{
                 /// A decimal ending in 5 one place past digits, parsed to the double or long double nearest the half
                 digits = stress::rand_int(0, 18);
                 string s = to_string(stress::rand_int(0, 1) ? stress::rand_int(0, 9) : stress::rand_int(0, 1000000000)) + ".";
@@ -313,7 +313,7 @@ int main(){
                 token.insert(token.size() - point, ".");
                 if (e + point) token += "e" + to_string(e + point);
             }
-            else {
+            else{
                 for (int k = stress::rand_int(0, 25); k > 0; k--) token += char('0' + stress::rand_int(0, 9));
                 if (stress::rand_int(0, 2)) token += ".";
                 for (int k = stress::rand_int(0, 25); k > 0; k--) token += char('0' + stress::rand_int(0, 9));

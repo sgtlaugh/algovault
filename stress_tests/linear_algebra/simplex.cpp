@@ -15,8 +15,8 @@ struct Constraint{
 
 struct Fraction{
     i128 num, den;  /// den > 0
-    bool operator<(const Fraction& o) const { return num * o.den < o.num * den; }
-    long double value() const { return (long double)num / (long double)den; }
+    bool operator<(const Fraction& o) const{ return num * o.den < o.num * den; }
+    long double value() const{ return (long double)num / (long double)den; }
 };
 
 i128 det(vector<vector<i128>> m){

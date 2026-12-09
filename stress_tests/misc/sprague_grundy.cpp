@@ -147,7 +147,7 @@ void test_mex(){
             } else if (kind <= 3){
                 int x = stress::rand_int(0, 5000);
                 mex.add(x), values.insert(x);
-            } else {
+            } else{
                 int x = stress::rand_int(0, top);
                 mex.add(x), values.insert(x);
             }

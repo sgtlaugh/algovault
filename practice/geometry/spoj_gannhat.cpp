@@ -56,13 +56,13 @@ struct KDTree{
         build(0, nodes.size());
     }
 
-    Neighbor nearest(const Point& q, int skip = -1) const {
+    Neighbor nearest(const Point& q, int skip = -1) const{
         Neighbor best = {LLONG_MAX, -1};
         if (!nodes.empty()) search(0, nodes.size(), q, skip, best);
         return best;
     }
 
-    vector<int> report(long long x1, long long y1, long long x2, long long y2) const {
+    vector<int> report(long long x1, long long y1, long long x2, long long y2) const{
         vector<int> res;
         collect(0, nodes.size(), x1, y1, x2, y2, res);
         return res;
@@ -88,7 +88,7 @@ struct KDTree{
         build(m + 1, r);
     }
 
-    void search(int l, int r, const Point& q, int skip, Neighbor& best) const {
+    void search(int l, int r, const Point& q, int skip, Neighbor& best) const{
         int m = (l + r) / 2;
         const Node& node = nodes[m];
         if (node.i != skip){
@@ -108,7 +108,7 @@ struct KDTree{
     }
 
     /// LLONG_MAX for an empty range, which no best distance can beat, so empty children are never visited
-    long long box_dist(int l, int r, const Point& q) const {
+    long long box_dist(int l, int r, const Point& q) const{
         if (l >= r) return LLONG_MAX;
 
         const Node& node = nodes[(l + r) / 2];
@@ -117,11 +117,11 @@ struct KDTree{
         return dist(dx, dy);
     }
 
-    long long dist(long long dx, long long dy) const {
+    long long dist(long long dx, long long dy) const{
         return metric == EUCLIDEAN ? dx * dx + dy * dy : abs(dx) + abs(dy);
     }
 
-    void collect(int l, int r, long long x1, long long y1, long long x2, long long y2, vector<int>& res) const {
+    void collect(int l, int r, long long x1, long long y1, long long x2, long long y2, vector<int>& res) const{
         if (l >= r) return;
 
         int m = (l + r) / 2;

@@ -37,19 +37,19 @@ struct Point{
     Point() {}
     Point(int64_t x, int64_t y) : x(x), y(y) {}
 
-    inline bool operator < (const Point &p) const {
+    inline bool operator < (const Point &p) const{
         return ((x < p.x) || (x == p.x && y < p.y));
     }
 
-    bool operator == (const Point& p) const {
+    bool operator == (const Point& p) const{
         return x == p.x && y == p.y;
     }
 
-    Point operator + (const Point& p) const {
+    Point operator + (const Point& p) const{
         return Point(x + p.x, y + p.y);
     }
 
-    Point operator - (const Point& p) const {
+    Point operator - (const Point& p) const{
         return Point(x - p.x, y - p.y);
     }
 };
@@ -271,11 +271,11 @@ struct DynamicHull{
         lower.add(Point(p.x, -p.y));
     }
 
-    bool contains(const Point& p) const {
+    bool contains(const Point& p) const{
         return upper.covers(p) && lower.covers(Point(p.x, -p.y));
     }
 
-    vector<Point> hull() const {
+    vector<Point> hull() const{
         vector<Point> res;
         for (auto& e : lower.pts) res.push_back(Point(e.first, -e.second));
 
@@ -295,7 +295,7 @@ struct DynamicHull{
             return Point(it->first, it->second);
         }
 
-        bool covers(const Point& p) const {
+        bool covers(const Point& p) const{
             auto it = pts.lower_bound(p.x);
             if (it == pts.end()) return false;
             if (it->first == p.x) return p.y <= it->second;
