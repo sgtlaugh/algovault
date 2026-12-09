@@ -181,6 +181,23 @@ void stress_compose(){
     }
 }
 
+/// A deduced tree with a fill written as 0 must keep long long sums, which an int T would wrap
+void stress_literal_fill(){
+    long long n = 1000;
+    DynamicSegmentTree st(0, n - 1, 0);
+    vector<long long> a(n, 0);
+
+    for (long long op = 0; op < stress::scaled(3000); op++){
+        long long l = stress::rand_int(0, n - 1), r = stress::rand_int(l, n - 1);
+        long long v = stress::rand_int(-4000000000000LL, 4000000000000LL);
+        st.update(l, r, v);
+        for (long long i = l; i <= r; i++) a[i] += v;
+
+        l = stress::rand_int(0, n - 1), r = stress::rand_int(l, n - 1);
+        assert(st.query(l, r) == accumulate(a.begin() + l, a.begin() + r + 1, 0LL));
+    }
+}
+
 void check_asserts(){
     stress::expect_assert("data_structures/dynamic_segment_tree.cpp", []{ DynamicSegmentTree<long long> st(5, 4); });
     stress::expect_assert("data_structures/dynamic_segment_tree.cpp", []{
@@ -199,6 +216,7 @@ int main(){
     stress_min_fill();
     stress_prefix_assign();
     stress_compose();
+    stress_literal_fill();
     check_asserts();
 
     return 0;

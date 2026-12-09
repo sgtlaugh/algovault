@@ -13,6 +13,7 @@
  *   - Ops is SegmentTree's contract (combine, apply, compose), except that apply takes len as long long
  *   - combine(fill, fill) must equal fill: 0 for sums, an identity for composites, +INF for min
  *   - A start other than such a fill, like all ones under sums, is one update(lo, hi, ...) before the first query
+ *   - A deduced st(lo, hi, fill) sums in the type of fill, and in long long for an int fill like 0
  *   - Positions are long long in [-4e18, 4e18], and a sum over such lengths overflows fast: use a modulus or unsigned
  *   - Memory is st.nodes.size() * sizeof(Node), and st.nodes.reserve(k) avoids the peak of vector doubling
  *   - No max_right or min_left: compress the coordinates into a SegmentTree when binary search is needed offline
@@ -130,6 +131,9 @@ struct DynamicSegmentTree : Ops{
         nodes[idx].has_lazy = false;
     }
 };
+
+/// A fill written as 0 would make T int and wrap the sums silently
+DynamicSegmentTree(long long, long long, int) -> DynamicSegmentTree<long long>;
 
 int main(){
     /// Range add and range sum over positions 0..10^18, starting at 0
