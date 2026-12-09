@@ -8,7 +8,7 @@
  * ConvexHullTrick<T> hull: no lines yet, answers the minimum
  * ConvexHullTrick<T, true> hull: the same hull answering the maximum
  * hull.add_line(k, b): add y = k * x + b, k at most every earlier slope for the minimum, at least for the maximum
- * hull.query(x): the minimum over the lines at x, any x in any order, at least one line
+ * hull.query(x): the minimum, or the maximum, over the lines at x, any x in any order, at least one line
  * hull.query_increasing(x): the same, for x never smaller than in the previous query_increasing call
  *
  * Notes:
@@ -28,15 +28,14 @@ using namespace std;
 
 template <typename T, bool MAX = false>
 struct ConvexHullTrick{
-    /// The lower hull with strictly decreasing slopes; the maximum hull is stored negated
+    /// Slopes strictly decreasing for the minimum, increasing for the maximum, each line the optimum somewhere
     vector<T> k, b;
     int ptr = 0;
 
     void add_line(T slope, T intercept){
-        if (MAX) slope = -slope, intercept = -intercept;
-        assert(k.empty() || slope <= k.back());
+        assert(k.empty() || !better(k.back(), slope));
         if (!k.empty() && slope == k.back()){
-            if (intercept >= b.back()) return;
+            if (!better(intercept, b.back())) return;
             k.pop_back(), b.pop_back();
         }
 
@@ -50,24 +49,28 @@ struct ConvexHullTrick{
         int lo = 0, hi = k.size() - 1;
         while (lo < hi){
             int mid = (lo + hi) / 2;
-            if (value(mid, x) >= value(mid + 1, x)) lo = mid + 1;
+            if (!better(value(mid, x), value(mid + 1, x))) lo = mid + 1;
             else hi = mid;
         }
 
-        return MAX ? -value(lo, x) : value(lo, x);
+        return value(lo, x);
     }
 
     T query_increasing(T x){
         assert(!k.empty());
-        while (ptr + 1 < (int)k.size() && value(ptr + 1, x) <= value(ptr, x)) ptr++;
-        return MAX ? -value(ptr, x) : value(ptr, x);
+        while (ptr + 1 < (int)k.size() && !better(value(ptr, x), value(ptr + 1, x))) ptr++;
+        return value(ptr, x);
+    }
+
+    bool better(T u, T v) const{
+        return MAX ? u > v : u < v;
     }
 
     T value(int i, T x) const{
         return k[i] * x + b[i];
     }
 
-    /// Line j between lines i and new is never the minimum once new crosses i no later than j does
+    /// Line j between i and new is never the optimum once new crosses i no later than j does, max flips both signs
     bool useless(int i, int j, T slope, T intercept) const{
         /// A cast to __int128 would drop the fractions of floating-point lines
         if constexpr (is_floating_point_v<T>){

@@ -22,14 +22,21 @@ vector<long long> sorted_slopes(int n, long long range){
     return k;
 }
 
+/// edge: k * x + b reaches within b_range of LLONG_MIN or LLONG_MAX, where negating a line would overflow
+long long rand_intercept(long long k, long long b_range, long long x_range, bool edge){
+    if (!edge) return stress::rand_int(-b_range, b_range);
+    long long room = abs(k) * x_range + stress::rand_int(0, b_range);
+    return stress::rand_int(0, 1) ? LLONG_MIN + room : LLONG_MAX - room;
+}
+
 template <bool MAX>
-void check_random(int n, int queries, long long k_range, long long b_range, long long x_range){
+void check_random(int n, int queries, long long k_range, long long b_range, long long x_range, bool edge = false){
     vector<long long> slopes = sorted_slopes<MAX>(n, k_range);
     vector<pair<long long, long long>> lines;
     ConvexHullTrick<long long, MAX> hull;
 
     for (int i = 0; i < n; i++){
-        long long b = stress::rand_int(-b_range, b_range);
+        long long b = rand_intercept(slopes[i], b_range, x_range, edge);
         hull.add_line(slopes[i], b);
         lines.push_back({slopes[i], b});
         for (int q = 0; q < queries; q++){
@@ -41,14 +48,14 @@ void check_random(int n, int queries, long long k_range, long long b_range, long
 
 /// Adds interleaved with query_increasing on non-decreasing x, the pointer must survive lines popped behind it
 template <bool MAX>
-void check_increasing(int n, long long k_range, long long b_range, long long x_range){
+void check_increasing(int n, long long k_range, long long b_range, long long x_range, bool edge = false){
     vector<long long> slopes = sorted_slopes<MAX>(n, k_range);
     vector<pair<long long, long long>> lines;
     ConvexHullTrick<long long, MAX> hull;
     long long x = -x_range;
 
     for (int i = 0; i < n; i++){
-        long long b = stress::rand_int(-b_range, b_range);
+        long long b = rand_intercept(slopes[i], b_range, x_range, edge);
         hull.add_line(slopes[i], b);
         lines.push_back({slopes[i], b});
 
@@ -121,6 +128,15 @@ int main(){
         check_random<true>(n, 2, K2, B2, K2);
         check_increasing<false>(n, K2, B2, K2);
         check_increasing<true>(n, K2, B2, K2);
+    }
+
+    for (long long it = 0; it < stress::scaled(1000); it++){
+        int n = stress::rand_int(1, it % 10 ? 12 : 200);
+        long long k_range = it % 2 ? 6 : K2, x_range = it % 2 ? 15 : K2;
+        check_random<false>(n, 3, k_range, 3, x_range, true);
+        check_random<true>(n, 3, k_range, 3, x_range, true);
+        check_increasing<false>(n, k_range, 3, x_range, true);
+        check_increasing<true>(n, k_range, 3, x_range, true);
     }
 
     /// int lines whose k * x + b fit in int but whose intercepts differ by more than INT_MAX
