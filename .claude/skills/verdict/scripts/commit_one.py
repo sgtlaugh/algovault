@@ -48,23 +48,26 @@ repo = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=Tr
 new_head = apply(git("show", f"HEAD:{readme}"))
 work_path = f"{repo}/{readme}"
 with open(work_path) as f:
-    updated = apply(f.read(), done_ok=True)
+    original = f.read()
+updated = apply(original, done_ok=True)
 # Both versions are computed before anything is written, so a bad argument changes nothing
-with open(work_path, "w") as f:
-    f.write(updated)
-
-blob = git("hash-object", "-w", "--stdin", inp=new_head).strip()
-mode = git("ls-files", "-s", readme).split()[0]
-git("update-index", "--cacheinfo", f"{mode},{blob},{readme}")
 expected = {readme} if link_only else {readme, solution}
 try:
+    with open(work_path, "w") as f:
+        f.write(updated)
+    blob = git("hash-object", "-w", "--stdin", inp=new_head).strip()
+    mode = git("ls-files", "-s", readme).split()[0]
+    git("update-index", "--cacheinfo", f"{mode},{blob},{readme}")
     if not link_only:
         git("add", solution)
     staged = set(git("diff", "--cached", "--name-only").split())
     assert staged == expected, f"unexpected staged paths: {sorted(staged)}"
     print(git("diff", "--cached", "--stat").strip())
     git("commit", "-q", "-m", message)
-except (AssertionError, subprocess.CalledProcessError):
+except BaseException:
+    # The working tree README goes back too, or a rerun in insert mode would find its own entry already there
     git("reset", "-q", "--", *sorted(expected))
+    with open(work_path, "w") as f:
+        f.write(original)
     raise
 print(git("log", "--oneline", "-1").strip())
