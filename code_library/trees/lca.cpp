@@ -27,7 +27,7 @@
  *
  * Notes:
  *   - path_intersection takes either structure, returns {-1, -1} for no shared vertex, {x, x} for exactly x
- *   - Use FastLCA by default, its lca is 6x faster on random trees, 20x on paths; LCA for kth_ancestor, jump, PathFold
+ *   - Use FastLCA by default, its lca is 4x faster on random trees, 5-8x on paths; LCA for kth_ancestor, jump, PathFold
  *   - PathFold keeps a reference to tree, so build a new fold after tree.build with another root
  *   - Traversals are iterative so deep trees are safe
  *
