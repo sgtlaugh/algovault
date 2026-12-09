@@ -444,11 +444,11 @@ check_split_comments(){  # a comment is one /// line, so a sentence is never spl
     failures+=("${bad[@]/%/ (split comment)}")
 }
 
-check_style(){  # ){ and struct X{ open a body, ) {} is empty, keywords take a space, template arguments do not
+check_style(){  # ){, ) const{, else{ and struct X{ open a body, ) {} is empty, keywords take a space, template arguments do not
     local line bad=()
     while IFS= read -r line; do
         contains "${line%%:*}" "${STYLE_SKIP[@]}" || bad+=("$line")
-    done < <(git ls-files -co --exclude-standard '*.cpp' '*.h' | xargs grep -nP '\) \{(?!\})|\b(struct|class|namespace|enum)\s+\w+(\s*:\s*[^{;]+)? \{(?!\})|\)\{\}|\b(for|if|while|switch)\(|\b(?!template\b|include\b)\w+ <(?=[\w:]+[\s\w:,<>*&]*>)')
+    done < <(git ls-files -co --exclude-standard '*.cpp' '*.h' | xargs grep -nP '\)( (const|noexcept|mutable|override|final))* \{(?!\})|\belse \{(?!\})|\b(struct|class|namespace|enum)\s+\w+(\s*:\s*[^{;]+)? \{(?!\})|\)\{\}|\b(for|if|while|switch)\(|\b(?!template\b|include\b)\w+ <(?=[\w:]+[\s\w:,<>*&]*>)')
 
     echo "style: ${#bad[@]} lines off the brace or spacing convention"
     [[ ${#bad[@]} -eq 0 ]] && return
