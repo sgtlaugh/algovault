@@ -17,6 +17,7 @@
  * Notes:
  *   - combine must be associative and commutative, as a rectangle's cells have no order, and combine(identity, a) = a
  *   - A deduced st(n, m, ...) takes T from what combine returns, or long long for an int identity and no combine
+ *   - Spell SegmentTree2D<int> when values fit an int: the deduced long long doubles the 4 n m values of memory
  *   - Point add on sums is st.update(x, y, st.query(x, y) + v)
  *   - Memory is 4 n m values, use fenwick_tree_2D.cpp for plain sums in a quarter of it
  *
