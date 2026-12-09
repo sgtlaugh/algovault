@@ -174,6 +174,22 @@ int main(){
         for (int i = 0; i < 2 * len; i++) assert(prod[i] == min({i + 1, len, 2 * len - i}));
     }
 
+    /// Products of length exactly 2^k fill the transform, so one slot too few wraps the last coefficient onto the first
+    for (int k = 0; k <= 11; k++){
+        int mod = stress::rand_int(1, (1 << 30) - 1), n = stress::rand_int(1, 1 << k), m = (1 << k) + 1 - n;
+        vector<int> a(n), b(m);
+        for (auto& x : a) x = stress::rand_int(1, mod);
+        for (auto& x : b) x = stress::rand_int(1, mod);
+        vector<long long> expected(n + m - 1, 0);
+        for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) expected[i + j] = (expected[i + j] + (long long)a[i] * b[j]) % mod;
+
+        for (int parity = -1; parity <= 1; parity++){
+            vector<int> want;
+            for (int i = 0; i < n + m - 1; i++) if (parity < 0 || i % 2 == parity) want.push_back(expected[i] % mod);
+            assert(fft::mod_multiply(a, b, mod, parity) == want);
+        }
+    }
+
     stress::expect_assert("algebra/linear_recurrence.cpp", []{
         LinearRecurrence big(vector<int>(200001, 1), 1000000007, vector<int>(200001, 1));
         big.nth_term(1000000);

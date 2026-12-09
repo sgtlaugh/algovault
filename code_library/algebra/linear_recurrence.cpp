@@ -166,7 +166,7 @@ namespace fft{
         bool is_equal = (a == b && equal(p1.begin(), p1.begin() + a, p2.begin()));
 
         int len = 2;
-        while (len < a + b) len <<= 1;
+        while (len < a + b - 1) len <<= 1;
         extend_roots(len);
 
         vector<ComplexNum> f(len), g(len);
