@@ -72,7 +72,7 @@ struct BinomialPrimePow{
         this->len = min<uint64_t>(pw, (uint64_t)max_n + 1);
     }
 
-    int64_t binomial(int64_t n, int64_t k){
+    uint64_t binomial(int64_t n, int64_t k){
         uint64_t t = legendre(n) - legendre(k) - legendre(n - k);
 
         if (t >= q) return 0;
@@ -146,7 +146,7 @@ struct Binomial{
         }
     }
 
-    int64_t binomial(int64_t n, int64_t k){
+    uint64_t binomial(int64_t n, int64_t k){
         if (k > n || n < 0 || k < 0 || !prime_powers.size()) return 0;
         assert(n <= max_n);
         if (n == k || k == 0) return 1;
@@ -162,7 +162,7 @@ struct Binomial{
 
 int main(){
     /// Every C(n, k) with n, k < 30 against Pascal's triangle, for each modulus below 30, prime or not
-    int64_t pascal[30][30];
+    uint64_t pascal[30][30];
     for (int mod = 1; mod < 30; mod++){
         memset(pascal, 0, sizeof(pascal));
         Binomial bin(mod);

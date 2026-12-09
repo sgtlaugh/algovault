@@ -26,6 +26,36 @@ uint64_t random_modulus(){
     return res;
 }
 
+bool is_prime(uint64_t p){
+    if (p < 2) return false;
+    for (uint64_t d = 2; d * d <= p; d++) if (p % d == 0) return false;
+    return true;
+}
+
+/// A smooth part above 2^32 times one prime below 2^32, landing in [2^63, 2^64) yet factored by trial division quickly
+uint64_t random_wide_modulus(){
+    const int small_primes[] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47};
+    while (true){
+        uint64_t c = 1;
+        while (c < (1ULL << 32)) c *= small_primes[stress::rand_int(0, 14)];
+
+        bool fits = true;
+        for (int p : small_primes){
+            uint64_t pw = 1, rest = c;
+            while (rest % p == 0){
+                rest /= p;
+                pw *= p;
+            }
+            fits &= pw < (1ULL << 32);
+        }
+
+        uint64_t lo = ((1ULL << 63) - 1) / c + 1, hi = UINT64_MAX / c;
+        uint64_t q = stress::rand_int(lo, hi);
+        while (q <= hi && !is_prime(q)) q++;
+        if (fits && q <= hi) return c * q;
+    }
+}
+
 /// Rows of Pascal's triangle mod m up to n
 void check_pascal(uint64_t m, int n, int64_t max_n = INT64_MAX){
     Binomial b(m, max_n);
@@ -33,7 +63,8 @@ void check_pascal(uint64_t m, int n, int64_t max_n = INT64_MAX){
     for (int i = 0; i <= n; i++){
         row.push_back(1 % m);
         for (int k = i - 1; k > 0; k--) row[k] = (row[k] + row[k - 1]) % m;
-        for (int k = 0; k <= i + 1; k++) assert((uint64_t)b.binomial(i, k) == (k <= i ? (uint64_t)row[k] : 0));
+        /// Compared as unsigned __int128, so a residue above 2^63 returned negative fails
+        for (int k = 0; k <= i + 1; k++) assert(b.binomial(i, k) == (k <= i ? row[k] : 0));
     }
 }
 
@@ -60,6 +91,10 @@ int main(){
     });
 
     check_pascal(18410739107493357137ULL, 300);  /// 65521 * 65519 * 65497 * 65479, above 2^63
+    check_pascal(UINT64_MAX, 300);  /// 3 * 5 * 17 * 257 * 641 * 65537 * 6700417
+    check_pascal(3486784401ULL * 4294967291ULL, 300, 300);  /// 3^20 times the largest prime below 2^32
+    /// From Python's math.comb, a residue above 2^63
+    assert(Binomial(3486784401ULL * 4294967291ULL, 3000).binomial(2391, 1090) == 11597695764380520948ULL);
 
     /// Uncapped, these prime powers would need tables of 1e9 to 4e9 entries
     check_pascal(1999999973, 300, 300);
@@ -89,6 +124,12 @@ int main(){
             int64_t n = stress::rand_int(0, cap), k = stress::rand_int(-2, n + 2);
             assert(capped.binomial(n, k) == b.binomial(n, k));
         }
+    }
+
+    for (long long it = 0; it < stress::scaled(30); it++){
+        uint64_t m = random_wide_modulus();
+        int n = stress::rand_int(0, 150);
+        check_pascal(m, n, stress::rand_int(n, 1000));
     }
 
     const int primes[] = {2, 3, 5, 7, 11, 13, 31, 97};
