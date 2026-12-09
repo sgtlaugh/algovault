@@ -11,6 +11,7 @@
  * Notes:
  *   - A Lyndon word is strictly smaller than each of its proper suffixes, the factorization is unique
  *   - Works on strings, vectors and any indexable container whose elements compare with <
+ *   - char compares as unsigned char, as in std::string, so bytes 128 to 255 come after 'z'
  *
 ***/
 
@@ -19,16 +20,25 @@
 
 using namespace std;
 
+/// char compares as unsigned char, the order of std::string::compare
+template <typename Container>
+auto lyndon_less(const Container& s){
+    using V = decay_t<decltype(s[0])>;
+    using T = conditional_t<is_same_v<V, char>, unsigned char, V>;
+    return [](const T& x, const T& y){ return x < y; };
+}
+
 template <typename Container>
 vector<int> lyndon_factorization(const Container& s){
     int n = s.size();
     vector<int> starts;
+    auto less_than = lyndon_less(s);
 
     /// s[i, j) is a power of the Lyndon word s[i, i + j - k) plus a prefix of it, emit the full copies
     for (int i = 0; i < n;){
         int j = i + 1, k = i;
-        while (j < n && !(s[j] < s[k])){
-            if (s[k] < s[j]) k = i;
+        while (j < n && !less_than(s[j], s[k])){
+            if (less_than(s[k], s[j])) k = i;
             else k++;
             j++;
         }
@@ -45,13 +55,14 @@ vector<int> lyndon_factorization(const char* s){
 template <typename Container>
 int lyndon_min_rotation(const Container& s){
     int n = s.size(), best = 0;
+    auto less_than = lyndon_less(s);
 
     /// best is the first copy of a repeated factor, so equal least rotations resolve to the smallest index
     for (int i = 0; i < n;){
         best = i;
         int j = i + 1, k = i;
-        while (j < 2 * n && !(s[j % n] < s[k % n])){
-            if (s[k % n] < s[j % n]) k = i;
+        while (j < 2 * n && !less_than(s[j % n], s[k % n])){
+            if (less_than(s[k % n], s[j % n])) k = i;
             else k++;
             j++;
         }
