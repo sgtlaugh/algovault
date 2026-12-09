@@ -86,7 +86,8 @@ struct PrimeCounter{
     }
 
     static long long fast_div(long long a, int b){
-        return double(a) / b + 1e-9;
+        /// A double quotient truncates to the exact floor below 2^53 and can be one low above it
+        return a < (1LL << 53) ? (long long)(double(a) / b) : a / b;
     }
 
     /// floor(n^(1/k)) for k = 2 or 3: the double root alone is one too low at some cubes above 1.5e15, like 114502^3

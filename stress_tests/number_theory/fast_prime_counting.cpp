@@ -42,6 +42,19 @@ void check_small_tables(int maxv){
     }
 }
 
+/// fast_div against integer division up to maxv^2 for maxv < 2^31, where a double quotient is one low above 2^53
+void check_fast_div(){
+    assert(PrimeCounter<>::fast_div(18014398509517410LL, 30030) == 18014398509517410LL / 30030);
+    const long long top = (long long)INT_MAX * INT_MAX;
+    for (long long it = 0; it < stress::scaled(300000); it++){
+        long long b = it % 3 ? stress::rand_int(2, it % 2 ? 100 : INT_MAX) : 30030;
+        long long a = it % 4 ? stress::rand_int(0, top) : (1LL << stress::rand_int(53, 61)) + stress::rand_int(-1000000, 1000000);
+        if (it % 5 == 0) a = a / b * b - stress::rand_int(0, 1);
+        if (a < 0) continue;
+        assert((long long)PrimeCounter<>::fast_div(a, b) == a / b);
+    }
+}
+
 /// root(n, k) at squares and cubes and their neighbours, where a double root is one off above 1.5e15
 void check_roots(){
     vector<long long> square_bases = {1, 2, 67108864, 67108865, 2000000000};
@@ -64,6 +77,7 @@ void check_roots(){
 }
 
 int main(){
+    check_fast_div();
     check_roots();
 
     PrimeCounter<> pc;
