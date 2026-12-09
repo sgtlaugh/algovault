@@ -15,7 +15,7 @@
  *
  * Notes:
  *   - Sum, xor and product count repeats, use disjoint_sparse_table.cpp for them
- *   - At n = 1e6 LinearSparseTable builds 3x faster in 12 MB instead of 72 MB, and its queries are about 2x slower
+ *   - At n = 1e6 LinearSparseTable builds 4x faster in 12 MB instead of 72 MB, with 3x slower random queries
  *
 ***/
 
