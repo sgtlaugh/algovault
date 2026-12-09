@@ -8,7 +8,7 @@
  *   - min_cut: O(n)
  *
  * GomoryHu g(n): nodes 0 to n - 1, no edges
- * g.add_edge(u, v, cap): undirected edge of capacity cap
+ * g.add_edge(u, v, cap): undirected edge of capacity cap >= 0
  * g.build(): builds the tree, call it after all edges are added
  * g.min_cut(u, v): the minimum cut between u != v
  * g.tree_parent[v]: for v >= 1, v's parent in the tree rooted at 0
@@ -43,6 +43,7 @@ struct GomoryHu{
 
     /// One edge pair with capacity cap both ways: pushing f along one side frees f on the other
     void add_edge(int u, int v, long long cap){
+        assert(cap >= 0);
         adj[u].push_back(E.size());
         E.push_back({v, cap, 0});
 

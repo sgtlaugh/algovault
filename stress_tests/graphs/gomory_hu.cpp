@@ -132,5 +132,9 @@ int main(){
     /// A single edge at the capacity limit
     GomoryHu widest = build_tree(2, {{0, 1, LLONG_MAX}});
     assert(widest.min_cut(0, 1) == LLONG_MAX && widest.tree_weight[1] == LLONG_MAX);
+
+    /// A negative capacity breaks max flow = min cut and gives a silently wrong cut, so add_edge must abort
+    stress::expect_assert("graphs/gomory_hu.cpp", []{ GomoryHu(3).add_edge(0, 2, -4); });
+
     return 0;
 }
