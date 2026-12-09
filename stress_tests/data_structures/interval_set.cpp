@@ -135,6 +135,24 @@ void fragment_then_collapse(){
     assert((m.seg == map<int, long long>{{0, 7}, {n, 0}}));
 }
 
+/// A deduced map with a fill written as 0 must hold long long values, which an int V would wrap
+void literal_fill(){
+    int n = 50;
+    IntervalMap m(0, n, 0);
+    vector<long long> val(n, 0);
+
+    for (long long op = 0; op < stress::scaled(5000); op++){
+        int l = stress::rand_int(0, n), r = stress::rand_int(0, n);
+        if (l > r) swap(l, r);
+        long long v = stress::rand_int(-4000000000000000LL, 4000000000000000LL);
+        m.assign(l, r, v);
+        for (int i = l; i < r; i++) val[i] = v;
+
+        int x = stress::rand_int(0, n - 1);
+        assert(m.get(x) == val[x]);
+    }
+}
+
 int main(){
     for (long long it = 0; it < stress::scaled(3000); it++){
         int n = it < 300 ? it % 12 + 1 : stress::rand_int(1, 60);
@@ -152,6 +170,7 @@ int main(){
         else simulate_map(n, -4000000000000000000LL, 8000000000000000000LL / n, 40);
     }
     fragment_then_collapse();
+    literal_fill();
 
     IntervalMap<int, int> bounded(0, 10, 1);
     stress::expect_assert("data_structures/interval_set.cpp", [&]{ bounded.assign(-1, 3, 2); });

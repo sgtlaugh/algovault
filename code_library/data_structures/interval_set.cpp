@@ -30,6 +30,7 @@
  *   - IntervalMap is fast only while assignments keep the piece count low, as on random data (Chtholly tree)
  *   - Without assignments the pieces only multiply, so for_each over many of them costs O(n) each time
  *   - IntervalMap never merges equal neighbouring pieces, and V must be default constructible
+ *   - A deduced m(lo, hi, v) takes K from lo and hi and V from v, except that an int v gives V = long long
  *
 ***/
 
@@ -128,6 +129,10 @@ struct IntervalMap{
         return seg.emplace_hint(next(it), x, it->second);
     }
 };
+
+/// A fill written as 0 would make V int and wrap long long values; K is safe as deduced, keys lie in [lo, hi]
+template <typename K>
+IntervalMap(K, K, int) -> IntervalMap<K, long long>;
 
 int main(){
     /// Add, merge and split
