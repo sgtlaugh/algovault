@@ -70,7 +70,8 @@ struct PrimeSum{
     }
 
     static uint64_t fast_div(uint64_t a, uint32_t b){
-        return double(a) / b + 1e-9;
+        /// A double quotient truncates to the exact floor below 2^53 and can be one low above it
+        return a < (1ULL << 53) ? (uint64_t)(double(a) / b) : a / b;
     }
 
     /// floor(n^(1/k)) for k = 2 or 3: the double root alone is one too low at some cubes above 1.5e15, like 114502^3
