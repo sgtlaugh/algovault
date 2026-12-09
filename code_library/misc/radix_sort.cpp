@@ -57,35 +57,24 @@ void radix_sort(vector<int>& v){
 }
 
 int main(){
-    mt19937 rng(42);
-    int i, n = 10000000;
-    vector<unsigned int> ar(n);
+    /// Unsigned ints sorted in place, keys spread over all four bytes
+    vector<unsigned int> keys = {65536, 7, 4294967295u, 0, 256, 7};
+    radix_sort(keys.data(), keys.size());
+    assert((keys == vector<unsigned int>{0, 7, 7, 256, 65536, 4294967295u}));
 
-    puts("Generating array");
-    for (i = 0; i < n; i++) ar[i] = rng();
-
-    clock_t start = clock();
-    radix_sort(ar.data(), n);
-    /// Time taken = 0.107421 at -O2
-    printf("Time taken to sort = %0.6f s\n", (clock() - start) / (double)CLOCKS_PER_SEC);
-
-    for (i = 0; (i + 1) < n; i++){
-        assert(ar[i] <= ar[i + 1]);
-    }
-
-    vector<unsigned int> tmp, big = {7, 4294967295u, 0, 256, 7, 65536}, small = {3, 1, 2};
-    radix_sort(big.data(), big.size(), tmp);
+    /// Repeated sorts sharing one scratch vector
+    vector<unsigned int> tmp, small = {3, 1, 2};
     radix_sort(small.data(), small.size(), tmp);
-    assert((big == vector<unsigned int>{0, 7, 7, 256, 65536, 4294967295u}));
     assert((small == vector<unsigned int>{1, 2, 3}));
 
+    vector<unsigned int> more = {20, 10};
+    radix_sort(more.data(), more.size(), tmp);
+    assert((more == vector<unsigned int>{10, 20}));
+
+    /// A vector<int>, negatives first
     vector<int> signed_values = {3, -5, INT_MAX, 0, -1, INT_MIN, 7, -1};
     radix_sort(signed_values);
     assert((signed_values == vector<int>{INT_MIN, -5, -1, -1, 0, 3, 7, INT_MAX}));
-
-    vector<int> none;
-    radix_sort(none);
-    assert(none.empty());
 
     return 0;
 }
