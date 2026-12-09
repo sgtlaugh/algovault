@@ -64,7 +64,7 @@ struct Dijkstra{
     Dijkstra(int n) : n(n), start(n + 1), dist(n), parent(n) {}
 
     void add_edge(int u, int v, long long w, bool directed = true){
-        assert(w >= 0);
+        assert(0 <= w && w < DIJKSTRA_INF);
         arcs.push_back({u, v, w});
         if (!directed) arcs.push_back({v, u, w});
     }
@@ -116,7 +116,7 @@ struct DenseDijkstra{
     DenseDijkstra(int n) : n(n), weight((size_t)n * n, DIJKSTRA_INF), dist(n), parent(n) {}
 
     void add_edge(int u, int v, long long w, bool directed = true){
-        assert(w >= 0);
+        assert(0 <= w && w < DIJKSTRA_INF);
         long long& cell = weight[(size_t)u * n + v];
         cell = min(cell, w);
         if (!directed) add_edge(v, u, w, true);

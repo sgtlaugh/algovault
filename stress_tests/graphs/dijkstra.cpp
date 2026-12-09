@@ -488,5 +488,22 @@ int main(){
     stress::expect_assert("graphs/dijkstra.cpp", []{
         SmallWeightDijkstra g(2, -1);
     });
+    /// DIJKSTRA_INF - 1 is the largest weight allowed; DIJKSTRA_INF reads as a missing edge, larger ones overflow
+    Dijkstra widest(2);
+    widest.add_edge(0, 1, DIJKSTRA_INF - 1);
+    widest.run(0);
+    assert(widest.dist[1] == DIJKSTRA_INF - 1);
+    DenseDijkstra widest_dense(2);
+    widest_dense.add_edge(0, 1, DIJKSTRA_INF - 1);
+    widest_dense.run(0);
+    assert(widest_dense.dist[1] == DIJKSTRA_INF - 1);
+    stress::expect_assert("graphs/dijkstra.cpp", []{
+        Dijkstra g(2);
+        g.add_edge(0, 1, DIJKSTRA_INF);
+    });
+    stress::expect_assert("graphs/dijkstra.cpp", []{
+        DenseDijkstra g(2);
+        g.add_edge(0, 1, DIJKSTRA_INF);
+    });
     return 0;
 }
