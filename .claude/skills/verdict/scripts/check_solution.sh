@@ -4,12 +4,45 @@
 # them for C++11, SPOJ for C++14), fast_io.cpp is copied last, the code after them has no comments, no stdio or iostream and no warnings,
 # and the file builds for its judge
 # --size-limit: the judge's source limit; fast_io may then be left out, with scanf and printf, only when its copy cannot fit
+# A .py solution gets only the copy, comment and py_compile checks
 set -uo pipefail
 size_limit=0
 [[ "${1:-}" == "--size-limit" ]] && { size_limit=$2; shift 2; }
 solution=$1; shift
 bad=0
 cxx="${CXX:-g++}"
+
+# A Python template's copy ends before its def main() or its if __name__ block, and fio and g++ do not apply
+if [[ "$solution" == *.py ]]; then
+    copy_lines=0
+    for template in "$@"; do
+        n=$(awk '/^(def main\(\)|if __name__ ==)/{exit} {print}' "$template" | grep -c '')
+        if ! cmp -s <(sed -n "$((copy_lines + 1)),$((copy_lines + n))p" "$solution") <(head -n "$n" "$template"); then
+            echo "FAIL: template copy of $template differs from code_library"; bad=1
+        fi
+        copy_lines=$((copy_lines + n))
+    done
+    mkdir -p /tmp/verdict
+    # Compile warnings fail, like an invalid escape: a DeprecationWarning in 3.11, a SyntaxWarning from 3.12
+    out=$(python3 -I - "$solution" "$copy_lines" "/tmp/verdict/$(basename "$solution").pyc" 2>&1 <<'PY'
+import io, py_compile, sys, tokenize, warnings
+path, start, cfile = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+warnings.simplefilter('error')
+try:
+    py_compile.compile(path, cfile=cfile, doraise=True)
+except py_compile.PyCompileError as e:
+    sys.exit(f'FAIL: does not compile: {e.msg.strip()}')
+with open(path, 'rb') as f:
+    source = f.read()
+for tok in tokenize.tokenize(io.BytesIO(source).readline):
+    if tok.type == tokenize.COMMENT and tok.start[0] > start:
+        print(f'FAIL: comment after the template copy, line {tok.start[0]}: {tok.string}')
+PY
+)
+    [[ -n "$out" ]] && { echo "$out"; bad=1; }
+    [[ $bad -eq 0 ]] && echo "OK: compiles with $(python3 --version), run it as python3 $solution"
+    exit $bad
+fi
 
 # The trailing x keeps each copy's closing blank line, which command substitution would strip and so misjoin two copies
 prefix=""
