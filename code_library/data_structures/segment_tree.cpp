@@ -17,7 +17,7 @@
  *   - Ops holds three static functions, L is the lazy type when it differs from T, and no identity is needed:
  *       - combine(a, b): fold of two adjacent ranges, a on the left
  *       - apply(val, lz, len): value of a range of len elements after lz
- *       - compose(old, new): one lazy meaning old then new, a lazy that changes nothing must return old
+ *       - compose(old, new): one lazy meaning old then new
  *   - Arithmetic progression add (x, x + d, ... on [l, r]) with range sum: T = {sum, cnt, idx_sum}, L = {c0, c1}
  *       - leaves are {ar[i], 1, i}, combine and compose add componentwise, apply adds c0 * cnt + c1 * idx_sum
  *       - the update is update(l, r, {x - d * l, d})
