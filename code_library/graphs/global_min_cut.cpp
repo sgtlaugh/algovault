@@ -38,29 +38,34 @@ struct GlobalMinCut{
         assert(n >= 2);
         auto mat = adj;
         vector<vector<int>> group(n);
-        vector<bool> merged(n, false);
         for (int i = 0; i < n; i++) group[i] = {i};
+        vector<int> live(n);
+        iota(live.begin(), live.end(), 0);
+        vector<long long> key(n);
         long long best = LLONG_MAX;
         vector<int> side;
 
-        for (int phase = 1; phase < n; phase++){
-            vector<long long> key(n, 0);
-            vector<bool> added(n, false);
+        while (live.size() > 1){
+            for (int x : live) key[x] = 0;
+            vector<int> rest = live;
             int prev = -1, last = -1;
 
-            for (int it = 0; it <= n - phase; it++){
-                int sel = -1;
-                for (int i = 0; i < n; i++){
-                    if (!merged[i] && !added[i] && (sel == -1 || key[i] > key[sel])) sel = i;
+            while (!rest.empty()){
+                int j = 0;
+                for (int k = 1; k < (int)rest.size(); k++){
+                    if (key[rest[k]] > key[rest[j]]) j = k;
                 }
-                if (it == n - phase && (key[sel] < best || side.empty())) best = key[sel], side = group[sel];
-                added[sel] = true, prev = last, last = sel;
-                for (int i = 0; i < n; i++) key[i] += mat[sel][i];
+                int sel = rest[j];
+                rest[j] = rest.back(), rest.pop_back();
+                if (rest.empty() && (key[sel] < best || side.empty())) best = key[sel], side = group[sel];
+                prev = last, last = sel;
+                for (int x : rest) key[x] += mat[sel][x];
             }
 
             group[prev].insert(group[prev].end(), group[last].begin(), group[last].end());
-            for (int i = 0; i < n; i++) mat[prev][i] += mat[last][i], mat[i][prev] = mat[prev][i];
-            mat[prev][prev] = 0, merged[last] = true;
+            for (int x : live) mat[prev][x] += mat[last][x], mat[x][prev] = mat[prev][x];
+            mat[prev][prev] = 0;
+            live.erase(find(live.begin(), live.end(), last));
         }
 
         sort(side.begin(), side.end());
