@@ -26,6 +26,8 @@ int main(){
         int n = stress::rand_int(0, 30), sigma = stress::rand_int(1, 3);
         string s;
         for (int i = 0; i < n; i++) s += char('a' + stress::rand_int(0, sigma - 1));
+        /// bytes 128 to 255 against letters: std::string, and so brute, ranks them above 'z'
+        for (auto& c : s) if (it % 3 == 0 && stress::rand_int(0, 2) == 0) c = char(stress::rand_int(128, 255));
         if (it % 5 == 0 && n){
             string block = s.substr(0, stress::rand_int(1, n));
             s.clear();

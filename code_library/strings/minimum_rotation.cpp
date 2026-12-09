@@ -9,6 +9,7 @@
  *
  * Notes:
  *   - Works on strings, vectors, C strings and any indexable container whose elements compare with < and ==
+ *   - char compares as unsigned char, as in std::string, so bytes 128 to 255 come after 'z'
  *
 ***/
 
@@ -19,11 +20,13 @@ using namespace std;
 
 template <typename Container>
 int minimum_rotation(const Container& s){
+    using V = decay_t<decltype(s[0])>;
+    using T = conditional_t<is_same_v<V, char>, unsigned char, V>;  /// the order of std::string::compare
     int n = s.size(), i = 0, j = 1, k = 0;
 
     /// The start losing a comparison skips all it matched, the smallest least start never is, so i ends on it
     while (i < n && j < n && k < n){
-        auto a = s[(i + k) % n], b = s[(j + k) % n];
+        T a = s[(i + k) % n], b = s[(j + k) % n];
         if (a == b){
             k++;
             continue;
