@@ -82,6 +82,11 @@ void check_power_sums_step(){
         long long m = it % 3 ? stress::rand_int(1, (1LL << 62) - 1) : stress::rand_int(1, 1000);
         long long n = it == 0 ? LLONG_MAX : stress::rand_int(1, LLONG_MAX);
         int k = stress::rand_int(0, 25);
+        /// Moduli just below 2^62 with large k bring the 8-term __int128 accumulator closest to 2^128
+        if (it % 5 == 0){
+            m = (1LL << 62) - stress::rand_int(1, 1000);
+            k = stress::rand_int(60, 140);
+        }
         vector<long long> hi = power_sums(n, k, m), lo = power_sums(n - 1, k, m);
         for (int y = 0; y <= k; y++) assert((hi[y] - lo[y] + m) % m == power_mod(n, y, m));
     }
