@@ -16,7 +16,7 @@
  * Notes:
  *   - Requires __int128 for the total cost
  *   - Self loops, parallel edges and negative cycles are allowed
- *   - n max|cost| <= 1e18, and then |potential[v]| <= 2 n max|cost| + 1
+ *   - n C <= 1e18 for C = max(1, max|cost|), and then |potential[v]| <= 2 n C + 1
  *   - sum |supply| + sum |low| + sum (high - low) must fit in long long
  *   - Several times faster than min_cost_circulation.cpp in practice, which instead guarantees a polynomial bound
  *
