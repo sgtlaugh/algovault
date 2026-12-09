@@ -136,6 +136,13 @@ int main(){
         assert(best_approximation(p, q, n) == brute_best(p, q, n));
     }
 
+    /// An always false f walks k up to N, and k + step overflows long long for N much above 1e18
+    auto never = [](long long, long long){ return false; };
+    assert(fraction_search(never, E18) == Frac(1, 0));
+    for (long long n : {E18 + 1, LLONG_MAX}){
+        stress::expect_assert("number_theory/continued_fractions.cpp", [&]{ fraction_search(never, n); });
+    }
+
     /// Exhaustive search over thresholds tp / tq with >= and >, and irrational thresholds sqrt(c)
     for (long long n = 1; n <= 14; n++){
         for (long long tq = 1; tq <= 16; tq++){

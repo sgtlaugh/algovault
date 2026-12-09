@@ -87,7 +87,7 @@ vector<pair<long long, long long>> convergents(const vector<long long>& a){
 
 template<typename F>
 pair<long long, long long> fraction_search(F f, long long n){
-    assert(n > 0);
+    assert(n > 0 && n <= 1000000000000000000LL);
     if (f(0LL, 1LL)) return {0, 1};
 
     /// Invariant: f(lp / lq) is false, f(rp / rq) is true, with 1 / 0 standing for infinity
