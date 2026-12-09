@@ -26,8 +26,8 @@ VJUDGE_IDS = [
     (r'codeforces\.com/(?:problemset/problem|contest)/(\d+)/(?:problem/)?(\w+)', 'CodeForces-{0}{1}'),
     (r'codeforces\.com/gym/(\d+)/problem/(\w+)', 'Gym-{0}{1}'),
     (r'spoj\.com/problems/(\w+)', 'SPOJ-{0}'),
+    # Only the PDF URL names a UVa problem number: show_problem's problem=36 is an internal id, for problem 100
     (r'onlinejudge\.org/external/\d+/(\d+)\.pdf', 'UVA-{0}'),
-    (r'onlinejudge\.org/.*[?&]problem=(\d+)', 'UVA-{0}'),
     (r'cses\.fi/problemset/task/(\d+)', 'CSES-{0}'),
     (r'atcoder\.jp/contests/\w+/tasks/(\w+)', 'AtCoder-{0}'),
     (r'acm\.timus\.ru/problem\.aspx\?(?:space=1&)?num=(\d+)', 'URAL-{0}'),
