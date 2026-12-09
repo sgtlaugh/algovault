@@ -310,6 +310,28 @@ int main(){
         check({Halfplane(Point(k, k + 1), Point(0, 0)), Halfplane(Point(k - 1, k), Point(0, 0))}, 1e9);
     }
 
+    /// Near-parallel integer lines within 1e6 near their crossing: a perpendicular EPS test keeps a cut-off vertex
+    for (long long it = 0; it < stress::scaled(5000); it++){
+        long long len = stress::rand_int(100000, 990000), rise = stress::rand_int(1, 3), delta = stress::rand_int(1, 10);
+        long long cx = stress::rand_int(-1000, 1000), cy = stress::rand_int(-1000, 1000), x1 = cx + stress::rand_int(-5000, 5000), x2 = x1 + stress::rand_int(1, 3000);
+        int sx = stress::rand_int(0, 1) ? 1 : -1, sy = stress::rand_int(0, 1) ? 1 : -1, swap_xy = stress::rand_int(0, 1);
+        auto side = [&](long long ax, long long ay, long long bx, long long by){
+            Point a(sx * ax, sy * ay), b(sx * bx, sy * by);
+            if (swap_xy){
+                a = Point(a.y, a.x);
+                b = Point(b.y, b.x);
+            }
+
+            return (sx * sy > 0) != (swap_xy == 1) ? Halfplane(a, b) : Halfplane(b, a);
+        };
+
+        vector<Halfplane> h = {side(cx - len, cy - rise, cx + len, cy + rise), side(cx - len + delta, cy - rise, cx + len - delta, cy + rise),
+                               side(x1, 1, x1, 0), side(x2, 0, x2, 1)};
+        if (it % 2) h.push_back(side(1, cy + 1000, 0, cy + 1000));
+        shuffle(h.begin(), h.end(), stress::rng());
+        check(h, it % 3 ? 1e9 : 1e6);
+    }
+
     /// Decimal 0.1-step inputs repeating lines through other points, so rounded directions are not exactly parallel
     for (long long it = 0; it < stress::scaled(20000); it++){
         int n = stress::rand_int(1, 8), range = it % 2 ? 10 : 100;

@@ -17,7 +17,8 @@
  *   - IntHalfplane decides exactly in __int128, rounds only the output, and is 3x faster: use it for integer input
  *   - Halfplane is long double with an absolute EPS = 1e-9, a vertex that close to a boundary is on it, so box <= 1e9
  *   - Halfplane merges directions within the double rounding of the points, so a line given twice by decimals merges
- *   - Halfplane never merges distinct integer directions with |x|, |y| <= 1e6
+ *   - Halfplane never merges distinct integer directions with |x|, |y| <= 1e6, verified on near-parallel lines
+ *   - Beyond 1e6 it can: at box 1e9 a vertex moved 5e-6 for two long lines, 1700 for a unit-length one at x = -1e9
  *   - Verified against brute force: Halfplane for integer |x|, |y| <= 1e4 and 0.1-step decimals, IntHalfplane exactly
  *
 ***/
@@ -100,6 +101,13 @@ Point line_intersection(const Halfplane& s, const Halfplane& t){
     return s.p + s.pq * alpha;
 }
 
+/// hp.out(line_intersection(s, r)), but with a near-parallel hp its EPS is measured along s, where the vertex moves
+bool cuts(const Halfplane& hp, const Halfplane& s, const Halfplane& r){
+    long double c = cross(hp.pq, s.pq), cr = cross(r.pq, s.pq);
+    long double gap = cross(r.pq, r.p - s.p) * c - cross(hp.pq, hp.p - s.p) * cr;
+    return gap * cr * s.len < -EPS * cr * cr * (c * cr < 0 ? fabsl(c) : hp.len * s.len);
+}
+
 vector<Point> halfplane_intersection(vector<Halfplane> h, long double box){
     Point corners[4] = {Point(box, -box), Point(box, box), Point(-box, box), Point(-box, -box)};
 
@@ -133,16 +141,16 @@ vector<Point> halfplane_intersection(vector<Halfplane> h, long double box){
 
     deque<Halfplane> dq;
     for (auto& hp : lines){
-        while (dq.size() > 1 && hp.out(line_intersection(dq[dq.size() - 1], dq[dq.size() - 2]))) dq.pop_back();
-        while (dq.size() > 1 && hp.out(line_intersection(dq[0], dq[1]))) dq.pop_front();
+        while (dq.size() > 1 && cuts(hp, dq[dq.size() - 1], dq[dq.size() - 2])) dq.pop_back();
+        while (dq.size() > 1 && cuts(hp, dq[0], dq[1])) dq.pop_front();
 
         /// Everything between two opposite directions was cut away, so nothing is left with positive area
         if (!dq.empty() && cross(dq.back().pq, hp.pq) <= 0) return {};
         dq.push_back(hp);
     }
 
-    while (dq.size() > 2 && dq[0].out(line_intersection(dq[dq.size() - 1], dq[dq.size() - 2]))) dq.pop_back();
-    while (dq.size() > 2 && dq.back().out(line_intersection(dq[0], dq[1]))) dq.pop_front();
+    while (dq.size() > 2 && cuts(dq[0], dq[dq.size() - 1], dq[dq.size() - 2])) dq.pop_back();
+    while (dq.size() > 2 && cuts(dq.back(), dq[0], dq[1])) dq.pop_front();
     if (dq.size() < 3) return {};
 
     /// Lines through a common vertex leave zero-length edges, a degenerate intersection collapses to under 3 vertices
